@@ -105,6 +105,15 @@ final class Actualizador {
         h.setReadTimeout(20_000);
         h.setUseCaches(false);
         try {
+            // GitHub a veces dice que está ocupado; casi siempre se le pasa en unos segundos.
+            for (int i = 1; h.getResponseCode() >= 500 && i < 5; i++) {
+                h.disconnect();
+                Thread.sleep(3000L * i);
+                h = (HttpURLConnection) new URL(url).openConnection();
+                h.setConnectTimeout(10_000);
+                h.setReadTimeout(20_000);
+                h.setUseCaches(false);
+            }
             if (h.getResponseCode() != 200) throw new IOException("HTTP " + h.getResponseCode());
             MessageDigest m = MessageDigest.getInstance("SHA-256");
             try (InputStream i = h.getInputStream()) {
@@ -120,7 +129,7 @@ final class Actualizador {
             StringBuilder s = new StringBuilder();
             for (byte x : m.digest()) s.append(Character.forDigit(x >> 4 & 15, 16)).append(Character.forDigit(x & 15, 16));
             return s.toString();
-        } catch (NoSuchAlgorithmException e) {
+        } catch (NoSuchAlgorithmException | InterruptedException e) {
             throw new IllegalStateException(e);
         } finally {
             h.disconnect();
