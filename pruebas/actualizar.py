@@ -33,10 +33,10 @@ en_vivo('al volver de los ajustes')
 tocar('^Versión .* lista')
 time.sleep(6)
 captura('instalando')
-b = buscar('(?i)^Update$')
+b = buscar('(?i)^(Update|Install)$')
 print('Android pregunta:', bool(b))
 if b:
-    tocar('(?i)^Update$')
+    tocar('(?i)^(Update|Install)$')
 fin = time.time() + 60
 while version() == vieja and time.time() < fin:
     time.sleep(2)
