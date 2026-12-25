@@ -1,0 +1,20 @@
+name: Sonda
+on:
+  push:
+    branches: [sonda]
+permissions:
+  contents: read
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          T='https://api.telegram.org/bot123456789:AAEeste_no_es_un_token_de_nadie_0000'
+          p() { echo "== $1"; shift; curl -sS -m 25 -w '\n%{http_code} %{time_total}s\n' "$@" 2>&1 || true; }
+          p 'multipart vacio' -H 'Content-Type: multipart/form-data; boundary=rayaxyz' --data-binary $'--rayaxyz--\r\n' "$T/getMe"
+          p 'sin cuerpo' "$T/getMe"
+          p 'formulario' -d 'timeout=0' "$T/getUpdates"
+          p 'multipart con campo' -F 'timeout=0' "$T/getUpdates"
+          printf 'hola' > /tmp/f.jpg
+          p 'multipart foto' -F 'chat_id=1' -F 'caption=á' -F 'photo=@/tmp/f.jpg' "$T/sendPhoto"
