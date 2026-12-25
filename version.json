@@ -1,7 +1,7 @@
 {
- "codigo": 104,
- "nombre": "1.5.104",
- "archivo": "MiCamara-1.5.104.apk",
- "sha256": "443c072ceb2f20a8df8c4635ba1bd395c3e267837b0ea4f5610d94351907ecef",
- "novedades": "Arreglado: Telegram ya acepta el token del bot."
+ "codigo": 105,
+ "nombre": "1.5.105",
+ "archivo": "MiCamara-1.5.105.apk",
+ "sha256": "6be652ea5835e4ea21fbb3a2e3c15502c32f5f8aa8371b0c6d6d04a9905637b6",
+ "novedades": "Arreglado: la tele ya encuentra las versiones nuevas desde la propia app."
 }
