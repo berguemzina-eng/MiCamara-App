@@ -62,6 +62,8 @@ public final class PrincipalActivity extends Base implements Visor.Oyente, Direc
 
     private Camara camara;
     private Directo directo;
+    /** Se acaba de abrir desde fuera, no se vuelve de otra pantalla de la app. */
+    private boolean porIcono = true;
     private boolean aclarada, voz, probandoVoz, hablando, visible, tumbada, pedidaTumbada, haySonido, enVivo, preguntado, flotando, tele, pidiendo;
     private int cuantas, anchoVideo = 16, altoVideo = 9;
     private CancellationSignal peticion;
@@ -189,6 +191,7 @@ public final class PrincipalActivity extends Base implements Visor.Oyente, Direc
 
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
+        porIcono = true;
         String antes = almacen.elegida();
         elegida(i);
         if (!visible || antes.equals(almacen.elegida())) return;
@@ -218,6 +221,7 @@ public final class PrincipalActivity extends Base implements Visor.Oyente, Direc
         }
         Intent p = Actualizador.pregunta();
         if (p != null) ir(p);
+        seguirConTelegram();
         if (camara != null) return;
         if (preguntado) finish();
         else anadir();
@@ -244,7 +248,15 @@ public final class PrincipalActivity extends Base implements Visor.Oyente, Direc
             cerrojo.setVisibility(View.GONE);
             if (camara == null) anadir();
             else empezar();
+            seguirConTelegram();
         }, () -> { });
+    }
+
+    /** Quien se ha ido a Telegram a conectar el bot vuelve por el icono: se le deja donde estaba. */
+    private void seguirConTelegram() {
+        if (!porIcono) return;
+        porIcono = false;
+        if (camara != null && almacen.telegram().volviendo()) ir(new Intent(this, TelegramActivity.class));
     }
 
     /** Para ir a otra pantalla sin que se quede la ventana flotante. */
