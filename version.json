@@ -1,7 +1,7 @@
 {
- "codigo": 103,
- "nombre": "1.5.103",
- "archivo": "MiCamara-1.5.103.apk",
- "sha256": "7fef34b15475cb4aee1be689d6d40e8929ec1964507788e408741fc251034d24",
- "novedades": "Nuevo: avisos por Telegram con foto y vídeo cuando no estás en casa, sin VPN. Está en Vigilancia y avisos."
+ "codigo": 104,
+ "nombre": "1.5.104",
+ "archivo": "MiCamara-1.5.104.apk",
+ "sha256": "443c072ceb2f20a8df8c4635ba1bd395c3e267837b0ea4f5610d94351907ecef",
+ "novedades": "Arreglado: Telegram ya acepta el token del bot."
 }
