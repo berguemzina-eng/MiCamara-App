@@ -41,7 +41,7 @@ jobs:
       - run: cp app/build/outputs/apk/release/app-release.apk app.apk
       - name: Una versión vieja, para probar que se actualiza
         run: |
-          GITHUB_RUN_NUMBER=1 ./gradlew --no-daemon -q assembleRelease
+          TELEGRAM=https://api.telegram.org GITHUB_RUN_NUMBER=1 ./gradlew --no-daemon -q assembleRelease
           cp app/build/outputs/apk/release/app-release.apk vieja.apk
       # Por la caché y no como "artifact": el sitio para esos archivos es muy limitado.
       - uses: actions/cache/save@v5
@@ -62,7 +62,7 @@ jobs:
       fail-fast: false
       matrix:
         # "pruebas" lo prueba todo; "pruebas-tele", por ejemplo, solo la tele.
-        nombre: ${{ fromJSON(github.ref_name == 'pruebas-tele' && '["tele"]' || github.ref_name == 'pruebas-nuevo' && '["nuevo"]' || github.ref_name == 'pruebas-actualizar' && '["actualizar"]' || github.ref_name == 'pruebas-vigilar' && '["vigilar"]' || github.ref_name == 'pruebas-movil' && '["movil"]' || github.ref_name == 'pruebas-telegram' && '["fuera"]' || github.ref_name == 'pruebas-fuera' && '["fuera","enlacetele","enlacemovil"]' || github.ref_name == 'pruebas-enlacetele' && '["enlacetele"]' || github.ref_name == 'pruebas-enlacemovil' && '["enlacemovil"]' || github.ref_name == 'pruebas-enlace' && '["enlacetele","enlacemovil"]' || github.ref_name == 'pruebas-siempre' && '["siempre"]' || github.ref_name == 'pruebas-personas' && '["personas"]' || github.ref_name == 'pruebas-cuatro' && '["personas","siempre","enlacetele"]' || github.ref_name == 'pruebas-dos' && '["siempre","movil"]' || github.ref_name == 'pruebas-final' && '["siempre","movil","vigilar","tele"]' || github.ref_name == 'pruebas-tres' && '["movil","vigilar","tele"]' || '["movil","nuevo","vigilar","tele","actualizar","enlacetele","enlacemovil","siempre","personas","fuera"]') }}
+        nombre: ${{ fromJSON(github.ref_name == 'pruebas-tele' && '["tele"]' || github.ref_name == 'pruebas-nuevo' && '["nuevo"]' || github.ref_name == 'pruebas-actualizar' && '["actualizar"]' || github.ref_name == 'pruebas-vigilar' && '["vigilar"]' || github.ref_name == 'pruebas-movil' && '["movil"]' || github.ref_name == 'pruebas-telegram' && '["fuera","botreal"]' || github.ref_name == 'pruebas-fuera' && '["fuera","enlacetele","enlacemovil"]' || github.ref_name == 'pruebas-enlacetele' && '["enlacetele"]' || github.ref_name == 'pruebas-enlacemovil' && '["enlacemovil"]' || github.ref_name == 'pruebas-enlace' && '["enlacetele","enlacemovil"]' || github.ref_name == 'pruebas-siempre' && '["siempre"]' || github.ref_name == 'pruebas-personas' && '["personas"]' || github.ref_name == 'pruebas-cuatro' && '["personas","siempre","enlacetele"]' || github.ref_name == 'pruebas-dos' && '["siempre","movil"]' || github.ref_name == 'pruebas-final' && '["siempre","movil","vigilar","tele"]' || github.ref_name == 'pruebas-tres' && '["movil","vigilar","tele"]' || '["movil","nuevo","vigilar","tele","actualizar","enlacetele","enlacemovil","siempre","personas","fuera"]') }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/cache/restore@v5

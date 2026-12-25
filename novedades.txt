@@ -1,1 +1,1 @@
-Nuevo: avisos por Telegram con foto y vídeo cuando no estás en casa, sin VPN. Está en Vigilancia y avisos.
+Arreglado: Telegram ya acepta el token del bot.

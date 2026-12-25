@@ -12,6 +12,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.util.Map;
@@ -102,18 +103,27 @@ final class Telegram {
     }
 
     private JSONObject pedir(String que, Map<String, String> campos, String campo, String nombre, String tipo, InputStream archivo, long largo, int espera) throws IOException {
-        String raya = "micamara" + nuevoCodigo();
+        String clase, raya = "micamara" + nuevoCodigo();
         StringBuilder s = new StringBuilder();
-        for (Map.Entry<String, String> c : campos.entrySet()) s.append("--").append(raya).append("\r\nContent-Disposition: form-data; name=\"").append(c.getKey()).append("\"\r\n\r\n").append(c.getValue()).append("\r\n");
-        if (archivo != null) s.append("--").append(raya).append("\r\nContent-Disposition: form-data; name=\"").append(campo).append("\"; filename=\"").append(nombre).append("\"\r\nContent-Type: ").append(tipo).append("\r\n\r\n");
-        byte[] antes = s.toString().getBytes(StandardCharsets.UTF_8), despues = ((archivo == null ? "" : "\r\n") + "--" + raya + "--\r\n").getBytes(StandardCharsets.UTF_8);
+        byte[] despues = {};
+        if (archivo == null) {
+            // Sin archivo va como un formulario normal: Telegram rechaza el otro formato si no lleva nada dentro.
+            clase = "application/x-www-form-urlencoded";
+            for (Map.Entry<String, String> c : campos.entrySet()) s.append(s.length() == 0 ? "" : "&").append(c.getKey()).append('=').append(URLEncoder.encode(c.getValue(), "UTF-8"));
+        } else {
+            clase = "multipart/form-data; boundary=" + raya;
+            for (Map.Entry<String, String> c : campos.entrySet()) s.append("--").append(raya).append("\r\nContent-Disposition: form-data; name=\"").append(c.getKey()).append("\"\r\n\r\n").append(c.getValue()).append("\r\n");
+            s.append("--").append(raya).append("\r\nContent-Disposition: form-data; name=\"").append(campo).append("\"; filename=\"").append(nombre).append("\"\r\nContent-Type: ").append(tipo).append("\r\n\r\n");
+            despues = ("\r\n--" + raya + "--\r\n").getBytes(StandardCharsets.UTF_8);
+        }
+        byte[] antes = s.toString().getBytes(StandardCharsets.UTF_8);
         HttpURLConnection h = (HttpURLConnection) new URL(BuildConfig.TELEGRAM + "/bot" + token + "/" + que).openConnection();
         try {
             h.setConnectTimeout(15_000);
             h.setReadTimeout(espera);
             h.setDoOutput(true);
             h.setInstanceFollowRedirects(false);
-            h.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + raya);
+            h.setRequestProperty("Content-Type", clase);
             h.setFixedLengthStreamingMode(antes.length + largo + despues.length);
             try (OutputStream o = h.getOutputStream()) {
                 o.write(antes);

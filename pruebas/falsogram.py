@@ -1,5 +1,5 @@
 """Un Telegram de mentira en el puerto 8088: guarda lo que le mandan los bots."""
-import json, re, threading, time
+import json, re, threading, time, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 TOKEN = '123456789:AAEprueba_de_mentira-0123456789abcde'
@@ -9,9 +9,18 @@ recibido, novedades = [], []
 class Bot(BaseHTTPRequestHandler):
     def do_POST(self):
         cuerpo = self.rfile.read(int(self.headers['Content-Length']))
-        raya = re.search('boundary=(.+)', self.headers['Content-Type'])[1].encode()
         campos = {}
-        for p in cuerpo.split(b'--' + raya)[1:-1]:
+        if 'multipart' in self.headers['Content-Type']:
+            raya = re.search('boundary=(.+)', self.headers['Content-Type'])[1].encode()
+            trozos = cuerpo.split(b'--' + raya)[1:-1]
+            if not trozos: # El de verdad contesta esto, sin nada dentro.
+                self.send_response(400)
+                self.send_header('Content-Length', '0')
+                return self.end_headers()
+        else:
+            trozos = []
+            campos = {k: v.encode() for k, v in urllib.parse.parse_qsl(cuerpo.decode(), strict_parsing=bool(cuerpo))}
+        for p in trozos:
             cab, dato = p.strip(b'\r\n').split(b'\r\n\r\n', 1) if b'\r\n\r\n' in p.strip(b'\r\n') else (p, b'')
             campos[re.search(rb'name="(\w+)"', cab)[1].decode()] = dato
         m = re.fullmatch('/bot(.+)/(\\w+)', self.path)

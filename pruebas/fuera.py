@@ -44,7 +44,7 @@ def pegar(token):
 
 pegar('123456789:AAEeste_no_es_un_token_de_nadie_0000')
 time.sleep(4)
-comprobar('un token malo no pasa', not buscar('3. Preséntate') and bool(buscar('Pegar el token')))
+comprobar('un token malo no pasa', not buscar('3. Preséntate') and bool(buscar('Telegram no reconoce ese token')))
 pegar(tg.TOKEN)
 esperar('3. Preséntate a tu bot', 20)
 time.sleep(1)

@@ -25,6 +25,8 @@ public final class TelegramActivity extends PantallaAjustes {
     private Almacen almacen;
     private volatile Thread espera;
     private boolean ocupada;
+    /** Lo último que ha fallado, para que se pueda leer con calma. */
+    private String fallo = "";
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -69,6 +71,7 @@ public final class TelegramActivity extends PantallaAjustes {
         fila(t("Abrir BotFather"), t("Es el robot oficial de Telegram para crear bots"), () -> abrir("https://t.me/BotFather"));
         titulo(t("2. Pega el token"));
         fila(x.aMedias() ? t("Cambiar el token") : t("Pegar el token"), x.aMedias() ? "@" + x.bot : t("Vale pegar el mensaje entero. No se lo enseñes a nadie."), this::pegar);
+        if (!fallo.isEmpty()) texto(fallo);
         if (!x.aMedias()) return;
         titulo(t("3. Preséntate a tu bot"));
         fila(t("Abrir mi bot"), t("Toca Iniciar y vuelve aquí"), () -> abrir("https://t.me/" + x.bot + "?start=" + x.codigo));
@@ -93,6 +96,7 @@ public final class TelegramActivity extends PantallaAjustes {
         f.addView(e);
         new AlertDialog.Builder(this).setTitle(t("Token del bot")).setView(f).setNegativeButton(t("Cancelar"), null).setPositiveButton(t("Conectar"), (d, w) -> {
             String k = Telegram.buscarToken(e.getText().toString());
+            fallo = "";
             if (k == null) decir(t("Ahí no hay ningún token. Es algo como 123456789:AAE…"));
             else comprobar(k);
         }).show();
@@ -119,8 +123,9 @@ public final class TelegramActivity extends PantallaAjustes {
             runOnUiThread(() -> {
                 ocupada = false;
                 if (isDestroyed()) return;
+                fallo = fin == null ? "" : fin;
                 if (fin != null) {
-                    decir(fin);
+                    pintar();
                     return;
                 }
                 almacen.telegram(x);
