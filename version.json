@@ -1,7 +1,7 @@
 {
- "codigo": 14,
- "nombre": "1.3.14",
- "archivo": "MiCamara-1.3.14.apk",
- "sha256": "999eca2e4013973c90cb4def0490aa4d73a79e51277874fc615ba6f841f6ccf0",
- "novedades": "La imagen ya no sale gris cuando el wifi falla un momento. Grabar todo el día, resumen del día, hablar por la cámara y árabe."
+ "codigo": 102,
+ "nombre": "1.4.102",
+ "archivo": "MiCamara-1.4.102.apk",
+ "sha256": "982e1f533fd55deccab028a1eaf3c60d08f637f58cec5a1a6bd81e162ccb043d",
+ "novedades": "Nuevo: avisar solo si es una persona. Está en Vigilancia y avisos, en Solo personas."
 }
