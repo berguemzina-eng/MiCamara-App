@@ -1,0 +1,5 @@
+<resources>
+    <string name="widget">La última imagen de tu cámara</string>
+    <string name="vigilar">Vigilar cámara</string>
+    <string name="ultima">Última imagen</string>
+</resources>

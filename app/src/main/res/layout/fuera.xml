@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/noche"
+    android:clipToPadding="false"
+    android:focusable="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/lado"
+        android:paddingEnd="@dimen/lado"
+        android:paddingBottom="32dp">
+
+        <ImageButton
+            android:id="@+id/atras"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="-10dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/tocar"
+            android:contentDescription="Volver"
+            android:src="@drawable/atras" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Verla fuera de casa"
+            android:textColor="@color/texto"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:lineSpacingMultiplier="1.25"
+            android:text="Una VPN hace que el móvil esté como en casa aunque estés en la calle, sin abrir la cámara a internet. Con Tailscale es gratis y se hace una sola vez. Hace falta un aparato siempre encendido en casa: sirve la tele."
+            android:textColor="@color/apagado"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="1. En la tele"
+            android:textColor="@color/texto"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:lineSpacingMultiplier="1.25"
+            android:text="Instala Tailscale desde Play Store y entra con tu cuenta de Google."
+            android:textColor="@color/apagado"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="2. En la tele, dentro de Tailscale"
+            android:textColor="@color/texto"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:lineSpacingMultiplier="1.25"
+            android:text="Abre Settings, entra en Subnet routing y añade esta dirección, que es la de tu casa:"
+            android:textColor="@color/apagado"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/tarjeta"
+            android:gravity="center_vertical"
+            android:paddingStart="18dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                android:id="@+id/red"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/farol"
+                android:textIsSelectable="true"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/copiar"
+                style="@style/BotonSuave"
+                android:stateListAnimator="@null"
+                android:text="Copiar"
+                android:textAllCaps="false" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="3. En el móvil"
+            android:textColor="@color/texto"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:lineSpacingMultiplier="1.25"
+            android:text="Abre la página de Tailscale con la misma cuenta, toca los tres puntos de la tele, entra en Edit route settings y marca esa dirección. En el mismo menú, toca Disable key expiry para que no caduque."
+            android:textColor="@color/apagado"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/consola"
+            style="@style/BotonSuave"
+            android:layout_marginTop="12dp"
+            android:stateListAnimator="@null"
+            android:text="Abrir la página"
+            android:textAllCaps="false" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="4. En el móvil"
+            android:textColor="@color/texto"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:lineSpacingMultiplier="1.25"
+            android:text="Instala Tailscale, entra con la misma cuenta y enciéndelo."
+            android:textColor="@color/apagado"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/tienda"
+            style="@style/BotonSuave"
+            android:layout_marginTop="12dp"
+            android:stateListAnimator="@null"
+            android:text="Instalar Tailscale"
+            android:textAllCaps="false" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="5. Pruébalo"
+            android:textColor="@color/texto"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:lineSpacingMultiplier="1.25"
+            android:text="Apaga el wifi del móvil y abre Mi Cámara con los datos. Si la tele se queda sin corriente o sin wifi, desde fuera no se verá."
+            android:textColor="@color/apagado"
+            android:textSize="15sp" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,16 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+__pycache__/
+/lote/
+/capturas/
+/muestras/
+/recibido/
+
+# La llave de firma nunca va aquí: está en los secretos de GitHub.
+/app/firma/
+*.jks
+*.keystore

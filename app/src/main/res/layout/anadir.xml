@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/noche"
+    android:clipToPadding="false"
+    android:focusable="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/lado"
+        android:paddingEnd="@dimen/lado"
+        android:paddingBottom="28dp">
+
+        <ImageButton
+            android:id="@+id/atras"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="-10dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/tocar"
+            android:contentDescription="Volver"
+            android:src="@drawable/atras" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Añadir cámara"
+            android:textColor="@color/texto"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="En tu wifi"
+            android:textColor="@color/apagado"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:id="@+id/lista"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <LinearLayout
+            android:id="@+id/buscando"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:minHeight="52dp">
+
+            <ProgressBar
+                android:id="@+id/rueda"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="14dp" />
+
+            <TextView
+                android:id="@+id/busqueda"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:lineSpacingMultiplier="1.15"
+                android:textColor="@color/texto"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/otra_vez"
+            style="@style/BotonSuave"
+            android:layout_marginTop="10dp"
+            android:stateListAnimator="@null"
+            android:text="Buscar otra vez"
+            android:textAllCaps="false"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/tarjeta"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Si no aparece o no sabes la contraseña"
+                android:textColor="@color/texto"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:lineSpacingMultiplier="1.25"
+                android:text="1.  Abre la cámara en la app de Tuya y entra en sus ajustes, arriba a la derecha.\n2.  Busca ONVIF y actívalo.\n3.  Pon ahí una contraseña. Es la que te pedirá esta app."
+                android:textColor="@color/apagado"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/con_qr"
+            style="@style/BotonSuave"
+            android:layout_marginTop="16dp"
+            android:stateListAnimator="@null"
+            android:text="Traerlas de otro aparato con un QR"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/a_mano"
+            style="@style/BotonSuave"
+            android:layout_marginTop="16dp"
+            android:stateListAnimator="@null"
+            android:text="Escribir la dirección a mano"
+            android:textAllCaps="false" />
+    </LinearLayout>
+</ScrollView>

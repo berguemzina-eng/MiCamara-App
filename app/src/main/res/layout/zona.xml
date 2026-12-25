@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/noche"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:gravity="center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="12dp">
+
+        <ImageButton
+            android:id="@+id/atras"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/tocar"
+            android:contentDescription="Volver"
+            android:src="@drawable/atras" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Zona que se vigila"
+            android:textColor="@color/texto"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/ayuda"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:lineSpacingMultiplier="1.2"
+        android:paddingStart="20dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="16dp"
+        android:text="Pinta de rojo con el dedo lo que no quieres vigilar, como la calle o un árbol. Pasa otra vez para destaparlo."
+        android:textColor="@color/apagado"
+        android:textSize="15sp" />
+
+    <com.berguemzina.micamara.Cuadros
+        android:id="@+id/cuadros"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/limpiar"
+            style="@style/BotonSuave"
+            android:stateListAnimator="@null"
+            android:text="Quitar todo"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/guardar"
+            style="@style/Boton"
+            android:stateListAnimator="@null"
+            android:text="Guardar"
+            android:textAllCaps="false"
+            android:layout_marginStart="12dp" />
+    </LinearLayout>
+</LinearLayout>

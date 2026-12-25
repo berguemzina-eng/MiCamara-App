@@ -1,0 +1,185 @@
+package com.berguemzina.micamara;
+
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageInstaller;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Arrays;
+
+/** Busca versiones nuevas en el repositorio público de descargas, las baja y las instala. */
+final class Actualizador {
+    private static final String SITIO = "https://raw.githubusercontent.com/berguemzina-eng/MiCamara-App/main/";
+    private static final long CADA = 6 * 3600_000L;
+
+    interface Oyente {
+        void lista(String version);
+    }
+
+    private static volatile File lista;
+    private static volatile String nombreLista = "";
+    private static volatile boolean buscando;
+    /** Lo que Android pide confirmar a la persona, guardado hasta que esté delante. */
+    private static volatile Intent pregunta;
+
+    private Actualizador() {}
+
+    static boolean hayLista() {
+        return lista != null;
+    }
+
+    static String nombre() {
+        return nombreLista;
+    }
+
+    static void buscar(Context contexto, boolean yaMismo, Oyente o, Runnable nada) {
+        Context c = contexto.getApplicationContext();
+        Almacen a = new Almacen(c);
+        long ahora = System.currentTimeMillis();
+        if (hayLista()) {
+            o.lista(nombreLista);
+            return;
+        }
+        if (buscando || (!yaMismo && Math.abs(ahora - a.ultimaBusqueda()) < CADA)) return;
+        buscando = true;
+        Handler pantalla = new Handler(Looper.getMainLooper());
+        new Thread(() -> {
+            Runnable fin = nada;
+            try {
+                JSONObject v = new JSONObject(new String(bajar(SITIO + "version.json", 1 << 16), "UTF-8"));
+                a.ultimaBusqueda(ahora);
+                long yo = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).getLongVersionCode();
+                if (v.getLong("codigo") > yo) {
+                    byte[] apk = bajar(SITIO + v.getString("archivo"), 64 << 20);
+                    if (!v.getString("sha256").equalsIgnoreCase(resumen(apk))) throw new IOException("La descarga no coincide");
+                    File f = new File(c.getCacheDir(), "nueva.apk");
+                    try (OutputStream s = new FileOutputStream(f)) {
+                        s.write(apk);
+                    }
+                    if (!mismaFirma(c, f)) throw new IOException("La versión nueva no está firmada como esta");
+                    lista = f;
+                    nombreLista = v.getString("nombre");
+                    fin = () -> o.lista(nombreLista);
+                    Log.i("MiCamara", "Versión nueva lista: " + nombreLista);
+                }
+            } catch (IOException | JSONException | PackageManager.NameNotFoundException | RuntimeException e) {
+                Log.i("MiCamara", "Sin actualizar: " + e);
+            } finally {
+                buscando = false;
+            }
+            if (fin != null) pantalla.post(fin);
+        }, "actualizar").start();
+    }
+
+    private static byte[] bajar(String url, int maximo) throws IOException {
+        HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
+        h.setConnectTimeout(10_000);
+        h.setReadTimeout(20_000);
+        h.setUseCaches(false);
+        try {
+            if (h.getResponseCode() != 200) throw new IOException("HTTP " + h.getResponseCode());
+            ByteArrayOutputStream o = new ByteArrayOutputStream();
+            try (InputStream i = h.getInputStream()) {
+                byte[] b = new byte[1 << 15];
+                for (int n; (n = i.read(b)) > 0; ) {
+                    if (o.size() + n > maximo) throw new IOException("Demasiado grande");
+                    o.write(b, 0, n);
+                }
+            }
+            return o.toByteArray();
+        } finally {
+            h.disconnect();
+        }
+    }
+
+    private static String resumen(byte[] b) {
+        try {
+            StringBuilder s = new StringBuilder();
+            for (byte x : MessageDigest.getInstance("SHA-256").digest(b)) s.append(Character.forDigit(x >> 4 & 15, 16)).append(Character.forDigit(x & 15, 16));
+            return s.toString();
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    private static boolean mismaFirma(Context c, File f) throws PackageManager.NameNotFoundException {
+        PackageManager p = c.getPackageManager();
+        PackageInfo n = p.getPackageArchiveInfo(f.getPath(), PackageManager.GET_SIGNING_CERTIFICATES), y = p.getPackageInfo(c.getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES);
+        return n != null && c.getPackageName().equals(n.packageName) && n.signingInfo != null && y.signingInfo != null
+                && Arrays.equals(n.signingInfo.getApkContentsSigners(), y.signingInfo.getApkContentsSigners());
+    }
+
+    /** Al salir de la app, en Android 12 o más: se cambia sola sin molestar. Si Android quiere preguntar, se hace al volver. */
+    static void instalarSinMolestar(Context c) {
+        if (Build.VERSION.SDK_INT >= 31 && lista != null && pregunta == null && c.getPackageManager().canRequestPackageInstalls()) instalar(c);
+    }
+
+    /** La pregunta de Android que esté esperando, o null. */
+    static Intent pregunta() {
+        Intent i = pregunta;
+        pregunta = null;
+        return i;
+    }
+
+    static void instalar(Context contexto) {
+        Context c = contexto.getApplicationContext();
+        File f = lista;
+        if (f == null) return;
+        new Thread(() -> {
+            PackageInstaller in = c.getPackageManager().getPackageInstaller();
+            try {
+                PackageInstaller.SessionParams p = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+                p.setAppPackageName(c.getPackageName());
+                if (Build.VERSION.SDK_INT >= 31) p.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
+                int id = in.createSession(p);
+                try (PackageInstaller.Session s = in.openSession(id)) {
+                    try (OutputStream o = s.openWrite("app", 0, f.length()); InputStream i = new FileInputStream(f)) {
+                        byte[] b = new byte[1 << 16];
+                        for (int n; (n = i.read(b)) > 0; ) o.write(b, 0, n);
+                        s.fsync(o);
+                    }
+                    Intent r = new Intent(c, Resultado.class);
+                    s.commit(PendingIntent.getBroadcast(c, id, r, PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0)).getIntentSender());
+                }
+            } catch (IOException | RuntimeException e) {
+                Log.w("MiCamara", "No se ha podido instalar", e);
+            }
+        }, "instalar").start();
+    }
+
+    /** Lo que contesta Android a la instalación. */
+    public static final class Resultado extends BroadcastReceiver {
+        @SuppressWarnings("deprecation")
+        @Override public void onReceive(Context c, Intent i) {
+            int e = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
+            Log.i("MiCamara", "Instalación: " + e + " " + i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE));
+            if (e != PackageInstaller.STATUS_PENDING_USER_ACTION) return;
+            Intent p = i.getParcelableExtra(Intent.EXTRA_INTENT);
+            if (p == null) return;
+            PrincipalActivity a = PrincipalActivity.delante;
+            if (a != null) a.ir(p);
+            else pregunta = p;
+        }
+    }
+}

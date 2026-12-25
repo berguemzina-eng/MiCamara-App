@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/noche"
+    android:fillViewport="true"
+    android:focusable="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/titulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Conectar con el móvil"
+            android:textColor="@color/texto"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/ayuda"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.2"
+            android:maxWidth="560dp"
+            android:text="En el móvil donde ya tienes la cámara, abre Mi Cámara, toca los tres puntos, entra en «Tele y otros aparatos» y lee este código."
+            android:textColor="@color/apagado"
+            android:textSize="16sp" />
+
+        <ImageView
+            android:id="@+id/qr"
+            android:layout_width="250dp"
+            android:layout_height="250dp"
+            android:layout_marginTop="18dp"
+            android:contentDescription="Código QR para conectar" />
+
+        <Button
+            android:id="@+id/atras"
+            style="@style/BotonSuave"
+            android:layout_marginTop="18dp"
+            android:stateListAnimator="@null"
+            android:text="Cancelar"
+            android:textAllCaps="false" />
+    </LinearLayout>
+</ScrollView>

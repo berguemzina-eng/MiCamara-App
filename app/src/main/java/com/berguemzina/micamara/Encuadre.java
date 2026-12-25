@@ -1,0 +1,67 @@
+package com.berguemzina.micamara;
+
+import java.nio.ByteBuffer;
+
+/** Las cuentas para enseñarle una imagen al detector de personas: qué trozo mirar y cómo encogerlo. */
+final class Encuadre {
+    static final int LADO = 320;
+
+    private Encuadre() {}
+
+    /** El cuadrado {x, y, lado} que rodea lo que se ha movido, con sitio de sobra. */
+    static int[] recorte(boolean[] donde, int an, int al) {
+        int x0 = Movimiento.ANCHO, y0 = Movimiento.ALTO, x1 = -1, y1 = -1;
+        for (int i = 0; i < donde.length; i++) {
+            if (!donde[i]) continue;
+            int x = i % Movimiento.ANCHO, y = i / Movimiento.ANCHO;
+            x0 = Math.min(x0, x);
+            y0 = Math.min(y0, y);
+            x1 = Math.max(x1, x);
+            y1 = Math.max(y1, y);
+        }
+        if (x1 < 0) return new int[]{0, 0, Math.max(an, al)};
+        float cx = (x0 + x1 + 1) / 2f * an / Movimiento.ANCHO, cy = (y0 + y1 + 1) / 2f * al / Movimiento.ALTO;
+        float mide = Math.max((x1 - x0 + 1f) * an / Movimiento.ANCHO, (y1 - y0 + 1f) * al / Movimiento.ALTO);
+        int lado = Math.round(Math.min(Math.min(an, al), Math.max(mide * 1.8f, Math.min(an, al) * .4f)));
+        return new int[]{Math.round(Math.max(0, Math.min(an - lado, cx - lado / 2f))), Math.round(Math.max(0, Math.min(al - lado, cy - lado / 2f))), lado};
+    }
+
+    /** ¿Está la persona donde se ha movido algo? Alguien quieto en la calle tapada no cuenta. caja: arriba, izquierda, abajo, derecha, en puntos de la imagen. */
+    static boolean toca(boolean[] donde, float[] caja, int an, int al) {
+        float cx = (float) an / Movimiento.ANCHO, cy = (float) al / Movimiento.ALTO;
+        for (int i = 0; i < donde.length; i++) {
+            if (!donde[i]) continue;
+            float x = i % Movimiento.ANCHO * cx, y = i / Movimiento.ANCHO * cy;
+            if (x < caja[3] && x + cx > caja[1] && y < caja[2] && y + cy > caja[0]) return true;
+        }
+        return false;
+    }
+
+    /** Pone ese cuadrado, en rojo, verde y azul, a la medida del detector. Lo que cae fuera de la imagen queda gris. */
+    static void pintar(byte[] nv21, int an, int al, int[] r, ByteBuffer a) {
+        float paso = (float) r[2] / LADO;
+        int n = Math.max(1, Math.min(4, Math.round(paso)));
+        int color = an * al;
+        for (int j = 0; j < LADO; j++) {
+            for (int i = 0; i < LADO; i++) {
+                int cx = r[0] + (int) ((i + .5f) * paso), cy = r[1] + (int) ((j + .5f) * paso);
+                if (cx >= an || cy >= al) {
+                    a.put((byte) 127).put((byte) 127).put((byte) 127);
+                    continue;
+                }
+                int suma = 0;
+                for (int k = 0; k < n; k++) {
+                    int y = Math.min(al - 1, r[1] + (int) ((j + (k + .5f) / n) * paso)) * an;
+                    for (int q = 0; q < n; q++) suma += nv21[y + Math.min(an - 1, r[0] + (int) ((i + (q + .5f) / n) * paso))] & 255;
+                }
+                int c = color + cy / 2 * an + (cx & ~1);
+                float y = 1.164f * ((float) suma / (n * n) - 16), v = (nv21[c] & 255) - 128, u = (nv21[c + 1] & 255) - 128;
+                a.put(punto(y + 1.596f * v)).put(punto(y - .392f * u - .813f * v)).put(punto(y + 2.017f * u));
+            }
+        }
+    }
+
+    private static byte punto(float x) {
+        return (byte) Math.max(0, Math.min(255, Math.round(x)));
+    }
+}

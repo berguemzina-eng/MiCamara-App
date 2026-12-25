@@ -1,0 +1,270 @@
+Conecta la tele	صِل التلفاز
+Conecta el móvil	صِل الهاتف
+ al wifi de casa, el mismo de la cámara.	 بشبكة واي فاي المنزل، نفس شبكة الكاميرا.
+Buscando cámaras…	جارٍ البحث عن الكاميرات…
+No ha aparecido ninguna. Lo normal es que falte activar ONVIF: mira los pasos de abajo.	لم تظهر أي كاميرا. غالبًا يجب تفعيل ONVIF: اتبع الخطوات في الأسفل.
+Toca tu cámara para entrar.	المس كاميرتك للدخول.
+Cámara	كاميرا
+  ·  Ya la tienes	  ·  موجودة لديك
+Tele y otros aparatos	التلفاز وأجهزة أخرى
+Pasa tus cámaras a la tele o a otro móvil tuyo sin escribir contraseñas. En la tele, abre Mi Cámara y entra en «Más», «Conectar con el móvil». Saldrá un código QR.	انقل كاميراتك إلى التلفاز أو إلى هاتف آخر لك دون كتابة كلمات المرور. في التلفاز، افتح Mi Cámara وادخل إلى «المزيد» ثم «الربط بالهاتف». سيظهر رمز QR.
+Vigila en vez de este móvil	يراقب بدلًا من هذا الهاتف
+Los avisos te llegan aquí y el móvil casi no gasta	تصلك التنبيهات هنا ولا يكاد الهاتف يستهلك البطارية
+Así no gastas batería. Tiene que estar siempre enchufado y con wifi.	هكذا لا تستهلك البطارية. يجب أن يبقى موصولًا بالكهرباء وبالواي فاي دائمًا.
+Avisos en su pantalla	تنبيهات على شاشته
+Una foto en la esquina, encima de lo que estés viendo	صورة في الزاوية فوق ما تشاهده
+Pasarle las cámaras otra vez	إرسال الكاميرات إليه من جديد
+Si has añadido alguna o cambiado la contraseña	إذا أضفت كاميرا أو غيّرت كلمة المرور
+Hecho	تم
+Quitar	إزالة
+Deja de estar conectado con este aparato	يتوقف الربط مع هذا الجهاز
+¿Quitar “	إزالة “
+”?	”؟
+Las cámaras que ya tiene se quedan en él; bórralas allí si no las quieres.	تبقى الكاميرات الموجودة فيه؛ احذفها من هناك إن لم تعد تريدها.
+Cancelar	إلغاء
+Conectar otro	ربط جهاز آخر
+Leer un código QR	قراءة رمز QR
+El que sale en la tele o en el otro móvil	الرمز الظاهر على التلفاز أو على الهاتف الآخر
+ no contesta. Mira que esté encendido y en el mismo wifi.	 لا يستجيب. تأكد من أنه يعمل وعلى نفس الواي فاي.
+Movimiento en 	حركة في 
+Vigilando	يراقب
+Apagada	متوقفة
+Entra para ver tus cámaras	ادخل لرؤية كاميراتك
+Compartir el vídeo	مشاركة الفيديو
+Compartir la foto	مشاركة الصورة
+Cuadrícula de la zona que se vigila	شبكة المنطقة المراقَبة
+Traer las cámaras	جلب الكاميرات
+Este aparato tiene que estar en el wifi de casa.	يجب أن يكون هذا الجهاز على واي فاي المنزل.
+Conectado con 	متصل مع 
+. Recibiendo las cámaras…	. جارٍ استلام الكاميرات…
+Escribir la dirección	كتابة العنوان
+Entrar en la cámara	الدخول إلى الكاميرا
+Conectar	اتصال
+Escribe la dirección de la cámara.	اكتب عنوان الكاميرا.
+Conectando…	جارٍ الاتصال…
+El móvil no está conectado al wifi de casa.	الهاتف غير متصل بواي فاي المنزل.
+La dirección no está bien escrita. Es algo como 192.168.1.40.	العنوان غير صحيح. يكون مثل 192.168.1.40.
+Esa dirección no contesta como una cámara. Mira que ONVIF esté activado en la app de Tuya.	هذا العنوان لا يستجيب ككاميرا. تأكد من تفعيل ONVIF في تطبيق Tuya.
+La cámara no acepta esa contraseña. Es la que pusiste al activar ONVIF, no la de tu cuenta de Tuya.	الكاميرا لا تقبل كلمة المرور هذه. المطلوب هي التي وضعتها عند تفعيل ONVIF، وليست كلمة مرور حساب Tuya.
+La cámara no contesta. Mira que esté encendida y en el mismo wifi que el móvil.	الكاميرا لا تستجيب. تأكد من أنها تعمل وعلى نفس الواي فاي مع الهاتف.
+Mi cámara	كاميرتي
+Cámara 	كاميرا 
+El teléfono no ha podido guardar la cámara. Prueba otra vez.	لم يتمكن الهاتف من حفظ الكاميرا. حاول مرة أخرى.
+Sin permiso de cámara no puedo leer el código. Puedes darlo en los ajustes del teléfono.	لا يمكن قراءة الرمز دون إذن الكاميرا. يمكنك منحه من إعدادات الهاتف.
+No se puede usar la cámara ahora mismo. Cierra otras apps que la usen y vuelve a entrar.	لا يمكن استخدام الكاميرا الآن. أغلق التطبيقات الأخرى التي تستخدمها ثم ادخل من جديد.
+Ese código no es de Mi Cámara. Busca el que sale en la tele, en «Conectar con el móvil».	هذا الرمز ليس من Mi Cámara. ابحث عن الرمز الظاهر على التلفاز في «الربط بالهاتف».
+¿Conectar con este aparato?	هل تريد الربط مع هذا الجهاز؟
+Se le pasarán tus cámaras y sus contraseñas, cifradas y sin salir de tu casa. Hazlo solo si es un aparato tuyo.\n\nDirección: 	ستُرسل إليه كاميراتك وكلمات مرورها مشفرة ودون أن تخرج من منزلك. افعل ذلك فقط إذا كان الجهاز لك.\n\nالعنوان: 
+Otro aparato	جهاز آخر
+No se ha podido conectar. Mira que los dos aparatos estén en el mismo wifi y que el código siga en la pantalla.	تعذّر الربط. تأكد من أن الجهازين على نفس الواي فاي وأن الرمز ما زال على الشاشة.
+Entendido	فهمت
+Copiado	تم النسخ
+¿Borrar todo?	حذف الكل؟
+Se borra todo lo de esta lista. Lo que hayas guardado en la galería se queda.	سيُحذف كل ما في هذه القائمة. ما حفظته في معرض الصور يبقى.
+Borrar	حذف
+Preparando los vídeos…	جارٍ تجهيز الفيديوهات…
+Aquí saldrá cada día en menos de un minuto. Se va haciendo solo mientras se vigila.	هنا سيظهر كل يوم في أقل من دقيقة. يُنشأ تلقائيًا أثناء المراقبة.
+Aquí saldrán los movimientos con su foto y su vídeo. Actívalo en los tres puntos, en Vigilancia y avisos.	هنا ستظهر الحركات مع صورها وفيديوهاتها. فعّل ذلك من النقاط الثلاث، في «المراقبة والتنبيهات».
+Aquí saldrá todo lo grabado, en trozos de diez minutos. Actívalo en Vigilancia y avisos, en Grabar siempre.	هنا سيظهر كل ما سُجّل، في مقاطع من عشر دقائق. فعّل ذلك من «المراقبة والتنبيهات»، في «تسجيل دائم».
+Cámara quitada	كاميرا محذوفة
+hoy	اليوم
+ayer	أمس
+hoy a las 	اليوم على 
+ayer a las 	أمس على 
+ min	 دقيقة
+  ·  El día entero	  ·  اليوم كاملًا
+  ·  Vídeo	  ·  فيديو
+  ·  Foto	  ·  صورة
+Ver 	عرض 
+ en grande	 بحجم كبير
+Contraseña mala. Toca para cambiarla.	كلمة المرور خاطئة. المس لتغييرها.
+No contesta	لا تستجيب
+Sin wifi de casa	لا يوجد واي فاي المنزل
+Activado	مفعّل
+Desactivado	غير مفعّل
+Conectando con la cámara…	جارٍ الاتصال بالكاميرا…
+Conecta la tele al wifi de casa para ver la cámara.	صِل التلفاز بواي فاي المنزل لرؤية الكاميرا.
+No estás en el wifi de casa. Desde fuera se ve con una VPN.	لست على واي فاي المنزل. من الخارج يمكن رؤيتها عبر VPN.
+Cómo verla desde fuera	كيف أراها من الخارج
+La cámara no contesta. Mira que esté encendida, que estés en el wifi de casa y que no la tengas abierta en otro aparato. Sigo intentándolo.	الكاميرا لا تستجيب. تأكد من أنها تعمل، وأنك على واي فاي المنزل، وأنها ليست مفتوحة على جهاز آخر. ما زلت أحاول.
+La cámara ya no acepta la contraseña guardada.	لم تعد الكاميرا تقبل كلمة المرور المحفوظة.
+Escribir la contraseña	كتابة كلمة المرور
+No se ha podido guardar el vídeo	تعذّر حفظ الفيديو
+Vídeo guardado hasta el corte	حُفظ الفيديو حتى لحظة الانقطاع
+Vídeo guardado	تم حفظ الفيديو
+Sin sonido	بلا صوت
+Sonido	الصوت
+Sonido activado	الصوت مفعّل
+Sonido apagado	الصوت متوقف
+Foto	صورة
+Parar	إيقاف
+Grabar	تسجيل
+Reducir	تصغير
+Ampliar	تكبير
+Rebobinar	إعادة
+Aclarar	تفتيح
+Historial	السجل
+Colgar	إنهاء
+Hablar	تحدث
+Todas	الكل
+Más	المزيد
+En vivo	مباشر
+Grabando %02d:%02d	تسجيل %02d:%02d
+No se ha podido guardar la foto	تعذّر حفظ الصورة
+Foto guardada	تم حفظ الصورة
+Está en la galería, en la carpeta Mi Camara	موجود في معرض الصور، في مجلد Mi Camara
+No se ha podido rebobinar	تعذّرت الإعادة
+, hace un momento	، قبل لحظات
+Espera unos segundos: aún no hay nada que rebobinar	انتظر بضع ثوانٍ: لا يوجد بعد ما يمكن إعادته
+Vigilancia y avisos	المراقبة والتنبيهات
+Ventana flotante	نافذة عائمة
+Entrar con huella	الدخول بالبصمة
+Verla fuera de casa	رؤيتها من خارج المنزل
+Hablar por la cámara	التحدث عبر الكاميرا
+Conectar con el móvil	الربط بالهاتف
+Vigilancia	المراقبة
+Permitir avisos en pantalla	السماح بالتنبيهات على الشاشة
+Cambiar el nombre	تغيير الاسم
+Cambiar la contraseña	تغيير كلمة المرور
+Añadir otra cámara	إضافة كاميرا أخرى
+Quitar esta cámara	إزالة هذه الكاميرا
+Buscar versión nueva	البحث عن إصدار جديد
+Buscando…	جارٍ البحث…
+No hay ninguna versión nueva	لا يوجد إصدار جديد
+Nombre de la cámara	اسم الكاميرا
+Guardar	حفظ
+Las fotos y los vídeos que hayas guardado se quedan en la galería.	تبقى الصور والفيديوهات التي حفظتها في معرض الصور.
+Preguntando a la cámara…	جارٍ سؤال الكاميرا…
+Sin permiso de micrófono no se puede hablar	لا يمكن التحدث دون إذن الميكروفون
+Ya puedes hablar: toca Hablar, di lo que quieras y cuelga	يمكنك التحدث الآن: المس «تحدث»، قل ما تريد ثم أنهِ
+Esta cámara no deja hablar desde otra app. Hazlo desde la de Tuya.	هذه الكاميرا لا تسمح بالتحدث من تطبيق آخر. استخدم تطبيق Tuya لذلك.
+Activa la ventana flotante de Mi Cámara en los ajustes del teléfono	فعّل النافذة العائمة لتطبيق Mi Cámara من إعدادات الهاتف
+Este teléfono no deja usar la ventana flotante	هذا الهاتف لا يسمح بالنافذة العائمة
+Actívalo en Ajustes, Aplicaciones, Acceso especial, Mostrar sobre otras apps	فعّله من الإعدادات، التطبيقات، الوصول الخاص، الظهور فوق التطبيقات الأخرى
+Versión 	الإصدار 
+ lista  ·  Instalar	 جاهز  ·  تثبيت
+Instalando…	جارٍ التثبيت…
+Permitir instalar	السماح بالتثبيت
+La primera vez Android pide permiso para que Mi Cámara se actualice. Actívalo, vuelve aquí y toca Instalar otra vez.	في المرة الأولى يطلب Android إذنًا ليتمكن Mi Cámara من التحديث. فعّله ثم عد إلى هنا والمس «تثبيت» مرة أخرى.
+Ahora no	ليس الآن
+Abrir ajustes	فتح الإعدادات
+No se ha podido abrir este vídeo	تعذّر فتح هذا الفيديو
+Movimiento	حركة
+Guardado en la galería	حُفظ في معرض الصور
+No se ha podido guardar	تعذّر الحفظ
+Pausa	إيقاف مؤقت
+Ver	عرض
+Vigila 	المراقِب: 
+Este móvil recibe sus avisos y casi no gasta. Toca para cambiarlo.	هذا الهاتف يستقبل تنبيهاته ولا يكاد يستهلك البطارية. المس للتغيير.
+Cámaras	الكاميرات
+Avisar si se mueve algo	تنبيه عند وجود حركة
+Zona de 	منطقة 
+Mira toda la imagen	يراقب الصورة كاملة
+Hay zonas que no mira	هناك مناطق لا يراقبها
+Cuándo	متى
+Solo a unas horas	في ساعات محددة فقط
+Vigila de 	يراقب من 
+ a 	 إلى 
+Ahora vigila todo el día	يراقب الآن طوال اليوم
+Qué hace	ماذا يفعل
+Guardar un vídeo	حفظ فيديو
+Desde unos segundos antes del movimiento	ابتداءً من ثوانٍ قبل الحركة
+Con todo el detalle	بأعلى جودة
+Se ve mejor quién es, y gasta algo más de batería	يظهر الشخص بوضوح أكبر، ويستهلك بطارية أكثر قليلًا
+Avisar si la cámara se apaga	تنبيه إذا توقفت الكاميرا
+O si se queda sin wifi	أو إذا انقطع عنها الواي فاي
+Grabar siempre	تسجيل دائم
+Guarda todo y borra solo lo más viejo. Se para mientras miras la cámara en este aparato.	يحفظ كل شيء ويحذف الأقدم تلقائيًا. يتوقف أثناء مشاهدتك الكاميرا على هذا الجهاز.
+Todo el día, no solo los movimientos	طوال اليوم، وليس الحركات فقط
+Hasta 	حتى 
+ GB	 جيغابايت
+Ahora ocupa 	يشغل الآن 
+ GB, y quedan 	 جيغابايت، والمتبقي 
+ GB libres	 جيغابايت
+Alarma fuerte	إنذار قوي
+Suena de 	يرن من 
+, aunque el móvil esté en silencio	، حتى لو كان الهاتف صامتًا
+Suena como un despertador, aunque el móvil esté en silencio	يرن كالمنبه، حتى لو كان الهاتف صامتًا
+Probar la alarma	تجربة الإنذار
+Suena 5 segundos	يرن 5 ثوانٍ
+Empieza a las 	يبدأ على 
+Toca para cambiarla	المس للتغيير
+Acaba a las 	ينتهي على 
+¿Cuánto espacio puede usar?	ما المساحة المسموح باستخدامها؟
+Sin notificaciones	لا توجد إشعارات
+Sin ese permiso no puedo avisarte. Actívalo en los ajustes del teléfono, en las notificaciones de Mi Cámara.	لا يمكنني تنبيهك دون هذا الإذن. فعّله من إعدادات الهاتف، في إشعارات Mi Cámara.
+Para que no se duerma	حتى لا يتوقف
+Permitir	سماح
+Vigilancia en marcha	المراقبة تعمل
+Avisos de movimiento	تنبيهات الحركة
+Empezando…	جارٍ البدء…
+Esperando a 	في انتظار 
+Lista para tus otros aparatos	جاهز لأجهزتك الأخرى
+Descansando hasta las 	متوقف حتى الساعة 
+En pausa hasta que vuelvas al wifi de casa	متوقف مؤقتًا حتى تعود إلى واي فاي المنزل
+Toca para ver la cámara	المس لرؤية الكاميرا
+Ver el historial	عرض السجل
+Parar alarma	إيقاف الإنذار
+ no contesta	 لا تستجيب
+Puede haberse apagado o quedado sin wifi.	ربما توقفت أو انقطع عنها الواي فاي.
+Puede haberse apagado o quedado sin wifi. La vigilancia sigue sola en cuanto vuelva.	ربما توقفت أو انقطع عنها الواي فاي. تستمر المراقبة تلقائيًا عند عودتها.
+No puedo vigilar 	لا يمكنني مراقبة 
+La cámara ya no acepta la contraseña. Toca para cambiarla.	لم تعد الكاميرا تقبل كلمة المرور. المس لتغييرها.
+Imagen de la cámara. Toca dos veces para acercar.	صورة الكاميرا. المس مرتين للتقريب.
+  ·  Toca para verla	  ·  المس لرؤيتها
+Aún no hay imagen de esta cámara. Ábrela una vez en directo y vuelve.	لا توجد صورة لهذه الكاميرا بعد. افتحها مرة في البث المباشر ثم عد.
+Deja al menos un cuadro sin tapar	اترك مربعًا واحدًا على الأقل دون تغطية
+Volver	رجوع
+Todas las cámaras	كل الكاميرات
+Apunta al código QR del otro aparato	وجّه الهاتف نحو رمز QR على الجهاز الآخر
+En el móvil donde ya tienes la cámara, abre Mi Cámara, toca los tres puntos, entra en «Tele y otros aparatos» y lee este código.	في الهاتف الذي توجد فيه الكاميرا، افتح Mi Cámara، والمس النقاط الثلاث، وادخل إلى «التلفاز وأجهزة أخرى» ثم اقرأ هذا الرمز.
+Código QR para conectar	رمز QR للربط
+Añadir cámara	إضافة كاميرا
+En tu wifi	على شبكتك
+Buscar otra vez	البحث مرة أخرى
+Si no aparece o no sabes la contraseña	إذا لم تظهر أو لم تعرف كلمة المرور
+1.  Abre la cámara en la app de Tuya y entra en sus ajustes, arriba a la derecha.\n2.  Busca ONVIF y actívalo.\n3.  Pon ahí una contraseña. Es la que te pedirá esta app.	1.  افتح الكاميرا في تطبيق Tuya وادخل إلى إعداداتها في الأعلى.\n2.  ابحث عن ONVIF وفعّله.\n3.  ضع هناك كلمة مرور. هي التي سيطلبها منك هذا التطبيق.
+Traerlas de otro aparato con un QR	جلبها من جهاز آخر برمز QR
+Escribir la dirección a mano	كتابة العنوان يدويًا
+Borrar todo el historial	حذف السجل كله
+Movimientos	الحركات
+Todo el día	طوال اليوم
+Resumen rápido	ملخص سريع
+Foto del movimiento	صورة الحركة
+Avance del vídeo	تقدم الفيديو
+Compartir	مشاركة
+Última imagen de la cámara	آخر صورة من الكاميرا
+Opciones de la cámara	خيارات الكاميرا
+Mi Cámara está cerrada	Mi Cámara مقفل
+Abrir con huella	فتح بالبصمة
+Zona que se vigila	المنطقة المراقَبة
+Pinta de rojo con el dedo lo que no quieres vigilar, como la calle o un árbol. Pasa otra vez para destaparlo.	لوّن بإصبعك بالأحمر ما لا تريد مراقبته، كالشارع أو شجرة. مرّر مرة أخرى لإزالته.
+Quitar todo	إزالة الكل
+Dirección, por ejemplo 192.168.1.40	العنوان، مثلًا 192.168.1.40
+Contraseña de ONVIF	كلمة مرور ONVIF
+Mostrar contraseña	إظهار كلمة المرور
+Usuario (casi siempre es admin)	اسم المستخدم (غالبًا admin)
+Una VPN hace que el móvil esté como en casa aunque estés en la calle, sin abrir la cámara a internet. Con Tailscale es gratis y se hace una sola vez. Hace falta un aparato siempre encendido en casa: sirve la tele.	شبكة VPN تجعل هاتفك كأنه في المنزل حتى وأنت في الخارج، دون فتح الكاميرا على الإنترنت. مع Tailscale الأمر مجاني ويُضبط مرة واحدة. يلزم جهاز يعمل دائمًا في المنزل: التلفاز يكفي.
+1. En la tele	1. في التلفاز
+Instala Tailscale desde Play Store y entra con tu cuenta de Google.	ثبّت Tailscale من Play Store وادخل بحساب Google.
+2. En la tele, dentro de Tailscale	2. في التلفاز، داخل Tailscale
+Abre Settings, entra en Subnet routing y añade esta dirección, que es la de tu casa:	افتح Settings وادخل إلى Subnet routing وأضف هذا العنوان، وهو عنوان منزلك:
+Copiar	نسخ
+3. En el móvil	3. في الهاتف
+Abre la página de Tailscale con la misma cuenta, toca los tres puntos de la tele, entra en Edit route settings y marca esa dirección. En el mismo menú, toca Disable key expiry para que no caduque.	افتح صفحة Tailscale بنفس الحساب، والمس النقاط الثلاث بجانب التلفاز، وادخل إلى Edit route settings وحدّد ذلك العنوان. وفي القائمة نفسها المس Disable key expiry حتى لا تنتهي صلاحيته.
+Abrir la página	فتح الصفحة
+4. En el móvil	4. في الهاتف
+Instala Tailscale, entra con la misma cuenta y enciéndelo.	ثبّت Tailscale وادخل بنفس الحساب وشغّله.
+Instalar Tailscale	تثبيت Tailscale
+5. Pruébalo	5. جرّبه
+Apaga el wifi del móvil y abre Mi Cámara con los datos. Si la tele se queda sin corriente o sin wifi, desde fuera no se verá.	أطفئ واي فاي الهاتف وافتح Mi Cámara ببيانات الهاتف. إذا انقطعت الكهرباء أو الواي فاي عن التلفاز فلن تُرى الكاميرا من الخارج.
+Como el aparato	مثل لغة الجهاز
+Android para las apps cuando apagas la pantalla. Para poder avisarte, deja que Mi Cámara funcione en segundo plano. Gastará más batería.	يوقف Android التطبيقات عند إطفاء الشاشة. حتى أتمكن من تنبيهك، اسمح لتطبيق Mi Cámara بالعمل في الخلفية. سيستهلك بطارية أكثر.
+Se guarda y se ve en 	يُحفظ ويُشاهد في 
+Preparando el último minuto…	جارٍ تجهيز آخر دقيقة…
+Solo personas	الأشخاص فقط
+Lo demás queda en el historial, sin avisar	الباقي يُحفظ في السجل دون تنبيه
+Que no avise por un gato, un coche o una rama	حتى لا ينبّه بسبب قطة أو سيارة أو غصن
+  ·  Sin personas	  ·  بدون أشخاص
+Una persona	شخص
+Una persona en 	شخص في 

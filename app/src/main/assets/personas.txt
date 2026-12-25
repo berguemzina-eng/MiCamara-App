@@ -1,0 +1,3 @@
+personas.tflite es EfficientDet-Lite0 (tensorflow/efficientdet/lite0/detection/1), de Google.
+Licencia Apache 2.0: https://www.apache.org/licenses/LICENSE-2.0
+Descargado de https://huggingface.co/litert-community/efficientdet

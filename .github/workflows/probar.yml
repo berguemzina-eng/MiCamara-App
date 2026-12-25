@@ -1,0 +1,116 @@
+# Instala la app en un móvil emulado, la conecta a la cámara de mentira
+# (pruebas/camara.py) y guarda las capturas en las ramas "capturas-*".
+# Se lanza a mano o desde la rama "pruebas".
+name: Probar en emuladores
+
+on:
+  push:
+    branches: [pruebas, 'pruebas-*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: probar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Firma
+        id: firma
+        env:
+          FIRMA: ${{ secrets.FIRMA }}
+        run: sh firma.sh
+
+      - run: ./gradlew --no-daemon assembleRelease lintRelease
+      - name: Lo que dice la revisión del código
+        if: always()
+        run: cat app/build/reports/lint-results-release.txt app/build/intermediates/lint_intermediate_text_report/release/*/lint-results-release.txt 2>/dev/null || true
+      - run: cp app/build/outputs/apk/release/app-release.apk app.apk
+      - name: Una versión vieja, para probar que se actualiza
+        run: |
+          GITHUB_RUN_NUMBER=1 ./gradlew --no-daemon -q assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk vieja.apk
+      # Por la caché y no como "artifact": el sitio para esos archivos es muy limitado.
+      - uses: actions/cache/save@v5
+        with:
+          path: |
+            app.apk
+            vieja.apk
+          key: app-${{ github.run_id }}-${{ github.run_attempt }}
+
+  emular:
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      IMAGEN: ${{ contains(matrix.nombre, 'tele') && 'system-images;android-34;android-tv;x86' || 'system-images;android-35;default;x86_64' }}
+      APARATO: ${{ contains(matrix.nombre, 'tele') && 'tv_1080p' || 'pixel_7' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # "pruebas" lo prueba todo; "pruebas-tele", por ejemplo, solo la tele.
+        nombre: ${{ fromJSON(github.ref_name == 'pruebas-tele' && '["tele"]' || github.ref_name == 'pruebas-nuevo' && '["nuevo"]' || github.ref_name == 'pruebas-actualizar' && '["actualizar"]' || github.ref_name == 'pruebas-vigilar' && '["vigilar"]' || github.ref_name == 'pruebas-movil' && '["movil"]' || github.ref_name == 'pruebas-enlacetele' && '["enlacetele"]' || github.ref_name == 'pruebas-enlacemovil' && '["enlacemovil"]' || github.ref_name == 'pruebas-enlace' && '["enlacetele","enlacemovil"]' || github.ref_name == 'pruebas-siempre' && '["siempre"]' || github.ref_name == 'pruebas-personas' && '["personas"]' || github.ref_name == 'pruebas-cuatro' && '["personas","siempre","enlacetele"]' || github.ref_name == 'pruebas-dos' && '["siempre","movil"]' || github.ref_name == 'pruebas-final' && '["siempre","movil","vigilar","tele"]' || github.ref_name == 'pruebas-tres' && '["movil","vigilar","tele"]' || '["movil","nuevo","vigilar","tele","actualizar","enlacetele","enlacemovil","siempre","personas"]') }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v5
+        with:
+          path: |
+            app.apk
+            vieja.apk
+          key: app-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - name: Encender el emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg python3-pil psmisc python3-cryptography python3-pyzbar libzbar0 > /dev/null 2>&1
+          sudo chmod 666 /dev/kvm; ls -la /dev/kvm
+          # El emulador necesita sitio; el NDK ocupa mucho y aquí no se usa.
+          sudo rm -rf "$ANDROID_HOME/ndk" /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h / | tail -1
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          (yes || true) | sdkmanager --install emulator platform-tools "${{ env.IMAGEN }}" > /dev/null
+          # Todos con la misma carpeta y la misma llave; si no, la tele no deja entrar a adb.
+          export ANDROID_USER_HOME="$HOME/.android" ANDROID_EMULATOR_HOME="$HOME/.android" ANDROID_AVD_HOME="$HOME/avd"
+          mkdir -p "$ANDROID_USER_HOME" "$ANDROID_AVD_HOME" "$HOME/.config/.android"
+          adb keygen "$ANDROID_USER_HOME/adbkey"
+          cp "$ANDROID_USER_HOME"/adbkey* "$HOME/.config/.android/"
+          export ADB_VENDOR_KEYS="$ANDROID_USER_HOME/adbkey"
+          echo "ADB_VENDOR_KEYS=$ADB_VENDOR_KEYS" >> "$GITHUB_ENV"
+          adb kill-server; adb start-server
+          echo no | avdmanager create avd -n aparato -k "${{ env.IMAGEN }}" -d ${{ env.APARATO }}
+          sed -i '/^disk.dataPartition.size/d' "$ANDROID_AVD_HOME/aparato.avd/config.ini"
+          echo 'disk.dataPartition.size=6G' >> "$ANDROID_AVD_HOME/aparato.avd/config.ini"
+          nohup emulator -avd aparato -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -memory 3072 > emulador.log 2>&1 &
+          for i in $(seq 100); do
+            [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && listo=1 && break
+            jobs %1 > /dev/null 2>&1 && kill -0 $! 2>/dev/null || { echo "El emulador se ha cerrado"; break; }
+            sleep 3
+          done
+          tail -40 emulador.log
+          [ "$listo" = 1 ]
+          adb shell getprop ro.build.version.release
+      - name: Probar
+        run: /usr/bin/python3 pruebas/${{ matrix.nombre }}.py
+      - name: Guardar las capturas
+        if: always()
+        run: |
+          mkdir -p capturas
+          cp emulador.log capturas/ || true
+          timeout 20 adb logcat -d > capturas/registro.txt || true
+          cd capturas && git init -q && git checkout -q -b capturas-${{ matrix.nombre }}
+          git config user.name pruebas && git config user.email pruebas@localhost
+          git add -A && git commit -q -m "Capturas de $GITHUB_SHA"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" capturas-${{ matrix.nombre }}

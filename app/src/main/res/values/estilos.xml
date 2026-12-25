@@ -1,0 +1,52 @@
+<resources>
+    <style name="Tema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/noche</item>
+        <item name="android:colorBackground">@color/pared</item>
+        <item name="android:colorBackgroundFloating">@color/pared</item>
+        <item name="android:colorPrimary">@color/noche</item>
+        <item name="android:colorAccent">@color/farol</item>
+        <item name="android:textColorPrimary">@color/texto</item>
+        <item name="android:textColorSecondary">@color/apagado</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:alertDialogTheme">@style/Dialogo</item>
+    </style>
+    <style name="Dialogo" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/farol</item>
+        <item name="android:windowBackground">@drawable/dialogo</item>
+        <item name="android:textColorPrimary">@color/texto</item>
+        <item name="android:textColorSecondary">@color/apagado</item>
+    </style>
+    <style name="Mando">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">68dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/mando</item>
+        <item name="android:background">@drawable/tocar</item>
+    </style>
+    <style name="Boton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/sobre_farol</item>
+        <item name="android:background">@drawable/boton</item>
+    </style>
+    <style name="BotonSuave" parent="Boton">
+        <item name="android:textColor">@color/texto</item>
+        <item name="android:background">@drawable/boton_suave</item>
+    </style>
+</resources>

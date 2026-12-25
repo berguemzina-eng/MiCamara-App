@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/noche">
+
+    <com.berguemzina.micamara.Visor
+        android:id="@+id/visor"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/arriba"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/noche"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="8dp">
+
+            <TextView
+                android:id="@+id/titulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/texto"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/menu"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/tocar"
+                android:contentDescription="Opciones de la cámara"
+                android:src="@drawable/mas" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:id="@+id/fichas_marco"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/fichas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/estado"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="14dp"
+        android:background="@drawable/pastilla"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="6dp"
+        android:visibility="gone">
+
+        <View
+            android:id="@+id/estado_punto"
+            android:layout_width="9dp"
+            android:layout_height="9dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/punto" />
+
+        <TextView
+            android:id="@+id/estado_texto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFeatureSettings="tnum"
+            android:textColor="@color/texto"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/espera"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_margin="24dp"
+        android:background="@drawable/pastilla"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <ProgressBar
+            android:id="@+id/espera_rueda"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:id="@+id/espera_texto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.15"
+            android:maxWidth="280dp"
+            android:textColor="@color/texto"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/espera_boton"
+            style="@style/Boton"
+            android:layout_marginTop="16dp"
+            android:stateListAnimator="@null"
+            android:textAllCaps="false"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/mandos"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@color/noche"
+        android:orientation="vertical"
+        android:paddingStart="8dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/sonido"
+                style="@style/Mando"
+                android:drawableTop="@drawable/sonido_no"
+                android:text="Sonido" />
+
+            <TextView
+                android:id="@+id/foto"
+                style="@style/Mando"
+                android:drawableTop="@drawable/foto"
+                android:text="Foto" />
+
+            <TextView
+                android:id="@+id/grabar"
+                style="@style/Mando"
+                android:drawableTop="@drawable/grabar"
+                android:text="Grabar" />
+
+            <TextView
+                android:id="@+id/grande"
+                style="@style/Mando"
+                android:drawableTop="@drawable/grande"
+                android:text="Ampliar" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/rebobinar"
+                style="@style/Mando"
+                android:drawableTop="@drawable/rebobinar"
+                android:text="Rebobinar" />
+
+            <TextView
+                android:id="@+id/aclarar"
+                style="@style/Mando"
+                android:drawableTop="@drawable/aclarar"
+                android:text="Aclarar" />
+
+            <TextView
+                android:id="@+id/historial"
+                style="@style/Mando"
+                android:drawableTop="@drawable/historial"
+                android:text="Historial" />
+
+            <TextView
+                android:id="@+id/hablar"
+                style="@style/Mando"
+                android:drawableTop="@drawable/hablar"
+                android:text="Hablar"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/todas"
+                style="@style/Mando"
+                android:drawableTop="@drawable/todas"
+                android:text="Todas"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/mas"
+                style="@style/Mando"
+                android:drawableTop="@drawable/mas_mando"
+                android:text="Más" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/novedad"
+        style="@style/Boton"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_margin="12dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/aviso"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_margin="16dp"
+        android:background="@drawable/aviso"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingEnd="10dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/aviso_texto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:paddingTop="8dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="8dp"
+            android:textColor="@color/noche"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/aviso_ver"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/tocar_oscuro"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="Ver"
+            android:textColor="@color/noche"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/aviso_compartir"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/tocar_oscuro"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="Compartir"
+            android:textColor="@color/noche"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/cerrojo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/noche"
+        android:clickable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:importantForAccessibility="no"
+            android:src="@mipmap/icono" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Mi Cámara está cerrada"
+            android:textColor="@color/texto"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/abrir"
+            style="@style/Boton"
+            android:layout_marginTop="24dp"
+            android:stateListAnimator="@null"
+            android:text="Abrir con huella"
+            android:textAllCaps="false" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,11 @@
+<resources>
+    <color name="noche">#0E1A20</color>
+    <color name="pared">#192A32</color>
+    <color name="borde">#2D424C</color>
+    <color name="texto">#EFF4F2</color>
+    <color name="apagado">#A3B6BA</color>
+    <color name="farol">#F5B84A</color>
+    <color name="sobre_farol">#2A1C00</color>
+    <color name="rojo">#F06A5E</color>
+    <color name="velo">#B30E1A20</color>
+</resources>

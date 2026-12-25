@@ -1,0 +1,1 @@
+Nuevo: avisar solo si es una persona. Está en Vigilancia y avisos, en Solo personas.
