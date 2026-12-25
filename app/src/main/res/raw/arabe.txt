@@ -308,3 +308,4 @@ El bot sigue existiendo en Telegram. Si quieres borrarlo del todo, escribe /dele
 Cuando no estoy en casa	عندما لا أكون في المنزل
 La foto y el vídeo, sin VPN	الصورة والفيديو، دون VPN
  vuelve a funcionar	 تعمل من جديد
+No se ha podido buscar. Mira que haya internet y prueba en un rato.	تعذّر البحث. تأكد من الإنترنت وحاول بعد قليل.

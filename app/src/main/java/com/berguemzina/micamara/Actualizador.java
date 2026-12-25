@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -53,7 +54,8 @@ final class Actualizador {
         return nombreLista;
     }
 
-    static void buscar(Context contexto, boolean yaMismo, Oyente o, Runnable nada) {
+    /** nada: no hay otra versión. fallo: no se ha podido saber. */
+    static void buscar(Context contexto, boolean yaMismo, Oyente o, Runnable nada, Runnable fallo) {
         Context c = contexto.getApplicationContext();
         Almacen a = new Almacen(c);
         long ahora = System.currentTimeMillis();
@@ -67,7 +69,7 @@ final class Actualizador {
         new Thread(() -> {
             Runnable fin = nada;
             try {
-                JSONObject v = new JSONObject(new String(bajar(SITIO + "version.json", 1 << 16), "UTF-8"));
+                JSONObject v = new JSONObject(new String(bajar(SITIO + "version.json?" + ahora / 60_000, 1 << 16), "UTF-8"));
                 a.ultimaBusqueda(ahora);
                 long yo = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).getLongVersionCode();
                 if (v.getLong("codigo") > yo) {
@@ -85,6 +87,7 @@ final class Actualizador {
                 }
             } catch (IOException | JSONException | PackageManager.NameNotFoundException | RuntimeException e) {
                 Log.i("MiCamara", "Sin actualizar: " + e);
+                fin = fallo;
             } finally {
                 buscando = false;
             }
@@ -123,11 +126,20 @@ final class Actualizador {
         }
     }
 
+    @SuppressWarnings({"deprecation", "PackageManagerGetSignatures"})
     private static boolean mismaFirma(Context c, File f) throws PackageManager.NameNotFoundException {
         PackageManager p = c.getPackageManager();
-        PackageInfo n = p.getPackageArchiveInfo(f.getPath(), PackageManager.GET_SIGNING_CERTIFICATES), y = p.getPackageInfo(c.getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES);
-        return n != null && c.getPackageName().equals(n.packageName) && n.signingInfo != null && y.signingInfo != null
-                && Arrays.equals(n.signingInfo.getApkContentsSigners(), y.signingInfo.getApkContentsSigners());
+        // Hasta Android 11, la firma de un archivo sin instalar solo se da por el camino antiguo.
+        int que = PackageManager.GET_SIGNING_CERTIFICATES | PackageManager.GET_SIGNATURES;
+        PackageInfo n = p.getPackageArchiveInfo(f.getPath(), que), y = p.getPackageInfo(c.getPackageName(), que);
+        if (n == null || !c.getPackageName().equals(n.packageName)) return false;
+        Signature[] suya = firma(n), mia = firma(y);
+        return suya != null && suya.length > 0 && Arrays.equals(suya, mia);
+    }
+
+    @SuppressWarnings({"deprecation", "PackageManagerGetSignatures"})
+    private static Signature[] firma(PackageInfo i) {
+        return i.signingInfo != null ? i.signingInfo.getApkContentsSigners() : i.signatures;
     }
 
     /** Al salir de la app, en Android 12 o más: se cambia sola sin molestar. Si Android quiere preguntar, se hace al volver. */

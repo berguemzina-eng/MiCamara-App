@@ -1,1 +1,1 @@
-Arreglado: Telegram ya acepta el token del bot.
+Arreglado: la tele ya encuentra las versiones nuevas desde la propia app.

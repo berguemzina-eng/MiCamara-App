@@ -186,7 +186,7 @@ public final class PrincipalActivity extends Base implements Visor.Oyente, Direc
         if (!cerrado) empezar();
         Alarma.parar();
         Vigilante.ajustar(this);
-        Actualizador.buscar(this, false, this::hayNovedad, null);
+        Actualizador.buscar(this, false, this::hayNovedad, null, null);
     }
 
     @Override protected void onNewIntent(Intent i) {
@@ -548,7 +548,7 @@ public final class PrincipalActivity extends Base implements Visor.Oyente, Direc
                 case 8 -> ir(new Intent(this, FueraActivity.class));
                 case 9 -> {
                     avisar(t("Buscando…"), null, null);
-                    Actualizador.buscar(this, true, this::hayNovedad, () -> avisar(t("No hay ninguna versión nueva"), null, null));
+                    Actualizador.buscar(this, true, this::hayNovedad, () -> avisar(t("No hay ninguna versión nueva"), null, null), () -> avisar(t("No se ha podido buscar. Mira que haya internet y prueba en un rato."), null, null));
                 }
                 default -> anadir();
             }
