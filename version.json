@@ -1,7 +1,7 @@
 {
- "codigo": 7,
- "nombre": "1.1.7",
- "archivo": "MiCamara-1.1.7.apk",
- "sha256": "948715ca6e57eb5e57803e2bc7379674eac6e060f8b1e1d8919eea7ce45a1a8e",
+ "codigo": 8,
+ "nombre": "1.1.8",
+ "archivo": "MiCamara-1.1.8.apk",
+ "sha256": "d9f6352b6d599a3fa38daa6a332c60f518c6c0dc886a9971e327e19a0e60a9d4",
  "novedades": "Tele, ventana flotante, huella, varias cámaras, avisos de movimiento y actualizaciones"
 }
