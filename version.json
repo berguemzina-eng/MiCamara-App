@@ -1,7 +1,7 @@
 {
- "codigo": 13,
- "nombre": "1.3.13",
- "archivo": "MiCamara-1.3.13.apk",
- "sha256": "d6498151385667edea764b37457f7ac23fee1ee669272aada0e1cc94121a80c6",
- "novedades": "Graba todo el día y borra solo lo viejo, resumen del día en menos de un minuto, hablar por la cámara si lo permite, y la app en árabe."
+ "codigo": 14,
+ "nombre": "1.3.14",
+ "archivo": "MiCamara-1.3.14.apk",
+ "sha256": "999eca2e4013973c90cb4def0490aa4d73a79e51277874fc615ba6f841f6ccf0",
+ "novedades": "La imagen ya no sale gris cuando el wifi falla un momento. Grabar todo el día, resumen del día, hablar por la cámara y árabe."
 }
