@@ -1,0 +1,33 @@
+no aparece "hace un momento"
+rebobina más de 20 segundos
+no aparece "^Guardar$"
+se guarda en la galería
+no aparece "^Compartir$"
+no aparece "^En vivo$"
+se ve la imagen: al volver de rebobinar
+no aparece "^Foto$"
+no aparece "Foto guardada"
+no aparece "Opciones de la cámara"
+no aparece "Vigilancia y avisos"
+no aparece "Avisar si se mueve algo"
+no aparece "Avisar si se mueve algo"
+no aparece "Para que no se duerma"
+no aparece "(?i)^Permitir$"
+no aparece "(?i)^Allow$"
+no aparece "Solo a unas horas"
+no aparece "Mira toda la imagen"
+hay cuadrícula
+no aparece "^Guardar$"
+no aparece "Hay zonas que no mira"
+no aparece "Alarma fuerte"
+no aparece "Acaba a las 07:00"
+avisa de la persona
+guarda el vídeo
+avisa de que la cámara no contesta
+avisa de que ha vuelto
+sigue vigilando con la pantalla apagada
+hay movimientos con vídeo en el historial
+no aparece "Vídeo"
+el vídeo dura lo suyo
+no aparece "^Borrar$"
+y la enciende
