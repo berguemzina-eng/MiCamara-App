@@ -1,7 +1,7 @@
 {
- "codigo": 8,
- "nombre": "1.1.8",
- "archivo": "MiCamara-1.1.8.apk",
- "sha256": "d9f6352b6d599a3fa38daa6a332c60f518c6c0dc886a9971e327e19a0e60a9d4",
- "novedades": "Tele, ventana flotante, huella, varias cámaras, avisos de movimiento y actualizaciones"
+ "codigo": 10,
+ "nombre": "1.2.10",
+ "archivo": "MiCamara-1.2.10.apk",
+ "sha256": "64e927afec8b9728b11095ebba1948852a0e5a96f369f024fbb5ae60ccdbb61c",
+ "novedades": "Vídeo automático, historial, horario, zona, alarma, rebobinar, aclarar, compartir, widget y botón rápido"
 }
