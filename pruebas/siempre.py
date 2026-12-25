@@ -41,8 +41,8 @@ captura('menu')
 tocar('^Hablar por la cámara$')
 time.sleep(2)
 for _ in range(3): # Un emulador lento puede comerse el primer toque.
-    if buscar('(?i)^While using the app$'):
-        tocar('(?i)^While using the app$')
+    if buscar('(?i)^(While using the app|Allow)$'):
+        tocar('(?i)^(While using the app|Allow)$')
         time.sleep(3)
 esperar('^Hablar$', 40)
 en_vivo('después de preguntar')

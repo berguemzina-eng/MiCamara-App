@@ -69,16 +69,19 @@ final class Actualizador {
         new Thread(() -> {
             Runnable fin = nada;
             try {
-                JSONObject v = new JSONObject(new String(bajar(SITIO + "version.json?" + ahora / 60_000, 1 << 16), "UTF-8"));
+                ByteArrayOutputStream que = new ByteArrayOutputStream();
+                bajar(SITIO + "version.json?" + ahora / 60_000, 1 << 16, que);
+                JSONObject v = new JSONObject(que.toString("UTF-8"));
                 a.ultimaBusqueda(ahora);
                 long yo = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).getLongVersionCode();
                 if (v.getLong("codigo") > yo) {
-                    byte[] apk = bajar(SITIO + v.getString("archivo"), 64 << 20);
-                    if (!v.getString("sha256").equalsIgnoreCase(resumen(apk))) throw new IOException("La descarga no coincide");
                     File f = new File(c.getCacheDir(), "nueva.apk");
+                    // Directa al disco: una tele no tiene memoria para tenerla entera.
+                    String r;
                     try (OutputStream s = new FileOutputStream(f)) {
-                        s.write(apk);
+                        r = bajar(SITIO + v.getString("archivo"), 64 << 20, s);
                     }
+                    if (!v.getString("sha256").equalsIgnoreCase(r)) throw new IOException("La descarga no coincide");
                     if (!mismaFirma(c, f)) throw new IOException("La versión nueva no está firmada como esta");
                     lista = f;
                     nombreLista = v.getString("nombre");
@@ -95,34 +98,32 @@ final class Actualizador {
         }, "actualizar").start();
     }
 
-    private static byte[] bajar(String url, int maximo) throws IOException {
+    /** Devuelve el resumen SHA-256 de lo bajado. */
+    private static String bajar(String url, int maximo, OutputStream a) throws IOException {
         HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
         h.setConnectTimeout(10_000);
         h.setReadTimeout(20_000);
         h.setUseCaches(false);
         try {
             if (h.getResponseCode() != 200) throw new IOException("HTTP " + h.getResponseCode());
-            ByteArrayOutputStream o = new ByteArrayOutputStream();
+            MessageDigest m = MessageDigest.getInstance("SHA-256");
             try (InputStream i = h.getInputStream()) {
                 byte[] b = new byte[1 << 15];
+                int suma = 0;
                 for (int n; (n = i.read(b)) > 0; ) {
-                    if (o.size() + n > maximo) throw new IOException("Demasiado grande");
-                    o.write(b, 0, n);
+                    suma += n;
+                    if (suma > maximo) throw new IOException("Demasiado grande");
+                    m.update(b, 0, n);
+                    a.write(b, 0, n);
                 }
             }
-            return o.toByteArray();
-        } finally {
-            h.disconnect();
-        }
-    }
-
-    private static String resumen(byte[] b) {
-        try {
             StringBuilder s = new StringBuilder();
-            for (byte x : MessageDigest.getInstance("SHA-256").digest(b)) s.append(Character.forDigit(x >> 4 & 15, 16)).append(Character.forDigit(x & 15, 16));
+            for (byte x : m.digest()) s.append(Character.forDigit(x >> 4 & 15, 16)).append(Character.forDigit(x & 15, 16));
             return s.toString();
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException(e);
+        } finally {
+            h.disconnect();
         }
     }
 
