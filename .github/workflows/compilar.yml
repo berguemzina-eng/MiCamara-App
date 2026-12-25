@@ -42,7 +42,7 @@ jobs:
       - name: Publicar para que la app se actualice sola
         if: steps.firma.outputs.firmada == 'si'
         run: |
-          codigo=$((100 + GITHUB_RUN_NUMBER)); nombre="1.4.$codigo"
+          codigo=$((100 + GITHUB_RUN_NUMBER)); nombre="1.5.$codigo"
           aapt=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | tail -1)
           "$aapt" dump badging app/build/outputs/apk/release/app-release.apk | grep -q "versionCode='$codigo' versionName='$nombre'"
           mv app/build/outputs/apk/release/app-release.apk /tmp/nueva.apk

@@ -113,6 +113,20 @@ final class Almacen {
         }
     }
 
+    /** Va cifrado, como las contraseñas: quien tenga el token puede escribir en nombre del bot. */
+    Telegram telegram() {
+        synchronized (Almacen.class) {
+            List<JSONObject> l = descifrar("telegram");
+            return l.isEmpty() ? new Telegram() : Telegram.de(l.get(0));
+        }
+    }
+
+    void telegram(Telegram x) {
+        synchronized (Almacen.class) {
+            cifrar("telegram", x.token.isEmpty() ? new ArrayList<Telegram>() : java.util.Collections.singletonList(x), Telegram::json);
+        }
+    }
+
     /** El aparato que vigila por este, o null si vigila él mismo. */
     Enlace vigilante() {
         for (Enlace e : enlaces()) if (e.vigila) return e;

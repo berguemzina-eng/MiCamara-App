@@ -79,6 +79,9 @@ public final class VigilanciaActivity extends PantallaAjustes {
                 lista.postDelayed(Alarma::parar, 5000);
             });
         }
+        titulo(t("Cuando no estoy en casa"));
+        Telegram g = almacen.telegram();
+        fila(t("Avisos por Telegram"), g.listo() ? t("Conectado con ") + g.quien : t("La foto y el vídeo, sin VPN"), () -> startActivity(new Intent(this, TelegramActivity.class)));
     }
 
     @Override protected void onResume() {

@@ -40,6 +40,7 @@ final class Estacion {
     private final Context contexto;
     private final Almacen almacen;
     private final List<Canal> escuchan = new CopyOnWriteArrayList<>();
+    private final java.util.Set<Long> recibidos = new java.util.HashSet<>();
     private volatile boolean parada;
     private ServerSocket puerta;
     private DatagramSocket timbre;
@@ -198,6 +199,7 @@ final class Estacion {
                 Almacen.Vigilancia v = almacen.vigilancia();
                 v.leer(o.optJSONObject("ajustes") == null ? new JSONObject() : o.getJSONObject("ajustes"));
                 almacen.vigilancia(v);
+                if (o.optJSONObject("telegram") != null) almacen.telegram(Telegram.de(o.getJSONObject("telegram")));
                 Vigilante.ajustar(contexto);
             }
             case "aviso" -> AvisoPantalla.ensenar(contexto, o.optString("nombre"), datos);
@@ -234,7 +236,36 @@ final class Estacion {
         escuchan.add(c);
         Log.i("MiCamara", "Un aparato escucha los avisos");
         c.espera(0);
-        while (!parada) c.recibir(); // No dice nada más: solo sirve para saber cuándo se va.
+        while (!parada) {
+            try {
+                JSONObject o = new JSONObject(c.recibir().texto);
+                if (!o.optString("que").equals("recibido")) continue;
+                synchronized (recibidos) {
+                    if (recibidos.size() > 200) recibidos.clear();
+                    recibidos.add(o.optLong("hora"));
+                    recibidos.notifyAll();
+                }
+            } catch (JSONException e) {
+                throw new IOException(e);
+            }
+        }
+    }
+
+    /** ¿Ha dicho algún móvil que tiene ese aviso? Uno que se ha ido de casa parece conectado un buen rato, pero no contesta. */
+    boolean recibido(long hora, long ms) {
+        long fin = System.nanoTime() + ms * 1_000_000;
+        synchronized (recibidos) {
+            while (!recibidos.contains(hora)) {
+                long queda = (fin - System.nanoTime()) / 1_000_000;
+                if (queda <= 0 || parada || escuchan.isEmpty()) return false;
+                try {
+                    recibidos.wait(Math.min(queda, 1000));
+                } catch (InterruptedException e) {
+                    return false;
+                }
+            }
+            return true;
+        }
     }
 
     private JSONObject suceso(String que, Historial.Suceso s, boolean viejo) {
@@ -280,9 +311,9 @@ final class Estacion {
         }
     }
 
-    void caida(Camara c, boolean si) {
+    void caida(Camara c, long hora, boolean si) {
         try {
-            difundir(Casa.orden("caida").put("camara", c.id).put("nombre", c.nombre).put("si", si), null);
+            difundir(Casa.orden("caida").put("camara", c.id).put("nombre", c.nombre).put("hora", hora).put("si", si), null);
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }

@@ -1,1 +1,1 @@
-Nuevo: avisar solo si es una persona. Está en Vigilancia y avisos, en Solo personas.
+Nuevo: avisos por Telegram con foto y vídeo cuando no estás en casa, sin VPN. Está en Vigilancia y avisos.

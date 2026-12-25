@@ -268,3 +268,43 @@ Que no avise por un gato, un coche o una rama	حتى لا ينبّه بسبب ق
   ·  Sin personas	  ·  بدون أشخاص
 Una persona	شخص
 Una persona en 	شخص في 
+Avisos por Telegram	تنبيهات عبر Telegram
+Los avisos llegan al Telegram de 	تصل التنبيهات إلى Telegram الخاص بـ 
+Ahora vigila este móvil, y al salir de casa deja de ver la cámara. Para recibir avisos fuera, haz que vigile la tele en Tele y otros aparatos.	هذا الهاتف هو الذي يراقب الآن، وعند خروجك من المنزل لا يعود يرى الكاميرا. لتصلك التنبيهات في الخارج، اجعل التلفاز يراقب من «التلفاز وأجهزة أخرى».
+Los manda 	يرسلها 
+, que es quien vigila.	، وهو الذي يراقب.
+Mandar una prueba	إرسال تجربة
+Un mensaje, para ver que llega	رسالة للتأكد من وصولها
+También cuando estoy en casa	حتى عندما أكون في المنزل
+Llegan siempre por los dos sitios	تصل دائمًا من الجهتين
+Ahora solo llegan si el móvil no está en casa	الآن تصل فقط إذا لم يكن الهاتف في المنزل
+Deja de mandar avisos por Telegram	التوقف عن إرسال التنبيهات عبر Telegram
+Te manda la foto y el vídeo cuando no estás en casa, sin VPN. Esas fotos salen de tu casa y pasan por Telegram, que podría verlas.	يرسل لك الصورة والفيديو عندما لا تكون في المنزل، دون VPN. هذه الصور تخرج من منزلك وتمر عبر Telegram الذي قد يتمكن من رؤيتها.
+1. Crea tu bot	1. أنشئ البوت الخاص بك
+Abre BotFather, toca Iniciar y escribe /newbot. Te pide un nombre y luego un usuario que acabe en bot. Al final te da un token: copia ese mensaje.	افتح BotFather واضغط «ابدأ» واكتب /newbot. يطلب منك اسمًا ثم اسم مستخدم ينتهي بـ bot. في النهاية يعطيك token: انسخ تلك الرسالة.
+Abrir BotFather	فتح BotFather
+Es el robot oficial de Telegram para crear bots	هو الروبوت الرسمي في Telegram لإنشاء البوتات
+2. Pega el token	2. ألصق الـ token
+Cambiar el token	تغيير الـ token
+Pegar el token	لصق الـ token
+Vale pegar el mensaje entero. No se lo enseñes a nadie.	يمكنك لصق الرسالة كاملة. لا تُرِها لأحد.
+3. Preséntate a tu bot	3. عرّف البوت بنفسك
+Abrir mi bot	فتح البوت الخاص بي
+Toca Iniciar y vuelve aquí	اضغط «ابدأ» ثم عد إلى هنا
+Si no sale el botón Iniciar, escríbele esto:	إذا لم يظهر زر «ابدأ»، اكتب له هذا:
+Instala Telegram en este móvil	ثبّت Telegram على هذا الهاتف
+Mantén el dedo y toca Pegar	اضغط مطولًا ثم «لصق»
+Token del bot	token البوت
+Ahí no hay ningún token. Es algo como 123456789:AAE…	لا يوجد token هنا. يكون مثل 123456789:AAE…
+Comprobando…	جارٍ التحقق…
+Telegram no reconoce ese token. Cópialo otra vez de BotFather.	لا يتعرف Telegram على هذا الـ token. انسخه مرة أخرى من BotFather.
+Telegram no contesta. Mira que tengas internet.	Telegram لا يستجيب. تأكد من اتصالك بالإنترنت.
+Listo. Aquí llegarán los avisos de Mi Cámara.	تم. هنا ستصل تنبيهات Mi Cámara.
+Prueba de Mi Cámara: los avisos llegan bien.	تجربة من Mi Cámara: التنبيهات تصل جيدًا.
+Mandado. Míralo en Telegram.	أُرسلت. انظر في Telegram.
+Has bloqueado al bot en Telegram. Desbloquéalo y prueba otra vez.	لقد حظرت البوت في Telegram. ألغِ الحظر وحاول مرة أخرى.
+¿Dejar de usar Telegram?	التوقف عن استخدام Telegram؟
+El bot sigue existiendo en Telegram. Si quieres borrarlo del todo, escribe /deletebot en BotFather.	يبقى البوت موجودًا في Telegram. لحذفه نهائيًا، اكتب /deletebot في BotFather.
+Cuando no estoy en casa	عندما لا أكون في المنزل
+La foto y el vídeo, sin VPN	الصورة والفيديو، دون VPN
+ vuelve a funcionar	 تعمل من جديد

@@ -3,6 +3,7 @@ import base64
 import urllib.parse
 from comun import *
 from aparato import llamar
+import falsogram as tg
 from pyzbar.pyzbar import decode
 
 escena('/tmp/patio.mp4')
@@ -94,6 +95,47 @@ e = llamar(clave)
 e.enviar({'que': 'escuchar', 'desde': 0})
 o, d = e.recibir()
 comprobar('se recupera lo perdido', o['que'] == 'aviso' and o['viejo'] is True)
+
+# Telegram: solo si ningún móvil de la casa dice que ha recibido el aviso.
+def vigilar(siempre):
+    k = llamar(clave)
+    bot = {'token': tg.TOKEN, 'bot': 'casa_de_prueba_bot', 'quien': 'Berguem', 'chat': 4242, 'siempre': siempre}
+    r = k.pedir({'que': 'vigilar', 'lista': [camara], 'ajustes': {'clips': True}, 'telegram': bot}).get('que') == 'bien'
+    k.s.close()
+    return r
+
+
+def siguiente_aviso(e, contestar):
+    e.s.settimeout(200)
+    try:
+        while True:
+            o, d = e.recibir()
+            if o['que'] == 'aviso' and not o['viejo']:
+                if contestar:
+                    e.enviar({'que': 'recibido', 'hora': o['hora']})
+                return True
+    except (OSError, EOFError) as x:
+        print('fin', x)
+        return False
+
+
+comprobar('la tele acepta el bot', vigilar(False))
+e.s.close()
+e = llamar(clave)
+e.enviar({'que': 'escuchar', 'desde': 9 * 10 ** 15})
+n = len(tg.recibido)
+comprobar('llega un aviso con el móvil en casa', siguiente_aviso(e, True))
+comprobar('y entonces no se manda por Telegram', tg.esperar_de('sendPhoto', 25, n) is None)
+# El móvil se va: la conexión parece viva, pero nadie contesta.
+comprobar('pasa algo con el móvil fuera', siguiente_aviso(e, False))
+m = tg.esperar_de('sendPhoto', 40, n)
+comprobar('la tele lo manda por Telegram', bool(m) and m['chat_id'] == b'4242' and 'Puerta Entrada' in m['caption'].decode())
+m = tg.esperar_de('sendVideo', 60, n)
+comprobar('con su vídeo', bool(m) and len(m['video']) > 100000)
+e.s.close()
+n = len(tg.recibido)
+comprobar('sin ningún móvil conectado, también', tg.esperar_de('sendPhoto', 120, n) is not None)
+comprobar('el token no sale en el registro', tg.TOKEN not in sh('logcat -d'))
 sh(f'am start -W -n {APP}/.PrincipalActivity')
 en_vivo('la vigilancia de la tele deja sitio', 60)
 apagar(cam)

@@ -41,7 +41,8 @@
         android:icon="@mipmap/icono"
         android:label="Mi Cámara"
         android:supportsRtl="true"
-        android:theme="@style/Tema">
+        android:theme="@style/Tema"
+        android:usesCleartextTraffic="${enClaro}">
 
         <activity
             android:name=".PrincipalActivity"
@@ -69,6 +70,10 @@
 
         <activity
             android:name=".FueraActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".TelegramActivity"
             android:exported="false" />
 
         <activity

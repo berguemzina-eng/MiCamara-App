@@ -14,12 +14,21 @@ android {
         minSdk = 29
         targetSdk = 35
         versionCode = numero
-        versionName = "1.4.$numero"
+        versionName = "1.5.$numero"
+
+        // Solo las pruebas lo cambian, para hablar con un Telegram de mentira.
+        val telegram = System.getenv("TELEGRAM") ?: "https://api.telegram.org"
+        buildConfigField("String", "TELEGRAM", "\"$telegram\"")
+        manifestPlaceholders["enClaro"] = telegram.startsWith("http://").toString()
     }
 
     // La llave no está en el código: GitHub la pone solo mientras compila (secreto FIRMA).
     val llave = file("firma/micamara.jks")
     val claveLlave = System.getenv("CLAVE_FIRMA") ?: ""
+
+    buildFeatures {
+        buildConfig = true
+    }
 
     signingConfigs {
         // La misma firma siempre. Si cambiara, habría que desinstalar la app para actualizarla.

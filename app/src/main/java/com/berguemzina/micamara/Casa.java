@@ -116,7 +116,7 @@ final class Casa {
         JSONArray l = new JSONArray();
         Almacen a = new Almacen(c);
         for (Camara x : a.camaras()) l.put(x.json().put("vigilar", si && x.vigilar));
-        return orden("vigilar").put("lista", l).put("ajustes", a.vigilancia().json());
+        return orden("vigilar").put("lista", l).put("ajustes", a.vigilancia().json()).put("telegram", (si && a.telegram().listo() ? a.telegram() : new Telegram()).json());
     }
 
     /** Después de cambiar algo en este móvil, si vigila otro, se le cuenta. */

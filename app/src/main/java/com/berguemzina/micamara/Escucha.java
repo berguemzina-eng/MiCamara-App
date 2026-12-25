@@ -88,7 +88,12 @@ final class Escucha {
                 Log.i("MiCamara", "Vídeo recibido de " + enlace.nombre);
             }
             case "caida" -> casero.caida(camara, nombre, o.optBoolean("si"));
-            default -> { }
+            default -> {
+                return;
+            }
         }
+        // Así la tele sabe que el móvil está en casa y no hace falta mandarlo por Telegram.
+        Canal c = canal;
+        if (c != null && hora != 0) c.enviar(Casa.orden("recibido").put("hora", hora).toString(), null);
     }
 }

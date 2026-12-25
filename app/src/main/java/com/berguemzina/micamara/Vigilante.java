@@ -451,7 +451,9 @@ public final class Vigilante extends Service implements Escucha.Casero {
         private void averia(boolean si) {
             caida(camara, si);
             Estacion e = estacion;
-            if (e != null) e.caida(camara, si);
+            long hora = System.currentTimeMillis();
+            if (e != null) e.caida(camara, hora, si);
+            Mensajero.caida(Vigilante.this, e, camara.nombre, hora, si);
         }
 
         private void soltar() {
@@ -596,10 +598,14 @@ public final class Vigilante extends Service implements Escucha.Casero {
                 callado = avisa ? null : s;
                 Estacion e = estacion;
                 if (e != null && avisa) e.aviso(s, jpeg, persona);
+                if (avisa) Mensajero.aviso(Vigilante.this, e, camara.nombre, s, jpeg, persona);
                 if (v.clips && grabador == null) {
                     grabador = new Grabador(Vigilante.this, s.video, formato, sonido, (uri, fallo) -> {
                         Log.i("MiCamara", "Vídeo de movimiento: " + (uri != null));
-                        if (uri != null && e != null && !s.nadie.exists()) e.video(s);
+                        if (uri != null && !s.nadie.exists()) {
+                            if (e != null) e.video(s);
+                            Mensajero.video(Vigilante.this, camara.nombre, s);
+                        }
                     });
                     carrete.volcar(grabador, true); // Lo de unos segundos antes también.
                     empiezaClip = ahora;
