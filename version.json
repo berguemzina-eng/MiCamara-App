@@ -1,7 +1,7 @@
 {
- "codigo": 10,
- "nombre": "1.2.10",
- "archivo": "MiCamara-1.2.10.apk",
- "sha256": "64e927afec8b9728b11095ebba1948852a0e5a96f369f024fbb5ae60ccdbb61c",
- "novedades": "Vídeo automático, historial, horario, zona, alarma, rebobinar, aclarar, compartir, widget y botón rápido"
+ "codigo": 11,
+ "nombre": "1.3.11",
+ "archivo": "MiCamara-1.3.11.apk",
+ "sha256": "c087b914432b8371246e3d31a31b7ceda7f264452b7e336bea124ee242fc800f",
+ "novedades": "Conecta la tele con un código QR: vigila ella en vez del móvil y te enseña los avisos en su pantalla."
 }
