@@ -109,6 +109,7 @@ public final class TelegramActivity extends PantallaAjustes {
             try {
                 x.bot = x.pedir("getMe", Map.of(), 20_000).getJSONObject("result").getString("username");
                 x.codigo = Telegram.nuevoCodigo();
+                x.desde = System.currentTimeMillis();
             } catch (Telegram.Rechazo e) {
                 mal = t("Telegram no reconoce ese token. Cópialo otra vez de BotFather.");
             } catch (IOException | JSONException e) {
@@ -150,6 +151,7 @@ public final class TelegramActivity extends PantallaAjustes {
                     if (!x.listo()) continue;
                     if (!almacen.telegram().token.equals(x.token)) continue; // Se ha cambiado mientras tanto.
                     almacen.telegram(x);
+                    contar(); // Aunque se haya salido de esta pantalla.
                     x.escribir(t("Listo. Aquí llegarán los avisos de Mi Cámara."));
                     break;
                 } catch (Telegram.Rechazo e) {
@@ -165,7 +167,6 @@ public final class TelegramActivity extends PantallaAjustes {
             runOnUiThread(() -> {
                 if (isDestroyed()) return;
                 pintar();
-                if (almacen.telegram().listo()) contar();
             });
         }, "telegram");
         espera = h;
@@ -187,7 +188,7 @@ public final class TelegramActivity extends PantallaAjustes {
         new Thread(() -> {
             boolean bien;
             try {
-                bien = "bien".equals(Casa.pedir(getApplicationContext(), otro, Casa.vigilar(this, true), null).optString("que"));
+                bien = "bien".equals(Casa.pedir(getApplicationContext(), otro, Casa.vigilar(getApplicationContext(), true), null).optString("que"));
             } catch (IOException | JSONException | RuntimeException e) {
                 bien = false;
             }

@@ -32,6 +32,8 @@ final class Telegram {
 
     String token = "", bot = "", quien = "", codigo = "";
     long chat;
+    /** Cuándo se pegó el token, para saber si se está a medias ahora mismo o se dejó hace días. */
+    long desde;
     /** También con el móvil en casa. */
     boolean siempre;
 
@@ -43,8 +45,13 @@ final class Telegram {
         return !token.isEmpty() && chat == 0;
     }
 
+    /** Se ha ido a Telegram a tocar Iniciar y acaba de volver. */
+    boolean volviendo() {
+        return aMedias() && Math.abs(System.currentTimeMillis() - desde) < 20 * 60_000;
+    }
+
     JSONObject json() throws JSONException {
-        return new JSONObject().put("token", token).put("bot", bot).put("quien", quien).put("codigo", codigo).put("chat", chat).put("siempre", siempre);
+        return new JSONObject().put("token", token).put("bot", bot).put("quien", quien).put("codigo", codigo).put("chat", chat).put("siempre", siempre).put("desde", desde);
     }
 
     static Telegram de(JSONObject o) {
@@ -55,6 +62,7 @@ final class Telegram {
         t.codigo = o.optString("codigo");
         t.chat = o.optLong("chat");
         t.siempre = o.optBoolean("siempre");
+        t.desde = o.optLong("desde");
         return t;
     }
 
