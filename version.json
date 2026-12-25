@@ -1,7 +1,7 @@
 {
- "codigo": 102,
- "nombre": "1.4.102",
- "archivo": "MiCamara-1.4.102.apk",
- "sha256": "982e1f533fd55deccab028a1eaf3c60d08f637f58cec5a1a6bd81e162ccb043d",
- "novedades": "Nuevo: avisar solo si es una persona. Está en Vigilancia y avisos, en Solo personas."
+ "codigo": 103,
+ "nombre": "1.5.103",
+ "archivo": "MiCamara-1.5.103.apk",
+ "sha256": "7fef34b15475cb4aee1be689d6d40e8929ec1964507788e408741fc251034d24",
+ "novedades": "Nuevo: avisos por Telegram con foto y vídeo cuando no estás en casa, sin VPN. Está en Vigilancia y avisos."
 }
