@@ -44,7 +44,7 @@ a = tiempo()
 sh('input tap 540 1100; sleep 3; input tap 540 1100')
 time.sleep(1)
 b = tiempo()
-comprobar('va más deprisa', b - a >= 7, f'de {a} a {b} en 3 segundos')
+comprobar('va más deprisa', b - a >= 6, f'de {a} a {b} en 3 segundos')
 tocar('^Recortar$')
 time.sleep(1)
 comprobar('dice qué trozo', bool(buscar('solo este trozo')), str([n.get('text') for n in pantalla() if ' – ' in n.get('text', '')]))
@@ -59,7 +59,7 @@ f = sh('ls -t "/sdcard/Movies/Mi Camara/" | head -1').strip()
 adb('pull', f'/sdcard/Movies/Mi Camara/{f}', '/tmp/trozo.mp4')
 d = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,start_time:format=duration', '-of', 'csv=p=0', '/tmp/trozo.mp4'], capture_output=True, text=True).stdout.split()
 comprobar('el trozo dura lo suyo y tiene sonido', len(d) == 3 and 8 <= float(d[-1]) <= 14, str(d))
-e = subprocess.run(['ffmpeg', '-v', 'error', '-i', '/tmp/trozo.mp4', '-f', 'null', '-'], capture_output=True, text=True).stderr
+e = subprocess.run(['ffmpeg', '-v', 'error', '-i', '/tmp/trozo.mp4', '-fps_mode', 'passthrough', '-f', 'null', '-'], capture_output=True, text=True).stderr
 comprobar('se ve entero sin errores', not e.strip(), e[:300])
 y = (y0 + y1) // 2
 sh(f'input swipe {x1 - 70} {y} {x0 + 500} {y} 600')

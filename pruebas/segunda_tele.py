@@ -24,12 +24,16 @@ def espera_registro(que, segundos):
     return que in registro()
 
 
+def menu():
+    time.sleep(7) # Que se escondan los mandos; después, de un tirón, que duran poco.
+    sh('input keyevent DPAD_CENTER; sleep 1; input keyevent DPAD_RIGHT DPAD_RIGHT DPAD_RIGHT DPAD_RIGHT DPAD_RIGHT DPAD_CENTER')
+    time.sleep(2)
+
+
 def a_la_vigilancia():
     sh(f'am start -W -n {APP}/.PrincipalActivity')
     en_vivo('en la tele', 60)
-    tecla('DPAD_CENTER', pausa=.7)
-    tocar('^Más$')
-    time.sleep(1)
+    menu()
 
 
 def sonar():
@@ -52,9 +56,10 @@ sh('settings put secure screensaver_enabled 1')
 sh(f'settings put secure screensaver_components {APP}/.Salvapantallas')
 sh(f'settings put secure screensaver_default_component {APP}/.Salvapantallas')
 sh(f'am start -W -n {APP}/.PrincipalActivity')
-esperar('^10\\.0\\.2\\.2', 60)
-time.sleep(1)
-tocar('^10\\.0\\.2\\.2')
+esperar('Toca tu cámara para entrar', 90) # Mientras busca, la lista crece y el foco se mueve.
+time.sleep(3)
+hasta('10\\.0\\.2\\.2', 'DPAD_DOWN', 12) or hasta('10\\.0\\.2\\.2', 'DPAD_UP', 12)
+tecla('DPAD_CENTER', pausa=2)
 escribir_clave()
 tecla('ENTER')
 a_la_vigilancia()
@@ -63,8 +68,7 @@ tocar('^Salvapantallas$')
 time.sleep(1)
 captura('salvapantallas-explica')
 tecla('BACK', pausa=1)
-tecla('DPAD_CENTER', pausa=.7)
-tocar('^Más$')
+menu()
 tocar('^Vigilancia$')
 esperar('Avisar si se mueve algo')
 hasta('Avisar si se mueve algo', 'DPAD_DOWN')
