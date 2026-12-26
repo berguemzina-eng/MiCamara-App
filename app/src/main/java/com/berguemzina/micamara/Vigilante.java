@@ -340,6 +340,7 @@ public final class Vigilante extends Service implements Escucha.Casero {
         /** Lo último que se guardó sin avisar: si luego aparece una persona, pasa a ser un aviso. */
         private Historial.Suceso callado;
         private long ultimoCallado = -1;
+        private boolean calladaPersona;
         private long ultimoAviso = -1, ultimaFoto = -1, ultimaVez = SystemClock.elapsedRealtime(), redBuena = -1;
         private Grabador grabador;
         private long empiezaClip, acabaClip;
@@ -642,8 +643,10 @@ public final class Vigilante extends Service implements Escucha.Casero {
                 if (avisa) {
                     ultimoAviso = ahora;
                 } else {
-                    if (ultimoCallado >= 0 && ahora - ultimoCallado < ENTRE_AVISOS) return;
+                    // Una persona se apunta aunque un momento antes se haya apuntado una rama.
+                    if (ultimoCallado >= 0 && ahora - ultimoCallado < ENTRE_AVISOS && (calladaPersona || !persona)) return;
                     ultimoCallado = ahora;
+                    calladaPersona = persona;
                 }
                 suceso(i.jpeg(), ahora, v, avisa, persona, 0);
             } catch (IOException | RuntimeException e) {
