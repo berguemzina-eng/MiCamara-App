@@ -332,7 +332,7 @@ No avisar	بدون تنبيه
 ¿Cuánto puede quedarse alguien?	كم يمكن أن يبقى الشخص؟
 En directo en la tele	بث مباشر على التلفاز
 El aviso de la esquina enseña el vídeo, no solo una foto	التنبيه في الزاوية يعرض الفيديو وليس صورة فقط
-  ·  No cruzó la línea	  ·  لم يتجاوز الخط
+  ·  Fuera de la línea o la zona	  ·  خارج الخط أو المنطقة
 Estés donde estés, escríbele al bot «foto» o «vídeo», o usa sus botones, y te manda lo que ve la cámara en ese momento.	أينما كنت، اكتب للبوت «صورة» أو «فيديو»، أو استعمل أزراره، فيرسل لك ما تراه الكاميرا في تلك اللحظة.
 Un coche	سيارة
 Un animal	حيوان

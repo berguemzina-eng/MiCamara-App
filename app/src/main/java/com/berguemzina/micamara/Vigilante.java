@@ -337,6 +337,8 @@ public final class Vigilante extends Service implements Escucha.Casero {
         /** Lo último que se guardó sin avisar: si luego aparece una persona, pasa a ser un aviso. */
         private Historial.Suceso callado;
         private long ultimoCallado = -1, ultimaDuda = -1;
+        /** Cuándo se avisó por última vez de cada cosa. */
+        private final long[] porTipo = {-1, -1, -1};
         private boolean calladaPersona;
         /** Se avisó sin saber qué era: mientras se graba, se sigue intentando. */
         private Historial.Suceso dudoso;
@@ -630,15 +632,15 @@ public final class Vigilante extends Service implements Escucha.Casero {
                 if (!mueve) return;
                 AvisoPantalla.alargar(Vigilante.this, camara.id);
                 if (grabador != null) acabaClip = Math.min(empiezaClip + 60_000, ahora + 10_000);
-                if (ultimoAviso >= 0 && ahora - ultimoAviso < ENTRE_AVISOS) {
-                    averiguar(i, ahora, v);
-                    return;
+                boolean reciente = ultimoAviso >= 0 && ahora - ultimoAviso < ENTRE_AVISOS;
+                if (reciente) {
+                    if (ahora - ultimaDuda < 3000) return;
+                    ultimaDuda = ahora;
                 }
                 if (gente == null) gente = buscar(i, ojo.donde(), Encuadre.recorte(ojo.donde(), i.ancho(), i.alto()), v.sensible);
                 Que q = new Que();
-                boolean fuera = false, avisa = gente == null || (!v.elige() && camara.sitios.isEmpty()); // Si el detector no funciona aquí, mejor avisar de todo.
+                boolean fuera = false, encontrado = false, avisa = gente == null || (!v.elige() && camara.sitios.isEmpty()); // Si el detector no funciona aquí, mejor avisar de todo.
                 if (gente != null) {
-                    boolean encontrado = false;
                     for (int tipo = 0; tipo < 3 && !encontrado; tipo++) for (float[] g : gente) {
                         if ((int) g[4] != tipo) continue;
                         if (q.tipo == Que.NADA) q.tipo = Que.TIPOS[tipo];
@@ -657,8 +659,10 @@ public final class Vigilante extends Service implements Escucha.Casero {
                     }
                     if (encontrado) fuera = false;
                 }
+                if (reciente && !otraCosa(q, encontrado, ahora, v)) return;
                 if (avisa) {
                     ultimoAviso = ahora;
+                    apuntado(q.tipo, ahora);
                 } else {
                     // Una persona se apunta aunque un momento antes se haya apuntado una rama.
                     if (ultimoCallado >= 0 && ahora - ultimoCallado < ENTRE_AVISOS && (calladaPersona || q.tipo == Que.NADA)) return;
@@ -690,18 +694,26 @@ public final class Vigilante extends Service implements Escucha.Casero {
             });
         }
 
-        /** Para el historial: lo que al principio era solo movimiento puede verse mejor un momento después. */
-        private void averiguar(Fotograma.Imagen i, long ahora, Almacen.Vigilancia v) throws IOException {
-            if (dudoso == null || grabador == null || ahora - ultimaDuda < 3000) return;
-            ultimaDuda = ahora;
-            List<float[]> l = buscar(i, ojo.donde(), Encuadre.recorte(ojo.donde(), i.ancho(), i.alto()), v.sensible);
-            int tipo = 9;
-            if (l != null) for (float[] g : l) tipo = Math.min(tipo, (int) g[4]);
-            if (tipo == 9) return;
-            new Que(Que.TIPOS[tipo], "", 0).apuntar(dudoso);
-            Cuentas.apuntar(Vigilante.this, dudoso.hora, Que.TIPOS[tipo]);
-            Log.i("MiCamara", "Era " + Que.TIPOS[tipo]);
-            dudoso = null;
+        /** Hace poco que se avisó. ¿Hay que avisar otra vez, porque después del gato ha venido una persona? */
+        private boolean otraCosa(Que q, boolean encontrado, long ahora, Almacen.Vigilancia v) throws IOException {
+            if (q.tipo == Que.NADA) return false;
+            if (dudoso != null) { // Lo que al principio era solo movimiento se ve mejor un momento después.
+                if (grabador != null) {
+                    q.apuntar(dudoso);
+                    Cuentas.apuntar(Vigilante.this, dudoso.hora, q.tipo);
+                    apuntado(q.tipo, ahora);
+                    Log.i("MiCamara", "Era " + q.tipo);
+                }
+                dudoso = null;
+                return false;
+            }
+            if (!encontrado || (!v.elige() && q.tipo != Que.PERSONA)) return false;
+            for (int i = 0; i < 3; i++) if (Que.TIPOS[i] == q.tipo) return porTipo[i] < 0 || ahora - porTipo[i] >= ENTRE_AVISOS;
+            return false;
+        }
+
+        private void apuntado(char tipo, long ahora) {
+            for (int i = 0; i < 3; i++) if (Que.TIPOS[i] == tipo) porTipo[i] = ahora;
         }
 
         /** null si este aparato no puede reconocer personas. */
@@ -756,6 +768,10 @@ public final class Vigilante extends Service implements Escucha.Casero {
                     Historial.escribir(s.foto, jpeg);
                     if (!s.nadie.delete()) Log.i("MiCamara", "Ya estaba avisado");
                 } else {
+                    if (avisa && grabador != null) { // Lo anterior acaba aquí: esto lleva su propio vídeo.
+                        grabador.acabar();
+                        grabador = null;
+                    }
                     s = Historial.nuevo(Vigilante.this, camara.id, jpeg);
                     if (!avisa) Historial.escribir(s.nadie, new byte[fuera ? 1 : 0]);
                 }

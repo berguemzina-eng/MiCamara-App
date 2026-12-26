@@ -36,7 +36,7 @@ final class Grafica extends View {
     }
 
     @Override protected void onDraw(Canvas c) {
-        float abajo = getHeight() - 24 * punto, arriba = 22 * punto, paso = (float) getWidth() / cuantos.length, hueco = Math.min(paso * .25f, 8 * punto);
+        float abajo = getHeight() - 24 * punto, arriba = 22 * punto, paso = (float) getWidth() / cuantos.length, hueco = Math.max(paso * .25f, paso - 28 * punto);
         c.drawRect(0, abajo, getWidth(), abajo + punto, base);
         for (int i = 0; i < cuantos.length; i++) {
             float x = i * paso, medio = x + paso / 2;

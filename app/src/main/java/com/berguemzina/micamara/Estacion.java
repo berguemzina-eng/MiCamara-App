@@ -220,6 +220,7 @@ final class Estacion {
         for (Camara n : l) for (Camara x : almacen.camaras()) if (x.id.equals(n.id)) {
             n.vigilar = x.vigilar;
             n.zona = x.zona;
+            n.sitios = x.sitios;
         }
         return l;
     }

@@ -88,12 +88,12 @@ if len(sys.argv) > 2 and sys.argv[2] == 'quieta':
                     '-x265-params', 'keyint=30:min-keyint=30:scenecut=0:bframes=0:repeat-headers=1:log-level=error', '-pix_fmt', 'yuv420p', sys.argv[1]], check=True)
     sys.exit()
 if len(sys.argv) > 2 and sys.argv[2] == 'reales':
-    # Un gato de verdad a los 20 segundos y una persona de verdad (una astronauta, foto libre de la NASA) a los 46, y un coche dibujado a los 74.
+    # Un gato de verdad a los 20 segundos y una persona de verdad (una astronauta, foto libre de la NASA) a los 46, y un coche dibujado a los 74, y vuelve a pasar a los 94.
     import os
     aqui = os.path.dirname(os.path.abspath(__file__))
     subprocess.run(['ffmpeg', '-v', 'error', '-y'] + [x for f in ('/tmp/escena.png', aqui + '/gato-real.png', aqui + '/persona-real.png', '/tmp/coche.png') for x in ('-loop', '1', '-r', '15', '-i', f)] +
-                   ['-filter_complex', "[0][1]overlay=x='if(between(t,20,28),100+(t-20)*200,-900)':y=800[a];[a][2]overlay=x='if(between(t,46,54),200+(t-46)*200,-900)':y=700[b];[b][3]overlay=x='if(between(t,74,82),50+(t-74)*170,-900)':y=880,noise=alls=5:allf=t",
-                    '-t', '110', '-c:v', 'libx265', '-preset', 'veryfast', '-b:v', '1500k', '-tag:v', 'hvc1',
+                   ['-filter_complex', "[0][1]overlay=x='if(between(t,20,28),100+(t-20)*200,-900)':y=800[a];[a][2]overlay=x='if(between(t,46,54),200+(t-46)*200,-900)':y=700[b];[b][3]overlay=x='if(between(t,74,82),50+(t-74)*170,if(between(t,94,102),50+(t-94)*170,-900))':y=880,noise=alls=5:allf=t",
+                    '-t', '125', '-c:v', 'libx265', '-preset', 'veryfast', '-b:v', '1500k', '-tag:v', 'hvc1',
                     '-x265-params', 'keyint=30:min-keyint=30:scenecut=0:bframes=0:repeat-headers=1:log-level=error', '-pix_fmt', 'yuv420p', sys.argv[1]], check=True)
     sys.exit()
 hay_persona = len(sys.argv) > 2

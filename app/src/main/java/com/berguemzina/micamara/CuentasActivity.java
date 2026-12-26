@@ -2,6 +2,7 @@ package com.berguemzina.micamara;
 
 import static com.berguemzina.micamara.Textos.t;
 
+import android.icu.text.SimpleDateFormat;
 import android.os.Bundle;
 import android.text.format.DateFormat;
 import android.view.ViewGroup;
@@ -9,6 +10,7 @@ import android.widget.LinearLayout;
 
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Locale;
 import java.util.Map;
 
 /** Cuántas veces ha pasado algo, a qué horas y qué días. */
@@ -93,8 +95,9 @@ public final class CuentasActivity extends PantallaAjustes {
         texto(t("Cuando más, de ") + Horario.texto(punta * 60) + t(" a ") + Horario.texto((punta + 1) % 24 * 60) + ".");
         if (dias > 1) {
             String[] d = new String[dias];
-            String forma = DateFormat.getBestDateTimePattern(getResources().getConfiguration().getLocales().get(0), dias == 7 ? "EEE" : "dMMM");
-            for (int i = 0; i < dias; i++) if (dias == 7 || i % 7 == 1) d[i] = DateFormat.format(forma, new Date(empieza[i])).toString();
+            Locale l = getResources().getConfiguration().getLocales().get(0);
+            SimpleDateFormat forma = new SimpleDateFormat(DateFormat.getBestDateTimePattern(l, dias == 7 ? "EEE" : "dMMM"), l);
+            for (int i = 0; i < dias; i++) if (dias == 7 || i % 7 == 1) d[i] = forma.format(new Date(empieza[i]));
             titulo(t("Cada día"));
             grafica(porDia, d, t("Cada día"));
         }

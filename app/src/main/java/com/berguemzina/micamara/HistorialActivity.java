@@ -160,7 +160,7 @@ public final class HistorialActivity extends Pantalla {
         Que x = Que.de(s);
         if (x.tipo != Que.NADA) d += "  ·  " + Que.corto(x.tipo) + (x.sitio.isEmpty() ? "" : ": " + x.sitio);
         if (!s.nadie.exists()) return d;
-        return d + (s.nadie.length() > 0 ? t("  ·  No cruzó la línea") : x.tipo == Que.NADA ? t("  ·  Sin personas") : t("  ·  Sin avisar"));
+        return d + (s.nadie.length() > 0 ? t("  ·  Fuera de la línea o la zona") : x.tipo == Que.NADA ? t("  ·  Sin personas") : t("  ·  Sin avisar"));
     }
 
     // ---- Buscar ----
