@@ -1,0 +1,412 @@
+--------- beginning of main
+12-26 23:02:32.110  1566  1566 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-26 23:02:32.110  5717  5717 W Gralloc3: mapper 3.x is not supported
+12-26 23:02:32.114  5717  5717 D HostConnection: createUnique: call
+12-26 23:02:32.115  5717  5717 D HostConnection: HostConnection::get() New Host Connection established 0x744d83aba5a0, tid 5717
+12-26 23:02:32.116  5717  5717 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-26 23:02:32.116  5717  5717 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-26 23:02:32.116  5717  5717 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff60d000 size 0x2000
+12-26 23:02:32.129  5717  5717 D eglCodecCommon: allocate: Ask for block of size 0x9e4000
+12-26 23:02:32.129  5717  5717 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3fe7df000 size 0x9e5000
+12-26 23:02:32.277  5719  5719 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 23:02:32.263  5719  5719 W app_process: type=1400 audit(0.0:252): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7294 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-26 23:02:32.279  5719  5719 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-26 23:02:32.279  5719  5719 I AndroidRuntime: Using default boot image
+12-26 23:02:32.263  5719  5719 W app_process: type=1400 audit(0.0:253): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7294 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-26 23:02:32.279  5719  5719 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-26 23:02:32.279  5719  5719 I AndroidRuntime: Leaving lock profiling enabled
+12-26 23:02:32.263  5719  5719 W app_process: type=1400 audit(0.0:254): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7294 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-26 23:02:32.279  5719  5719 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-26 23:02:32.280  5719  5719 I app_process: Core platform API reporting enabled, enforcing=false
+12-26 23:02:32.350  5719  5719 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 23:02:32.355  5719  5719 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 23:02:32.356  5719  5719 I app_process: The ClassLoaderContext is a special shared library.
+12-26 23:02:32.363  5719  5719 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-26 23:02:32.365  5719  5719 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+--------- beginning of system
+12-26 23:02:32.404  1914  1932 D AutofillManagerService: onBackKeyPressed()
+12-26 23:02:32.461  1914  2235 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:32.464  1914  2235 I chatty  : uid=1000(system) Binder:1914_6 identical 8 lines
+12-26 23:02:32.464  1914  2235 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:32.468  5719  5719 D AndroidRuntime: Shutting down VM
+12-26 23:02:32.487  1914  2014 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:32.488  1914  2014 I chatty  : uid=1000(system) Binder:1914_3 identical 28 lines
+12-26 23:02:32.488  1914  2014 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:32.576  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 23:02:32.578  1694  1734 I chatty  : uid=1000(system) HwBinder:1694_2 identical 1 line
+12-26 23:02:32.578  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 23:02:32.580  3553  3572 D EGL_emulation: eglMakeCurrent: 0x781c92746bc0: ver 3 0 (tinfo 0x781c92574dc0)
+12-26 23:02:32.621  1914  1935 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:32.621  1914  1935 I chatty  : uid=1000(system) android.anim identical 18 lines
+12-26 23:02:32.621  1914  1935 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:32.630  3553  3572 D EGL_emulation: eglMakeCurrent: 0x781c92746bc0: ver 3 0 (tinfo 0x781c92574dc0)
+12-26 23:02:32.658  3553  3572 D EGL_emulation: eglMakeCurrent: 0x781c92746bc0: ver 3 0 (tinfo 0x781c92574dc0)
+12-26 23:02:33.437  1671  1879 W audio_hw_generic: Not supplying enough data to HAL, expected position 3397842 , only wrote 2895841
+12-26 23:02:34.046  5737  5737 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 23:02:34.033  5737  5737 W app_process: type=1400 audit(0.0:255): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7294 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-26 23:02:34.047  5737  5737 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-26 23:02:34.033  5737  5737 W app_process: type=1400 audit(0.0:256): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7294 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-26 23:02:34.033  5737  5737 W app_process: type=1400 audit(0.0:257): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7294 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-26 23:02:34.047  5737  5737 I AndroidRuntime: Using default boot image
+12-26 23:02:34.047  5737  5737 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-26 23:02:34.047  5737  5737 I AndroidRuntime: Leaving lock profiling enabled
+12-26 23:02:34.047  5737  5737 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-26 23:02:34.048  5737  5737 I app_process: Core platform API reporting enabled, enforcing=false
+12-26 23:02:34.076  5737  5737 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 23:02:34.078  5737  5737 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 23:02:34.080  5737  5737 I app_process: The ClassLoaderContext is a special shared library.
+12-26 23:02:34.080  5737  5737 I app_process: The ClassLoaderContext is a special shared library.
+12-26 23:02:34.086  5737  5737 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-26 23:02:34.088  5737  5737 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 23:02:34.091  1914  1914 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-26 23:02:34.456  1914  2541 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-26 23:02:35.102  5737  5737 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@104fae; boundsInParent: Rect(0, 0 - 974, 189); boundsInScreen: Rect(53, 2281 - 1027, 2274); packageName: com.berguemzina.micamara; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-26 23:02:35.102  5737  5737 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@106273; boundsInParent: Rect(0, 0 - 974, 189); boundsInScreen: Rect(53, 2496 - 1027, 2274); packageName: com.berguemzina.micamara; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-26 23:02:35.102  5737  5737 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@107538; boundsInParent: Rect(0, 0 - 974, 189); boundsInScreen: Rect(53, 2711 - 1027, 2274); packageName: com.berguemzina.micamara; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: Guardar un vídeo. Desde unos segundos antes del movimiento. Activado; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-26 23:02:35.102  5737  5737 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1087fd; boundsInParent: Rect(0, 0 - 974, 224); boundsInScreen: Rect(53, 2926 - 1027, 2274); packageName: com.berguemzina.micamara; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: Con todo el detalle. Se ve mejor quién es, y gasta algo más de batería. Activado; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-26 23:02:35.102  5737  5737 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@109ac2; boundsInParent: Rect(0, 0 - 974, 189); boundsInScreen: Rect(53, 3176 - 1027, 2274); packageName: com.berguemzina.micamara; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: Avisar si la cámara se apaga. O si se queda sin wifi. Activado; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-26 23:02:35.102  5737  5737 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@10ad87; boundsInParent: Rect(0, 0 - 974, 189); boundsInScreen: Rect(53, 3391 - 1027, 2274); packageName: com.berguemzina.micamara; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: Grabar siempre. Todo el día, no solo los movimientos. Desactivado; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-26 23:02:35.102  5737  5737 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@10c04c; boundsInParent: Rect(0, 0 - 974, 224); boundsInScreen: Rect(53, 3606 - 1027, 2274); packageName: com.berguemzina.micamara; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: Alarma fuerte. Suena como un despertador, aunque el móvil esté en silencio. Desactivado; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-26 23:02:35.102  5737  5737 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@10d311; boundsInParent: Rect(0, 0 - 974, 53); boundsInScreen: Rect(53, 3898 - 1027, 2274); packageName: com.berguemzina.micamara; className: android.widget.TextView; text: Cuando no estoy en casa; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-26 23:02:35.102  5737  5737 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@10d6d2; boundsInParent: Rect(0, 0 - 974, 189); boundsInScreen: Rect(53, 3977 - 1027, 2274); packageName: com.berguemzina.micamara; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-26 23:02:35.103  5737  5737 W AccessibilityNodeInfoDumper: Fetch time: 7ms
+12-26 23:02:35.104  1914  2014 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@142461e
+12-26 23:02:35.104  1914  1914 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-26 23:02:35.107  5737  5737 D AndroidRuntime: Shutting down VM
+12-26 23:02:35.203  5756  5756 W app_process: type=1400 audit(0.0:258): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7294 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-26 23:02:35.203  5756  5756 I chatty  : uid=2000(shell) app_process identical 1 line
+12-26 23:02:35.203  5756  5756 W app_process: type=1400 audit(0.0:260): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7294 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-26 23:02:35.214  5756  5756 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 23:02:35.215  5756  5756 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-26 23:02:35.215  5756  5756 I AndroidRuntime: Using default boot image
+12-26 23:02:35.215  5756  5756 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-26 23:02:35.215  5756  5756 I AndroidRuntime: Leaving lock profiling enabled
+12-26 23:02:35.215  5756  5756 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-26 23:02:35.216  5756  5756 I app_process: Core platform API reporting enabled, enforcing=false
+12-26 23:02:35.244  5756  5756 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 23:02:35.246  5756  5756 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 23:02:35.247  5756  5756 I app_process: The ClassLoaderContext is a special shared library.
+12-26 23:02:35.253  5756  5756 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-26 23:02:35.254  5756  5756 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 23:02:35.256  1914  1932 D AutofillManagerService: onBackKeyPressed()
+12-26 23:02:35.256  1914  3630 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:35.256  1914  3630 I chatty  : uid=1000(system) Binder:1914_E identical 8 lines
+12-26 23:02:35.256  1914  3630 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:35.257  5756  5756 D AndroidRuntime: Shutting down VM
+12-26 23:02:35.259  1914  3183 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:35.260  1914  3183 I chatty  : uid=1000(system) Binder:1914_D identical 28 lines
+12-26 23:02:35.260  1914  3183 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:35.327  1914  3630 I WifiService: releaseWifiLock uid=10116
+12-26 23:02:35.328  1914  2020 E SupplicantStaIfaceHal: ISupplicantStaIface.setPowerSave failed: {.code = FAILURE_UNKNOWN, .debugMessage = }
+12-26 23:02:35.328  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 23:02:35.330  1694  1734 I chatty  : uid=1000(system) HwBinder:1694_2 identical 1 line
+12-26 23:02:35.337  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 23:02:35.342  3553  3572 D EGL_emulation: eglMakeCurrent: 0x781c92746bc0: ver 3 0 (tinfo 0x781c92574dc0)
+12-26 23:02:35.394  3553  3572 D EGL_emulation: eglMakeCurrent: 0x781c92746bc0: ver 3 0 (tinfo 0x781c92574dc0)
+12-26 23:02:35.406  1914  1935 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:35.407  1914  1935 I chatty  : uid=1000(system) android.anim identical 18 lines
+12-26 23:02:35.407  1914  1935 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:35.421  3553  3572 D EGL_emulation: eglMakeCurrent: 0x781c92746bc0: ver 3 0 (tinfo 0x781c92574dc0)
+12-26 23:02:35.501  3553  5790 I OMXClient: IOmx service obtained
+12-26 23:02:35.510  1779  1840 I OMXMaster: makeComponentInstance(OMX.google.hevc.decoder) in android.hardwar process
+12-26 23:02:35.529  3553  5789 D SurfaceUtils: connecting to surface 0x781cdd445010, reason connectToSurface
+12-26 23:02:35.529  3553  5789 I MediaCodec: [OMX.google.hevc.decoder] setting surface generation to 3638277
+12-26 23:02:35.529  3553  5789 D SurfaceUtils: disconnecting from surface 0x781cdd445010, reason connectToSurface(reconnect)
+12-26 23:02:35.529  3553  5789 D SurfaceUtils: connecting to surface 0x781cdd445010, reason connectToSurface(reconnect)
+12-26 23:02:35.529  1779  1840 E OMXNodeInstance: getExtensionIndex(0xf53def00:google.hevc.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
+12-26 23:02:35.529  3553  5790 E ACodec  : [OMX.google.hevc.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-26 23:02:35.529  1779  1840 W OMXNodeInstance: [0xf53def00:google.hevc.decoder] component does not support metadata mode; using fallback
+12-26 23:02:35.529  1779  1840 D SoftVideoDecoderOMXComponent: Color Aspects preference: 1 
+12-26 23:02:35.529  1779  1840 E OMXNodeInstance: setConfig(0xf53def00:google.hevc.decoder, ConfigPriority(0x6f800002)) ERROR: UnsupportedIndex(0x8000101a)
+12-26 23:02:35.529  3553  5790 I ACodec  : codec does not support config priority (err -1010)
+12-26 23:02:35.529  1779  1840 E OMXNodeInstance: getConfig(0xf53def00:google.hevc.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-26 23:02:35.529  1779  1840 E OMXNodeInstance: getConfig(0xf53def00:google.hevc.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-26 23:02:35.558  1779  5791 D SoftVideoDecoderOMXComponent: Color Aspects preference: 1 
+12-26 23:02:35.570  1779  1840 E OMXNodeInstance: getConfig(0xf53def00:google.hevc.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-26 23:02:35.720  3553  5789 D MediaCodec: [OMX.google.hevc.decoder] setting dataspace on output surface to #104
+12-26 23:02:35.732  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 4481024
+12-26 23:02:35.843  3553  5789 D SoftwareRenderer: setting dataspace on output surface to #104
+12-26 23:02:35.844  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 4481024
+12-26 23:02:35.969  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 4481024
+12-26 23:02:36.903  5813  5813 W app_process: type=1400 audit(0.0:261): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7294 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-26 23:02:36.903  5813  5813 I chatty  : uid=2000(shell) app_process identical 1 line
+12-26 23:02:36.903  5813  5813 W app_process: type=1400 audit(0.0:263): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=7294 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-26 23:02:36.915  5813  5813 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 23:02:36.916  5813  5813 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-26 23:02:36.916  5813  5813 I AndroidRuntime: Using default boot image
+12-26 23:02:36.916  5813  5813 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-26 23:02:36.916  5813  5813 I AndroidRuntime: Leaving lock profiling enabled
+12-26 23:02:36.916  5813  5813 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-26 23:02:36.917  5813  5813 I app_process: Core platform API reporting enabled, enforcing=false
+12-26 23:02:36.952  5813  5813 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-26 23:02:36.955  5813  5813 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-26 23:02:36.963  5813  5813 I app_process: The ClassLoaderContext is a special shared library.
+12-26 23:02:36.971  5813  5813 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-26 23:02:36.973  5813  5813 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-26 23:02:36.982  1914  2014 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:36.982  1914  2014 I chatty  : uid=1000(system) Binder:1914_3 identical 8 lines
+12-26 23:02:36.982  1914  2014 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:36.982  5813  5813 D AndroidRuntime: Shutting down VM
+12-26 23:02:36.984  1914  2235 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:36.984  1914  2235 I chatty  : uid=1000(system) Binder:1914_6 identical 8 lines
+12-26 23:02:36.984  1914  2235 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:37.087  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 23:02:37.151  2648  2788 D EGL_emulation: eglMakeCurrent: 0x781c91c3e480: ver 3 0 (tinfo 0x781c91b8ac40)
+12-26 23:02:37.151  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 23:02:37.228  1694  1728 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 23:02:37.230  1914  1935 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:37.230  1914  1935 I chatty  : uid=1000(system) android.anim identical 8 lines
+12-26 23:02:37.230  1914  1935 W InputReader: Device has associated, but no associated display id.
+12-26 23:02:37.230  1694  1728 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 23:02:37.477  2648  2669 I droid.launcher: NativeAlloc concurrent copying GC freed 7243(478KB) AllocSpace objects, 2(104KB) LOS objects, 49% free, 2801KB/5602KB, paused 12us total 185.913ms
+12-26 23:02:36.979  1914  1932 D AutofillManagerService: onBackKeyPressed()
+12-26 23:02:37.479  1914  1933 I DropBoxManagerService: add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-26 23:02:37.571  2061  2073 I ndroid.systemu: NativeAlloc concurrent copying GC freed 89310(2980KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 5639KB/11MB, paused 12us total 289.197ms
+12-26 23:02:37.805  1730  1730 E Layer   : [Surface(name=AppWindowToken{3e5b927 token=Token{63f7fe6 ActivityRecord{f233e41 u0 com.berguemzina.micamara/.PrincipalActivity t7}}})/@0x9be1e22 - animation-leash#0] No local sync point found
+12-26 23:02:37.805  1730  1730 E Layer   : [Surface(name=AppWindowToken{3e5b927 token=Token{63f7fe6 ActivityRecord{f233e41 u0 com.berguemzina.micamara/.PrincipalActivity t7}}})/@0x9be1e22 - animation-leash#0] No local sync point found
+12-26 23:02:37.805  1730  1730 E Layer   : [Surface(name=AppWindowToken{f833991 token=Token{8de77b8 ActivityRecord{81aca1b u0 com.android.launcher3/.Launcher t5}}})/@0x17ed90e - animation-leash#0] No local sync point found
+12-26 23:02:37.805  1730  1730 E Layer   : [Surface(name=AppWindowToken{f833991 token=Token{8de77b8 ActivityRecord{81aca1b u0 com.android.launcher3/.Launcher t5}}})/@0x17ed90e - animation-leash#0] No local sync point found
+12-26 23:02:37.847  1914  4826 D HostConnection: HostConnection::get() New Host Connection established 0x781c86cd8fa0, tid 4826
+12-26 23:02:37.914  1914  4826 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-26 23:02:37.961  1914  4826 D EGL_emulation: eglCreateContext: 0x781c86cd9180: maj 3 min 0 rcv 3
+12-26 23:02:37.962  1914  4826 D EGL_emulation: eglMakeCurrent: 0x781c86cd9180: ver 3 0 (tinfo 0x781c8e896080)
+12-26 23:02:38.014  3553  3572 D EGL_emulation: eglMakeCurrent: 0x781c92746bc0: ver 3 0 (tinfo 0x781c92574dc0)
+12-26 23:02:38.093  3553  5789 D SurfaceUtils: disconnecting from surface 0x781cdd445010, reason disconnectFromSurface
+12-26 23:02:38.328  1914  1925 I system_server: NativeAlloc concurrent copying GC freed 35559(2253KB) AllocSpace objects, 15(492KB) LOS objects, 42% free, 7133KB/12MB, paused 14us total 150.192ms
+12-26 23:02:37.638  1914  1933 I chatty  : uid=1000(system) android.io identical 5 lines
+12-26 23:02:37.676  1914  1933 I DropBoxManagerService: add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-26 23:02:39.844  1914  2541 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-26 23:02:40.649  1914  3722 I WifiService: acquireWifiLock uid=10116 lockMode=3
+12-26 23:02:41.486  3553  5861 I OMXClient: IOmx service obtained
+12-26 23:02:41.487  1779  1840 I OMXMaster: makeComponentInstance(OMX.google.hevc.decoder) in android.hardwar process
+12-26 23:02:41.490  3553  5861 I ACodec  : [OMX.google.hevc.decoder] using color format 0x13 in place of 0x7f420888
+12-26 23:02:41.491  1779  1840 E OMXNodeInstance: getConfig(0xf53def00:google.hevc.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-26 23:02:41.537  1779  5862 D SoftVideoDecoderOMXComponent: Color Aspects preference: 1 
+12-26 23:03:00.001  2061  2061 D KeyguardClockSwitch: Updating clock: 1103
+12-26 23:03:28.297  1811  1811 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-26 23:03:28.364  1821  1821 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-26 23:03:33.513  3553  5682 D skia    : onFlyCompress
+12-26 23:03:33.528  3553  5682 I tflite  : Replacing 253 out of 267 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 27 partitions for the whole graph.
+12-26 23:03:33.675  3553  5682 I MiCamara: Persona: 0.00, en 136 ms, nada
+12-26 23:03:33.675  3553  5682 D skia    : onFlyCompress
+12-26 23:03:33.683  3553  5682 I MiCamara: Se mueve algo, pero no es una persona. Tipo -
+12-26 23:03:33.684  3553  5970 I OMXClient: IOmx service obtained
+12-26 23:03:33.684  1779  4983 I OMXMaster: makeComponentInstance(OMX.google.aac.encoder) in android.hardwar process
+12-26 23:03:33.685  1779  4983 E OMXNodeInstance: getExtensionIndex(0xf53ded20:google.aac.encoder, OMX.google.android.index.storeMetaDataInBuffers) ERROR: UnsupportedIndex(0x8000101a)
+12-26 23:03:33.685  1779  4983 E OMXNodeInstance: getConfig(0xf53ded20:google.aac.encoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+12-26 23:03:33.686  3553  5969 I MPEG4Writer: limits: 4294967295/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-26 23:03:33.687  3553  5974 I MPEG4Writer: setStartTimestampUs: 0
+12-26 23:03:33.687  3553  5974 I MPEG4Writer: Earliest track starting time: 0
+12-26 23:03:33.689  3553  5975 I MPEG4Writer: setStartTimestampUs: 20326
+12-26 23:03:35.543  3553  5682 D skia    : onFlyCompress
+12-26 23:03:35.688  3553  5682 I MiCamara: Persona: 0.02, en 135 ms, nada
+12-26 23:03:37.515  3553  5682 D skia    : onFlyCompress
+12-26 23:03:37.656  3553  5682 I MiCamara: Persona: 0.04, en 132 ms, nada
+12-26 23:03:47.590  3553  5969 I MiCamara: Sonido grabado: 20096 de 20062 ms
+12-26 23:03:47.590  3553  5969 D MPEG4Writer: Video track stopping. Stop source
+12-26 23:03:47.590  3553  5969 D MPEG4Writer: Video track source stopping
+12-26 23:03:47.590  3553  5969 D MPEG4Writer: Video track source stopped
+12-26 23:03:47.590  3553  5975 I MPEG4Writer: Received total/0-length (157/0) buffers and encoded 157 frames. - Audio
+12-26 23:03:47.590  3553  5975 I MPEG4Writer: Audio track drift time: 0 us
+12-26 23:03:47.590  3553  5974 I MPEG4Writer: Received total/0-length (302/0) buffers and encoded 302 frames. - Video
+12-26 23:03:47.590  3553  5969 D MPEG4Writer: Video track stopped. Stop source
+12-26 23:03:47.591  3553  5969 D MPEG4Writer: Audio track stopping. Stop source
+12-26 23:03:47.591  3553  5969 D MPEG4Writer: Audio track source stopping
+12-26 23:03:47.591  3553  5969 D MPEG4Writer: Audio track source stopped
+12-26 23:03:47.591  3553  5969 D MPEG4Writer: Audio track stopped. Stop source
+12-26 23:03:47.591  3553  5969 D MPEG4Writer: Duration from tracks range is [20116326, 20133332] us
+12-26 23:03:47.591  3553  5969 D MPEG4Writer: Stopping writer thread
+12-26 23:03:47.591  3553  5973 D MPEG4Writer: 0 chunks are written in the last batch
+12-26 23:03:47.592  3553  5969 D MPEG4Writer: Writer thread stopped
+12-26 23:03:47.592  3553  5969 I MPEG4Writer: Ajust the moov start time from 0 us -> 0 us
+12-26 23:03:47.592  3553  5969 I MPEG4Writer: The mp4 file will not be streamable.
+12-26 23:03:47.592  3553  5969 D MPEG4Writer: Video track stopping. Stop source
+12-26 23:03:47.592  3553  5969 D MPEG4Writer: Audio track stopping. Stop source
+12-26 23:03:47.594  3553  5969 I MiCamara: Vídeo de movimiento: true
+12-26 23:04:00.001  2061  2061 D KeyguardClockSwitch: Updating clock: 1104
+12-26 23:04:22.531  3553  5682 D skia    : onFlyCompress
+12-26 23:04:22.611  3553  5682 I MiCamara: Persona: 0.87, en 69 ms, p
+12-26 23:04:22.611  3553  5682 D skia    : onFlyCompress
+12-26 23:04:22.620  3553  6075 I OMXClient: IOmx service obtained
+12-26 23:04:22.620  1779  4983 I OMXMaster: makeComponentInstance(OMX.google.aac.encoder) in android.hardwar process
+12-26 23:04:22.621  1779  4983 E OMXNodeInstance: getExtensionIndex(0xf53df2c0:google.aac.encoder, OMX.google.android.index.storeMetaDataInBuffers) ERROR: UnsupportedIndex(0x8000101a)
+12-26 23:04:22.621  1779  4983 E OMXNodeInstance: getConfig(0xf53df2c0:google.aac.encoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+12-26 23:04:22.623  3553  6074 I MPEG4Writer: limits: 4294967295/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-26 23:04:22.623  3553  6079 I MPEG4Writer: setStartTimestampUs: 0
+12-26 23:04:22.623  3553  6079 I MPEG4Writer: Earliest track starting time: 0
+12-26 23:04:22.624  3553  6080 I MPEG4Writer: setStartTimestampUs: 14451
+12-26 23:04:22.648  3553  5682 I MiCamara: Una persona en Mi cámara: Puerta
+12-26 23:04:24.519  3553  5682 D skia    : onFlyCompress
+12-26 23:04:24.600  3553  5682 I MiCamara: Persona: 0.84, en 70 ms, p
+12-26 23:04:26.530  3553  5682 D skia    : onFlyCompress
+12-26 23:04:28.314  1811  1811 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-26 23:04:28.414  1821  1821 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-26 23:04:28.590  3553  5682 I MiCamara: Persona: 0.89, en 68 ms, p
+12-26 23:04:32.523  3553  5682 D skia    : onFlyCompress
+12-26 23:04:34.586  3553  5682 I MiCamara: Persona: 0.89, en 68 ms, p
+12-26 23:04:36.550  3553  6074 I MiCamara: Sonido grabado: 20096 de 20062 ms
+12-26 23:04:36.550  3553  6079 I MPEG4Writer: Received total/0-length (302/0) buffers and encoded 302 frames. - Video
+12-26 23:04:36.550  3553  6074 D MPEG4Writer: Video track stopping. Stop source
+12-26 23:04:36.550  3553  6074 D MPEG4Writer: Video track source stopping
+12-26 23:04:36.550  3553  6074 D MPEG4Writer: Video track source stopped
+12-26 23:04:36.550  3553  6074 D MPEG4Writer: Video track stopped. Stop source
+12-26 23:04:36.551  3553  6080 I MPEG4Writer: Received total/0-length (157/0) buffers and encoded 157 frames. - Audio
+12-26 23:04:36.551  3553  6080 I MPEG4Writer: Audio track drift time: 0 us
+12-26 23:04:36.551  3553  6074 D MPEG4Writer: Audio track stopping. Stop source
+12-26 23:04:36.551  3553  6074 D MPEG4Writer: Audio track source stopping
+12-26 23:04:36.551  3553  6074 D MPEG4Writer: Audio track source stopped
+12-26 23:04:36.551  3553  6074 D MPEG4Writer: Audio track stopped. Stop source
+12-26 23:04:36.551  3553  6074 D MPEG4Writer: Duration from tracks range is [20110451, 20133332] us
+12-26 23:04:36.551  3553  6074 D MPEG4Writer: Stopping writer thread
+12-26 23:04:36.551  3553  6078 D MPEG4Writer: 1 chunks are written in the last batch
+12-26 23:04:36.551  3553  6074 D MPEG4Writer: Writer thread stopped
+12-26 23:04:36.551  3553  6074 I MPEG4Writer: Ajust the moov start time from 0 us -> 0 us
+12-26 23:04:36.551  3553  6074 I MPEG4Writer: The mp4 file will not be streamable.
+12-26 23:04:36.551  3553  6074 D MPEG4Writer: Video track stopping. Stop source
+12-26 23:04:36.551  3553  6074 D MPEG4Writer: Audio track stopping. Stop source
+12-26 23:04:36.553  3553  6074 I MiCamara: Vídeo de movimiento: true
+12-26 23:04:40.592  3553  5682 I MiCamara: Persona: 0.89, en 69 ms, p
+12-26 23:04:46.614  3553  5682 I MiCamara: Persona: 0.90, en 73 ms, p
+12-26 23:04:52.615  3553  5682 I MiCamara: Persona: 0.88, en 75 ms, p
+12-26 23:04:56.483  1914  3722 D WificondControl: Scan result ready event
+12-26 23:04:58.611  3553  5682 I MiCamara: Persona: 0.90, en 70 ms, p
+12-26 23:05:00.001  2061  2061 D KeyguardClockSwitch: Updating clock: 1105
+12-26 23:05:04.596  3553  5682 I MiCamara: Persona: 0.90, en 74 ms, p
+12-26 23:05:10.596  3553  5682 I MiCamara: Persona: 0.90, en 72 ms, p
+12-26 23:05:16.605  3553  5682 I MiCamara: Persona: 0.89, en 71 ms, p
+12-26 23:05:22.599  3553  5682 I MiCamara: Persona: 0.88, en 73 ms, p
+12-26 23:05:28.364  1811  1811 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-26 23:05:28.474  1821  1821 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-26 23:05:28.611  3553  5682 I MiCamara: Persona: 0.90, en 72 ms, p
+12-26 23:05:28.611  3553  5682 D skia    : onFlyCompress
+12-26 23:05:28.624  3553  6223 I OMXClient: IOmx service obtained
+12-26 23:05:28.624  1779  4884 I OMXMaster: makeComponentInstance(OMX.google.aac.encoder) in android.hardwar process
+12-26 23:05:28.625  1779  4884 E OMXNodeInstance: getExtensionIndex(0xf53ded20:google.aac.encoder, OMX.google.android.index.storeMetaDataInBuffers) ERROR: UnsupportedIndex(0x8000101a)
+12-26 23:05:28.625  1779  4884 E OMXNodeInstance: getConfig(0xf53ded20:google.aac.encoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+12-26 23:05:28.627  3553  6222 I MPEG4Writer: limits: 4294967295/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-26 23:05:28.630  3553  6227 I MPEG4Writer: setStartTimestampUs: 0
+12-26 23:05:28.630  3553  6227 I MPEG4Writer: Earliest track starting time: 0
+12-26 23:05:28.631  3553  6228 I MPEG4Writer: setStartTimestampUs: 5576
+12-26 23:05:28.637  3553  5682 I MiCamara: Alguien se queda en Mi cámara: Puerta
+12-26 23:05:28.639  1772  1772 D NuPlayerDriver: NuPlayerDriver(0xf0b46000) created, clientPid(3553)
+12-26 23:05:28.640  1772  1772 I Codec2Client: Available Codec2 services: "software"
+12-26 23:05:28.640  1772  1772 I Codec2Client: Creating a Codec2 client to service "software"
+12-26 23:05:28.641  1772  1772 I Codec2Client: Client to Codec2 service "software" created
+12-26 23:05:28.643  1772  6233 D GenericSource: FileSource remote
+12-26 23:05:28.647  3553  3553 I MiCamara: Alarma sonando
+12-26 23:05:28.647  1772  6230 I GenericSource: start
+12-26 23:05:28.653  1772  6237 I OMXClient: IOmx service obtained
+12-26 23:05:28.653  1779  1840 I OMXMaster: makeComponentInstance(OMX.google.vorbis.decoder) in android.hardwar process
+12-26 23:05:28.654  1779  1840 E OMXNodeInstance: setConfig(0xf53df6e0:google.vorbis.decoder, ConfigPriority(0x6f800002)) ERROR: Undefined(0x80001001)
+12-26 23:05:28.654  1772  6237 I ACodec  : codec does not support config priority (err -2147483648)
+12-26 23:05:28.654  1779  1840 E OMXNodeInstance: getConfig(0xf53df6e0:google.vorbis.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+12-26 23:05:28.655  1772  6237 I MediaCodec: MediaCodec will operate in async mode
+12-26 23:05:28.668  1715  4839 D AudioFlinger: Client defaulted notificationFrames to 11088 for frameCount 22176
+12-26 23:05:28.668  1715  4839 D AF::TrackHandle: OpPlayAudio: track:56 usage:4 not muted
+12-26 23:05:28.669  1671  3667 W audio_hw_generic: Not supplying enough data to HAL, expected position 2895846 , only wrote 2895841
+12-26 23:05:30.457  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:05:30.884  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 550191507281
+12-26 23:05:32.324  2061  2061 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-26 23:05:32.338  2061  2259 D EGL_emulation: eglMakeCurrent: 0x781c914364c0: ver 3 0 (tinfo 0x781cdd0194a0)
+12-26 23:05:32.339  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 23:05:32.342  2061  2259 D EGL_emulation: eglMakeCurrent: 0x781c914364c0: ver 3 0 (tinfo 0x781cdd0194a0)
+12-26 23:05:32.366  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 23:05:32.384  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 23:05:32.420  2061  2061 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-26 23:05:32.477  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:05:32.486  1715  1875 D AudioFlinger: mixer(0x76894bc93040) throttle end: throttle time(13)
+12-26 23:05:33.062  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 552368945535
+12-26 23:05:34.589  3553  5682 I MiCamara: Persona: 0.89, en 71 ms, p
+12-26 23:05:34.897  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:05:35.243  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 554550264192
+12-26 23:05:35.358  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10371072
+12-26 23:05:35.416  1566  1566 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-26 23:05:35.417  6263  6263 W Gralloc3: mapper 3.x is not supported
+12-26 23:05:35.424  6263  6263 D HostConnection: createUnique: call
+12-26 23:05:35.424  6263  6263 D HostConnection: HostConnection::get() New Host Connection established 0x7930c089e5a0, tid 6263
+12-26 23:05:35.426  6263  6263 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-26 23:05:35.427  6263  6263 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-26 23:05:35.427  6263  6263 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff60d000 size 0x2000
+12-26 23:05:35.443  6263  6263 D eglCodecCommon: allocate: Ask for block of size 0x9e4000
+12-26 23:05:35.443  6263  6263 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3fe7df000 size 0x9e5000
+12-26 23:05:35.751  2061  2061 V StatusBar: mStatusBarWindow: com.android.systemui.statusbar.phone.StatusBarWindowView{ee324eb V.E...... ........ 0,0-1080,2400} canPanelBeCollapsed(): true
+12-26 23:05:36.156  2061  2061 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-26 23:05:36.404  2061  2061 D StatusBar: disable<e i a s b h r c s > disable2<q i n >
+12-26 23:05:36.452  2061  2259 D EGL_emulation: eglMakeCurrent: 0x781c914364c0: ver 3 0 (tinfo 0x781cdd0194a0)
+12-26 23:05:36.461  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 274432
+12-26 23:05:36.472  2061  2259 D EGL_emulation: eglMakeCurrent: 0x781c914364c0: ver 3 0 (tinfo 0x781cdd0194a0)
+12-26 23:05:36.556  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 274432
+12-26 23:05:36.559  1694  1734 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 274432
+12-26 23:05:37.035  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:05:37.401  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 556707885465
+12-26 23:05:38.590  3553  6222 I MiCamara: Sonido grabado: 16128 de 16068 ms
+12-26 23:05:38.591  3553  6222 D MPEG4Writer: Video track stopping. Stop source
+12-26 23:05:38.591  3553  6222 D MPEG4Writer: Video track source stopping
+12-26 23:05:38.591  3553  6222 D MPEG4Writer: Video track source stopped
+12-26 23:05:38.591  3553  6227 I MPEG4Writer: Received total/0-length (242/0) buffers and encoded 242 frames. - Video
+12-26 23:05:38.591  3553  6228 I MPEG4Writer: Received total/0-length (126/0) buffers and encoded 126 frames. - Audio
+12-26 23:05:38.591  3553  6228 I MPEG4Writer: Audio track drift time: 0 us
+12-26 23:05:38.591  3553  6222 D MPEG4Writer: Video track stopped. Stop source
+12-26 23:05:38.591  3553  6222 D MPEG4Writer: Audio track stopping. Stop source
+12-26 23:05:38.591  3553  6222 D MPEG4Writer: Audio track source stopping
+12-26 23:05:38.591  3553  6222 D MPEG4Writer: Audio track source stopped
+12-26 23:05:38.591  3553  6222 D MPEG4Writer: Audio track stopped. Stop source
+12-26 23:05:38.591  3553  6222 D MPEG4Writer: Duration from tracks range is [16133332, 16133576] us
+12-26 23:05:38.591  3553  6222 D MPEG4Writer: Stopping writer thread
+12-26 23:05:38.591  3553  6226 D MPEG4Writer: 0 chunks are written in the last batch
+12-26 23:05:38.591  3553  6222 D MPEG4Writer: Writer thread stopped
+12-26 23:05:38.591  3553  6222 I MPEG4Writer: Ajust the moov start time from 0 us -> 0 us
+12-26 23:05:38.591  3553  6222 D MPEG4Writer: Video track stopping. Stop source
+12-26 23:05:38.591  3553  6222 D MPEG4Writer: Audio track stopping. Stop source
+12-26 23:05:38.594  3553  6222 I MiCamara: Vídeo de movimiento: true
+12-26 23:05:39.189  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:05:39.557  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 558864488873
+12-26 23:05:40.606  3553  5682 I MiCamara: Persona: 0.87, en 72 ms, p
+12-26 23:05:41.343  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:05:41.709  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 561016735407
+12-26 23:05:43.494  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:05:43.848  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 563154955113
+12-26 23:05:45.623  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:05:45.973  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 565280700106
+12-26 23:05:46.608  3553  5682 I MiCamara: Persona: 0.89, en 70 ms, p
+12-26 23:05:47.761  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:05:48.129  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 567436498423
+12-26 23:05:49.910  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:05:50.262  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 569569110929
+12-26 23:05:52.055  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:05:52.415  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 571722053520
+12-26 23:05:52.591  3553  5682 I MiCamara: Persona: 0.88, en 72 ms, p
+12-26 23:05:54.199  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:05:54.570  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 573877487077
+12-26 23:05:56.353  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:05:56.700  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 576007802435
+12-26 23:05:58.483  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:05:58.530  3553  5682 D skia    : onFlyCompress
+12-26 23:05:58.678  3553  5682 I MiCamara: Persona: 0.02, en 140 ms, nada
+12-26 23:05:58.856  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 578163245253
+12-26 23:06:00.001  2061  2061 D KeyguardClockSwitch: Updating clock: 1106
+12-26 23:06:00.530  3553  5682 D skia    : onFlyCompress
+12-26 23:06:00.640  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:06:01.017  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 580324614272
+12-26 23:06:02.806  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:06:03.142  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 582449707873
+12-26 23:06:04.667  3553  5682 I MiCamara: Persona: 0.02, en 138 ms, nada
+12-26 23:06:04.925  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:06:05.273  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 584580374973
+12-26 23:06:07.056  1772  6235 D AudioTrack: stop(9): called with 91283 frames delivered
+12-26 23:06:07.433  1772  6235 D AudioTrack: getTimestamp_l(9): device stall time corrected using current time 586740642452
+12-26 23:06:08.648  3553  3553 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-26 23:06:08.648  3553  3553 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-26 23:06:08.648  1772  1772 D NuPlayerDriver: reset(0xf0b46000) at state 5
+12-26 23:06:08.654  1772  6230 D NuPlayerDriver: notifyResetComplete(0xf0b46000)
+12-26 23:06:08.655  1772  1772 D AudioTrack: stop(9): called with 0 frames delivered
+12-26 23:06:10.675  3553  5682 I MiCamara: Persona: 0.02, en 138 ms, nada
+12-26 23:06:11.687  1671  1879 W audio_hw_generic: Not supplying enough data to HAL, expected position 6689338 , only wrote 4792911
+12-26 23:06:16.656  3553  5682 I MiCamara: Persona: 0.02, en 136 ms, nada
+12-26 23:06:23.662  3553  5682 I MiCamara: Persona: 0.02, en 136 ms, nada
+12-26 23:06:28.423  1811  1811 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-26 23:06:28.533  1821  1821 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-26 23:06:32.128  1914  3722 E memtrack: Couldn't load memtrack module
+12-26 23:06:32.128  1914  3722 W android.os.Debug: failed to get memory consumption info: -1
+12-26 23:06:33.524  3553  5682 D skia    : onFlyCompress
+12-26 23:06:35.786  3553  5682 I MiCamara: Vigilancia cortada: java.io.EOFException: La cámara ha cerrado la conexión
