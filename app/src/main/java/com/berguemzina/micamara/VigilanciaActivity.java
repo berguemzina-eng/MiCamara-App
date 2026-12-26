@@ -66,14 +66,23 @@ public final class VigilanciaActivity extends PantallaAjustes {
         interruptor(t("Coches y motos"), t("Los que se mueven, no los aparcados"), v.coches, si -> cambiar(x -> x.coches = si));
         interruptor(t("Gatos y perros"), t("Y otros animales grandes"), v.animales, si -> cambiar(x -> x.animales = si));
         titulo(t("Qué hace"));
-        fila(t("Sensibilidad"), new String[]{t("Poca: solo lo grande y claro"), t("Normal"), t("Mucha: también lo pequeño o lejano")}[v.sensible], this::sensibilidad);
+        String[] cuanta = {t("Poca: solo lo grande y claro"), t("Normal"), t("Mucha: también lo pequeño o lejano")};
+        fila(t("Sensibilidad"), cuanta[v.sensible], () -> elegir(t("Sensibilidad"), cuanta, v.sensible, (x, i) -> x.sensible = i));
         fila(t("Alguien que se queda"), v.quieto == 0 ? t("Un aviso fuerte si una persona no se va") : t("Aviso fuerte a los ") + v.quieto + t(" min"), this::quieto);
-        if (tele || otro != null) interruptor(t("En directo en la tele"), t("El aviso de la esquina enseña el vídeo, no solo una foto"), v.directo, si -> cambiar(x -> x.directo = si));
         interruptor(t("Guardar un vídeo"), t("Desde unos segundos antes del movimiento"), v.clips, si -> cambiar(x -> x.clips = si));
         interruptor(t("Con todo el detalle"), t("Se ve mejor quién es, y gasta algo más de batería"), v.calidad, si -> cambiar(x -> x.calidad = si));
         interruptor(t("Avisar si la cámara se apaga"), t("O si se queda sin wifi"), v.caida, si -> cambiar(x -> x.caida = si));
         interruptor(t("Grabar siempre"), v.siempre ? t("Guarda todo y borra solo lo más viejo. Se para mientras miras la cámara en este aparato.") : t("Todo el día, no solo los movimientos"), v.siempre, si -> cambiar(x -> x.siempre = si));
         if (v.siempre) fila(t("Hasta ") + v.gigas + t(" GB"), otro != null ? t("Se guarda y se ve en ") + otro.nombre : t("Ahora ocupa ") + String.format(java.util.Locale.ROOT, "%.1f", Continua.ocupa(this) / 1e9) + t(" GB, y quedan ") + getFilesDir().getUsableSpace() / 1_000_000_000L + t(" GB libres"), this::espacio);
+        boolean hayTele = tele;
+        for (Enlace e : almacen.enlaces()) hayTele |= e.tele && e.llamo;
+        if (hayTele) {
+            titulo(t("El aviso en la tele"));
+            if (tele || otro != null) interruptor(t("En directo en la tele"), t("El aviso de la esquina enseña el vídeo, no solo una foto"), v.directo, si -> cambiar(x -> x.directo = si));
+            fila(t("Dónde sale"), esquinas()[v.esquina], () -> elegir(t("Dónde sale"), esquinas(), v.esquina, (x, i) -> x.esquina = i));
+            fila(t("Tamaño"), tamanos()[v.tamano], () -> elegir(t("Tamaño"), tamanos(), v.tamano, (x, i) -> x.tamano = i));
+            fila(t("Ver cómo queda"), t("Enseña uno de prueba en la tele"), this::probar);
+        }
         if (tele) return; // La alarma suena donde está la persona.
         interruptor(t("Alarma fuerte"), v.alarma ? t("Suena de ") + Horario.texto(v.alarmaDesde) + t(" a ") + Horario.texto(v.alarmaHasta) + t(", aunque el móvil esté en silencio") : t("Suena como un despertador, aunque el móvil esté en silencio"), v.alarma, si -> cambiar(x -> x.alarma = si));
         if (v.alarma) {
@@ -124,11 +133,57 @@ public final class VigilanciaActivity extends PantallaAjustes {
         return s.toString();
     }
 
-    private void sensibilidad() {
-        new AlertDialog.Builder(this).setTitle(t("Sensibilidad")).setSingleChoiceItems(new String[]{t("Poca: solo lo grande y claro"), t("Normal"), t("Mucha: también lo pequeño o lejano")}, almacen.vigilancia().sensible, (d, i) -> {
-            cambiar(x -> x.sensible = i);
+    private static String[] esquinas() {
+        return new String[]{t("Arriba a la derecha"), t("Arriba a la izquierda"), t("Abajo a la derecha"), t("Abajo a la izquierda")};
+    }
+
+    private static String[] tamanos() {
+        return new String[]{t("Pequeño"), t("Mediano"), t("Grande")};
+    }
+
+    private void elegir(String titulo, String[] que, int cual, BiConsumer<Almacen.Vigilancia, Integer> r) {
+        new AlertDialog.Builder(this).setTitle(titulo).setSingleChoiceItems(que, cual, (d, i) -> {
+            cambiar(x -> r.accept(x, i));
             d.dismiss();
         }).setNegativeButton(t("Cancelar"), null).show();
+    }
+
+    private void probar() {
+        Camara c = null;
+        java.io.File f = null;
+        for (Camara x : almacen.camaras()) if (Historial.ultima(this, x.id).exists()) {
+            c = x;
+            f = Historial.ultima(this, x.id);
+        }
+        if (c == null) {
+            decir(t("Aún no hay imagen de esta cámara. Ábrela una vez en directo y vuelve."));
+            return;
+        }
+        if (Aparato.tele(this) && !AvisoPantalla.sePuede(this)) {
+            decir(t("Falta el permiso: en el menú de la cámara, «Permitir avisos en pantalla»"));
+            return;
+        }
+        String nombre = c.nombre;
+        java.nio.file.Path foto = f.toPath();
+        new Thread(() -> {
+            boolean bien;
+            try {
+                byte[] j = java.nio.file.Files.readAllBytes(foto);
+                Almacen.Vigilancia v = almacen.vigilancia();
+                if (Aparato.tele(this)) AvisoPantalla.ensenar(this, nombre, j, new Que(), null, v.esquina, v.tamano);
+                bien = Aparato.tele(this) || Casa.probarAviso(getApplicationContext(), nombre, j);
+            } catch (java.io.IOException e) {
+                bien = false;
+            }
+            boolean fin = bien;
+            runOnUiThread(() -> {
+                if (!isDestroyed() && !fin) decir(t("La tele no contesta. Mira que esté encendida y en el mismo wifi."));
+            });
+        }, "prueba").start();
+    }
+
+    private void decir(String t) {
+        android.widget.Toast.makeText(this, t, android.widget.Toast.LENGTH_LONG).show();
     }
 
     private void quieto() {

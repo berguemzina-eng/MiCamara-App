@@ -1,0 +1,113 @@
+"""El sitio y el tamaño del aviso, y el salvapantallas, con la tele vigilando."""
+from comun import *
+
+
+def hasta(texto, tecla_, veces=40):
+    for _ in range(veces):
+        if re.search(texto, con_foco()):
+            time.sleep(.5)
+            if re.search(texto, con_foco()):
+                return True
+        tecla(tecla_, pausa=.4)
+    comprobar(f'el mando llega a {texto}', False, con_foco())
+    return False
+
+
+def registro():
+    return sh('logcat -d -s MiCamara')
+
+
+def espera_registro(que, segundos):
+    fin = time.time() + segundos
+    while que not in registro() and time.time() < fin:
+        time.sleep(2)
+    return que in registro()
+
+
+def a_la_vigilancia():
+    sh(f'am start -W -n {APP}/.PrincipalActivity')
+    en_vivo('en la tele', 60)
+    tecla('DPAD_CENTER', pausa=.7)
+    tocar('^Más$')
+    time.sleep(1)
+
+
+def sonar():
+    """Pone el salvapantallas como si la tele llevara un rato sin usarse."""
+    sh('logcat -c')
+    tecla('HOME', pausa=3)
+    print(sh('cmd dreams start-dreaming'))
+    time.sleep(3)
+    if 'Salvapantallas puesto' not in registro():
+        print(sh('am start -n com.android.systemui/.Somnambulator'))
+    return espera_registro('Salvapantallas puesto', 20)
+
+
+escena('/tmp/guardia.mp4', 'persona')
+despertar()
+cam = encender('--fuente', '/tmp/guardia.mp4', '--uno')
+print(adb('install', '-r', 'app.apk', tiempo=180))
+sh(f'appops set {APP} SYSTEM_ALERT_WINDOW allow')
+sh('settings put secure screensaver_enabled 1')
+sh(f'settings put secure screensaver_components {APP}/.Salvapantallas')
+sh(f'settings put secure screensaver_default_component {APP}/.Salvapantallas')
+sh(f'am start -W -n {APP}/.PrincipalActivity')
+esperar('^10\\.0\\.2\\.2', 60)
+time.sleep(1)
+tocar('^10\\.0\\.2\\.2')
+escribir_clave()
+tecla('ENTER')
+a_la_vigilancia()
+captura('menu')
+tocar('^Salvapantallas$')
+time.sleep(1)
+captura('salvapantallas-explica')
+tecla('BACK', pausa=1)
+tecla('DPAD_CENTER', pausa=.7)
+tocar('^Más$')
+tocar('^Vigilancia$')
+esperar('Avisar si se mueve algo')
+hasta('Avisar si se mueve algo', 'DPAD_DOWN')
+tecla('DPAD_CENTER', pausa=1.5)
+if buscar('Para que no se duerma'):
+    tecla('BACK', pausa=1)
+hasta('^Dónde sale', 'DPAD_DOWN')
+captura('aviso-en-la-tele')
+tecla('DPAD_CENTER', pausa=1)
+tocar('^Abajo a la izquierda$')
+time.sleep(1)
+comprobar('guarda el sitio', bool(buscar('^Abajo a la izquierda$')))
+tocar('^Tamaño$')
+tocar('^Grande$')
+time.sleep(1)
+tocar('^Ver cómo queda$')
+comprobar('lo enseña', espera_registro('Aviso en pantalla', 15))
+time.sleep(1)
+captura('aviso-abajo-grande')
+time.sleep(14)
+comprobar('el salvapantallas se pone', sonar())
+comprobar('con lo que recibe la vigilancia', espera_registro('Salvapantallas con lo que recibe la vigilancia', 60), registro()[-800:])
+time.sleep(4)
+captura('salvapantallas')
+comprobar('se ve la cámara', se_ve())
+comprobar('y sigue vigilando', espera_registro('Movimiento en', 120) or 'Una persona en' in registro())
+time.sleep(3)
+captura('salvapantallas-con-aviso')
+tecla('BACK', pausa=3)
+# Sin vigilar, se conecta él.
+a_la_vigilancia()
+tocar('^Vigilancia$')
+esperar('Avisar si se mueve algo')
+hasta('Avisar si se mueve algo', 'DPAD_UP')
+tecla('DPAD_CENTER', pausa=2)
+comprobar('se pone sin vigilar', sonar())
+comprobar('se conecta él', espera_registro('Salvapantallas en directo', 60), registro()[-800:])
+time.sleep(4)
+captura('salvapantallas-directo')
+comprobar('se ve la cámara', se_ve())
+tecla('BACK', pausa=3)
+sh(f'am start -W -n {APP}/.PrincipalActivity')
+en_vivo('al salir del salvapantallas', 60)
+comprobar('la app no se ha cerrado sola', 'FATAL EXCEPTION' not in sh('logcat -d -s AndroidRuntime'))
+apagar(cam)
+acabar()

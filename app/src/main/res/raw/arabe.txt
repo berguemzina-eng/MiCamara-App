@@ -387,3 +387,49 @@ A qué horas	في أي ساعات
 Cuando más, de 	الأكثر من 
 Cada día	كل يوم
 Se cuenta una vez por minuto como mucho, así que varias personas seguidas pueden contar como una.	يُحسب مرة واحدة في الدقيقة على الأكثر، لذلك قد يُحسب عدة أشخاص متتابعين كشخص واحد.
+Noche y luz	الليل والضوء
+Preguntando a la cámara qué deja cambiar…	جارٍ سؤال الكاميرا عمّا تسمح بتغييره…
+La cámara no contesta	الكاميرا لا تجيب
+Probar otra vez	حاول مرة أخرى
+Esta cámara no deja cambiar la visión nocturna ni la luz desde otras apps. Sigue cambiando sola cuando oscurece.	هذه الكاميرا لا تسمح بتغيير الرؤية الليلية أو الضوء من تطبيقات أخرى. وستبقى تتغير وحدها عندما يحل الظلام.
+Visión nocturna	الرؤية الليلية
+Automática	تلقائي
+Siempre de noche	وضع الليل دائمًا
+Siempre de día	وضع النهار دائمًا
+Cambia sola cuando oscurece	تتغير وحدها عندما يحل الظلام
+Con infrarrojos, en blanco y negro	بالأشعة تحت الحمراء، بالأبيض والأسود
+En color, aunque se vea oscuro	بالألوان، حتى لو كانت الصورة مظلمة
+Cambiando…	جارٍ التغيير…
+La cámara no ha hecho caso	الكاميرا لم تستجب
+Luz	الضوء
+Encender	تشغيل
+Apagar	إطفاء
+Los infrarrojos	الأشعة تحت الحمراء
+La luz blanca	الضوء الأبيض
+Salvapantallas	شاشة التوقف
+La cámara sale en grande cuando la tele está un rato sin usarse. En la pantalla que se abre, elige «Mi Cámara».	تظهر الكاميرا على كامل الشاشة عندما لا يُستعمل التلفاز لفترة. في الشاشة التي ستفتح، اختر «Mi Cámara».
+Mientras sale, otro aparato no puede vigilar esta cámara. Si quieres las dos cosas, que vigile la tele.	أثناء ظهورها، لا يستطيع جهاز آخر مراقبة هذه الكاميرا. إذا أردت الأمرين معًا، اجعل التلفاز هو الذي يراقب.
+Abrir los ajustes	فتح الإعدادات
+Aún no hay ninguna cámara	لا توجد كاميرا بعد
+El aviso en la tele	التنبيه على التلفاز
+Dónde sale	مكان الظهور
+Tamaño	الحجم
+Ver cómo queda	معاينة
+Enseña uno de prueba en la tele	يعرض تنبيهًا تجريبيًا على التلفاز
+Arriba a la derecha	أعلى اليمين
+Arriba a la izquierda	أعلى اليسار
+Abajo a la derecha	أسفل اليمين
+Abajo a la izquierda	أسفل اليسار
+Pequeño	صغير
+Mediano	متوسط
+Grande	كبير
+Falta el permiso: en el menú de la cámara, «Permitir avisos en pantalla»	ينقص الإذن: من قائمة الكاميرا، «السماح بالتنبيهات على الشاشة»
+La tele no contesta. Mira que esté encendida y en el mismo wifi.	التلفاز لا يجيب. تأكد أنه مشغّل وعلى نفس الواي فاي.
+Velocidad	السرعة
+Recortar	قص
+Entero	كامل
+Trozo del vídeo	مقطع من الفيديو
+Este vídeo es muy corto	هذا الفيديو قصير جدًا
+Se comparte y se guarda solo este trozo	ستتم مشاركة وحفظ هذا المقطع فقط
+No se ha podido recortar	تعذّر القص
+La contraseña ha cambiado	تغيّرت كلمة المرور

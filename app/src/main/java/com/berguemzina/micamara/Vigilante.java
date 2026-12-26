@@ -523,6 +523,7 @@ public final class Vigilante extends Service implements Escucha.Casero {
 
         private void soltar() {
             mirando = false;
+            Reparto.acaba(camara.id);
             if (grabador != null) grabador.acabar();
             grabador = null;
             if (continua != null) continua.acabar();
@@ -551,6 +552,7 @@ public final class Vigilante extends Service implements Escucha.Casero {
             this.ancho = ancho;
             this.alto = alto;
             formato = Directo.formatoVideo(mime, csd0, csd1, ancho, alto);
+            Reparto.empieza(new AvisoPantalla.Fuente(camara.id, mime, csd0, csd1, ancho, alto));
             if (grabador != null) grabador.acabar();
             grabador = null;
             if (continua != null) continua.acabar();
@@ -573,6 +575,7 @@ public final class Vigilante extends Service implements Escucha.Casero {
                 }
             }
             AvisoPantalla.imagen(camara.id, d, clave, us);
+            Reparto.imagen(camara.id, d, clave, us);
             if (clave) mirar(d);
             if (continua != null) continua.video(d, clave, us);
             pedido(d, clave, us);
@@ -802,7 +805,7 @@ public final class Vigilante extends Service implements Escucha.Casero {
                 return;
             }
             boolean tele = Aparato.tele(Vigilante.this);
-            if (tele) AvisoPantalla.ensenar(Vigilante.this, camara.nombre, jpeg, q, v.directo ? new AvisoPantalla.Fuente(camara.id, mime, csd0, csd1, ancho, alto) : null);
+            if (tele) AvisoPantalla.ensenar(Vigilante.this, camara.nombre, jpeg, q, v.directo ? new AvisoPantalla.Fuente(camara.id, mime, csd0, csd1, ancho, alto) : null, v.esquina, v.tamano);
             Casa.avisarEnPantallas(Vigilante.this, camara.nombre, jpeg, q);
             movimiento(camara, jpeg, q, !tele && v.alarma && Horario.dentro(Horario.ahora(), v.alarmaDesde, v.alarmaHasta));
         }

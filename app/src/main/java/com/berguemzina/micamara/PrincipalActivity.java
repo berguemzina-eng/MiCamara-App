@@ -525,6 +525,8 @@ public final class PrincipalActivity extends Base implements Visor.Oyente, Direc
             m.getMenu().add(0, 5, 1, t("Vigilancia"));
             if (!AvisoPantalla.sePuede(this)) m.getMenu().add(0, 12, 2, t("Permitir avisos en pantalla"));
         }
+        if (tele) m.getMenu().add(0, 16, 3, t("Salvapantallas"));
+        m.getMenu().add(0, 15, 3, t("Noche y luz"));
         m.getMenu().add(0, 1, 4, t("Cambiar el nombre"));
         m.getMenu().add(0, 2, 5, t("Cambiar la contraseña"));
         m.getMenu().add(0, 4, 6, t("Añadir otra cámara"));
@@ -544,6 +546,8 @@ public final class PrincipalActivity extends Base implements Visor.Oyente, Direc
                 case 12 -> pedirPantalla();
                 case 13 -> probarVoz();
                 case 14 -> idioma();
+                case 15 -> ir(new Intent(this, NocheActivity.class).putExtra("camara", camara.id));
+                case 16 -> salvapantallas();
                 case 7 -> almacen.huella(!almacen.huella());
                 case 8 -> ir(new Intent(this, FueraActivity.class));
                 case 9 -> {
@@ -555,6 +559,22 @@ public final class PrincipalActivity extends Base implements Visor.Oyente, Direc
             return true;
         });
         m.show();
+    }
+
+    private void salvapantallas() {
+        boolean vigila = false;
+        for (Camara c : almacen.camaras()) vigila |= c.id.equals(camara.id) && c.vigilar;
+        new AlertDialog.Builder(this).setTitle(t("Salvapantallas")).setMessage(t("La cámara sale en grande cuando la tele está un rato sin usarse. En la pantalla que se abre, elige «Mi Cámara».") + (vigila ? "" : "\n\n" + t("Mientras sale, otro aparato no puede vigilar esta cámara. Si quieres las dos cosas, que vigile la tele.")))
+                .setNegativeButton(t("Cancelar"), null).setPositiveButton(t("Abrir los ajustes"), (d, w) -> {
+                    for (String a : new String[]{Settings.ACTION_DREAM_SETTINGS, Settings.ACTION_SETTINGS}) {
+                        try {
+                            startActivity(new Intent(a));
+                            return;
+                        } catch (ActivityNotFoundException | SecurityException e) {
+                            android.util.Log.i("MiCamara", "Sin ajustes de salvapantallas");
+                        }
+                    }
+                }).show();
     }
 
     private void cambiarNombre() {

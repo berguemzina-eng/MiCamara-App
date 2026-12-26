@@ -133,6 +133,25 @@ final class Casa {
         }, "cambios").start();
     }
 
+    private static JSONObject aviso(Context c, String camara, Que q) throws JSONException {
+        Almacen.Vigilancia v = new Almacen(c).vigilancia();
+        return q.poner(orden("aviso").put("nombre", camara)).put("esquina", v.esquina).put("tamano", v.tamano);
+    }
+
+    /** Para ver cómo queda: lo enseñan todas las teles conectadas. Espera; ¿lo ha enseñado alguna? */
+    static boolean probarAviso(Context c, String camara, byte[] jpeg) {
+        boolean alguna = false;
+        for (Enlace e : new Almacen(c).enlaces()) {
+            if (!e.tele || !e.llamo) continue;
+            try {
+                alguna |= "bien".equals(pedir(c, e, aviso(c, camara, new Que()), jpeg).optString("que"));
+            } catch (IOException | JSONException x) {
+                Log.i("MiCamara", e.nombre + " no ha enseñado la prueba: " + x);
+            }
+        }
+        return alguna;
+    }
+
     /** Enseña este aviso en la pantalla de los aparatos que lo tengan activado. */
     static void avisarEnPantallas(Context contexto, String camara, byte[] jpeg, Que q) {
         Context c = contexto.getApplicationContext();
@@ -140,7 +159,7 @@ final class Casa {
             if (!e.avisar || !e.llamo) continue;
             new Thread(() -> {
                 try {
-                    pedir(c, e, q.poner(orden("aviso").put("nombre", camara)), jpeg);
+                    pedir(c, e, aviso(c, camara, q), jpeg);
                 } catch (IOException | JSONException x) {
                     Log.i("MiCamara", e.nombre + " no ha enseñado el aviso: " + x);
                 }

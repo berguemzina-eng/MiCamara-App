@@ -202,7 +202,10 @@ final class Estacion {
                 if (o.optJSONObject("telegram") != null) almacen.telegram(Telegram.de(o.getJSONObject("telegram")));
                 Vigilante.ajustar(contexto);
             }
-            case "aviso" -> AvisoPantalla.ensenar(contexto, o.optString("nombre"), datos, Que.de(o), null);
+            case "aviso" -> {
+                Almacen.Vigilancia v = almacen.vigilancia();
+                AvisoPantalla.ensenar(contexto, o.optString("nombre"), datos, Que.de(o), null, o.optInt("esquina", v.esquina) & 3, Math.max(0, Math.min(2, o.optInt("tamano", v.tamano))));
+            }
             default -> r = Casa.orden("nada");
         }
         c.enviar(r.toString(), null);

@@ -281,4 +281,19 @@ public class CamaraTest {
         }).buscar(Arrays.asList("127.0.0.1", "127.0.0.2"));
         assertTrue(vistas.toString(), vistas.contains("127.0.0.1:8000"));
     }
+
+    @Test public void visionNocturna() throws Exception {
+        encender("--noche");
+        Onvif.Noche n = Onvif.noche(Red.NORMAL, "127.0.0.1", onvif, "admin", CLAVE, null, null);
+        assertEquals("AUTO", n.modo);
+        assertEquals(List.of("AUTO", "OFF", "ON"), n.modos);
+        assertEquals(List.of("tt:WhiteLight|On", "tt:WhiteLight|Off"), n.ordenes);
+        assertEquals("OFF", Onvif.noche(Red.NORMAL, "127.0.0.1", onvif, "admin", CLAVE, "OFF", "tt:WhiteLight|On").modo);
+    }
+
+    @Test public void sinVisionNocturna() throws Exception {
+        encender();
+        Onvif.Noche n = Onvif.noche(Red.NORMAL, "127.0.0.1", onvif, "admin", CLAVE, null, null);
+        assertTrue(n.modos.isEmpty() && n.ordenes.isEmpty());
+    }
 }

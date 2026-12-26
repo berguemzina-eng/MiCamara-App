@@ -18,6 +18,7 @@ a.add_argument('--fuente', help='vídeo o imagen que se repite')
 a.add_argument('--copiar', action='store_true', help='la fuente ya está en H.265: se manda tal cual, sin gastar procesador')
 a.add_argument('--hablar', action='store_true', help='deja hablar por ella')
 a.add_argument('--uno', action='store_true', help='solo atiende a uno a la vez, como la Nivian')
+a.add_argument('--noche', action='store_true', help='deja cambiar la visión nocturna y encender la luz')
 a.add_argument('--serie', default='NIV0012345')
 a.add_argument('--solo-udp', action='store_true')
 a.add_argument('--wsse', action='store_true', help='contraseña en el mensaje, no en la cabecera')
@@ -28,6 +29,7 @@ a = a.parse_args()
 REALM, SERIE = 'camara', a.serie
 desfase = timedelta(days=-900) if a.reloj_mal else timedelta(0)
 nonces = set()
+luz = {'modo': 'AUTO'}
 
 
 def retar():
@@ -89,6 +91,20 @@ class Onvif(socketserver.StreamRequestHandler):
             # La IP es falsa a propósito: hay cámaras que lo hacen.
             'GetStreamUri': f'<trt:GetStreamUriResponse><trt:MediaUri><tt:Uri>rtsp://10.99.0.1:{a.rtsp}/{re.search("ProfileToken>([^<]*)", x).group(1) if "ProfileToken" in x else ""}?a=1&amp;b=2</tt:Uri></trt:MediaUri></trt:GetStreamUriResponse>',
         }.get(que)
+        if a.noche and que == 'GetCapabilities':
+            r = r.replace('</tds:Capabilities>', f'<tt:Imaging><tt:XAddr>http://10.99.0.1:{a.onvif}/onvif/imaging_service</tt:XAddr></tt:Imaging></tds:Capabilities>')
+        if a.noche and que == 'SendAuxiliaryCommand':
+            print('LUZ', re.search('AuxiliaryCommand>([^<]*)', x).group(1), flush=True)
+            r = '<tds:SendAuxiliaryCommandResponse/>'
+        if a.noche and que == 'SetImagingSettings' and 'VideoSourceToken>v<' in x:
+            luz['modo'] = re.search('IrCutFilter[^>]*>([A-Z]+)<', x).group(1)
+            print('NOCHE', luz['modo'], flush=True)
+            r = '<timg:SetImagingSettingsResponse xmlns:timg="x"/>'
+        if a.noche and que in ('GetServiceCapabilities', 'GetVideoSources', 'GetImagingSettings', 'GetOptions'):
+            r = {'GetServiceCapabilities': '<tds:GetServiceCapabilitiesResponse><tds:Capabilities><tds:Misc AuxiliaryCommands="tt:WhiteLight|On tt:WhiteLight|Off tt:Wiper|On"/></tds:Capabilities></tds:GetServiceCapabilitiesResponse>',
+                 'GetVideoSources': '<trt:GetVideoSourcesResponse><trt:VideoSources token="v"><tt:Framerate>15</tt:Framerate></trt:VideoSources></trt:GetVideoSourcesResponse>',
+                 'GetImagingSettings': f'<timg:GetImagingSettingsResponse xmlns:timg="x"><timg:ImagingSettings><tt:Brightness>50</tt:Brightness><tt:IrCutFilter>{luz["modo"]}</tt:IrCutFilter></timg:ImagingSettings></timg:GetImagingSettingsResponse>',
+                 'GetOptions': '<timg:GetOptionsResponse xmlns:timg="x"><timg:ImagingOptions><tt:IrCutFilterModes>ON</tt:IrCutFilterModes><tt:IrCutFilterModes>OFF</tt:IrCutFilterModes><tt:IrCutFilterModes>AUTO</tt:IrCutFilterModes></timg:ImagingOptions></timg:GetOptionsResponse>'}[que]
         self.dar(200 if r else 500, sobre(r or '<SOAP-ENV:Fault/>'))
 
     def dar(self, codigo, cuerpo, extra=''):

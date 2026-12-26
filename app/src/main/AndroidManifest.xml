@@ -73,6 +73,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".NocheActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".SitiosActivity"
             android:exported="false" />
 
@@ -154,6 +158,19 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget" />
         </receiver>
+
+        <!-- Solo en la tele: en el móvil se saltaría la huella. -->
+        <service
+            android:name=".Salvapantallas"
+            android:enabled="@bool/tele"
+            android:exported="true"
+            android:label="Mi Cámara"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
 
         <service
             android:name=".Vigilante"

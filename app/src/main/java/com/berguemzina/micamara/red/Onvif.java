@@ -28,6 +28,7 @@ public final class Onvif {
 
     private static final String DISPOSITIVO = "http://www.onvif.org/ver10/device/wsdl";
     private static final String MEDIOS = "http://www.onvif.org/ver10/media/wsdl";
+    private static final String IMAGEN = "http://www.onvif.org/ver20/imaging/wsdl";
 
     private final Red red;
     private final String host, usuario, clave;
@@ -117,6 +118,62 @@ public final class Onvif {
                 + "<Transport xmlns=\"http://www.onvif.org/ver10/schema\"><Protocol>RTSP</Protocol></Transport>"
                 + "</StreamSetup><ProfileToken>" + escapar(perfil) + "</ProfileToken></GetStreamUri>");
         return conHost(valor(d, "Uri"), host);
+    }
+
+    /** Lo que la cámara deja cambiar de la visión nocturna y la luz. */
+    public static final class Noche {
+        /** AUTO, OFF (de noche) u ON (de día): así llama ONVIF al filtro que quita los infrarrojos. */
+        public String modo = "";
+        public final List<String> modos = new ArrayList<>();
+        /** Las de encender y apagar una luz: "tt:WhiteLight|On"… */
+        public final List<String> ordenes = new ArrayList<>();
+    }
+
+    /** Si modo u orden no son null, primero los cambia. Después pregunta cómo ha quedado. */
+    public static Noche noche(Red red, String host, int puerto, String usuario, String clave, String modo, String orden) throws IOException {
+        Onvif o = new Onvif(red, host, puerto, usuario, clave, 6000);
+        o.ponerHora();
+        Noche n = new Noche();
+        String c = o.pedir(RUTA, "<GetCapabilities xmlns=\"" + DISPOSITIVO + "\"><Category>All</Category></GetCapabilities>");
+        if (orden != null) o.pedir(RUTA, "<SendAuxiliaryCommand xmlns=\"" + DISPOSITIVO + "\"><AuxiliaryCommand>" + escapar(orden) + "</AuxiliaryCommand></SendAuxiliaryCommand>");
+        o.luces(c, n);
+        String imagen = ruta(valor(trozo(c, "Imaging"), "XAddr"), "");
+        if (imagen.isEmpty()) return n;
+        try {
+            String f = o.pedir(ruta(valor(trozo(c, "Media"), "XAddr"), RUTA), "<GetVideoSources xmlns=\"" + MEDIOS + "\"/>");
+            Matcher m = Pattern.compile("<(?:[\\w-]+:)?VideoSources\\b[^>]*\\btoken\\s*=\\s*[\"']([^\"']+)[\"']").matcher(f);
+            if (!m.find()) return n;
+            String cual = "<VideoSourceToken>" + escapar(m.group(1)) + "</VideoSourceToken>";
+            if (modo != null) o.pedir(imagen, "<SetImagingSettings xmlns=\"" + IMAGEN + "\">" + cual + "<ImagingSettings><IrCutFilter xmlns=\"http://www.onvif.org/ver10/schema\">" + escapar(modo)
+                    + "</IrCutFilter></ImagingSettings><ForcePersistence>true</ForcePersistence></SetImagingSettings>");
+            n.modo = valor(o.pedir(imagen, "<GetImagingSettings xmlns=\"" + IMAGEN + "\">" + cual + "</GetImagingSettings>"), "IrCutFilter");
+            if (n.modo.isEmpty()) return n;
+            m = Pattern.compile("<(?:[\\w-]+:)?IrCutFilterModes[^>]*>\\s*(ON|OFF|AUTO)\\s*<").matcher(o.pedir(imagen, "<GetOptions xmlns=\"" + IMAGEN + "\">" + cual + "</GetOptions>"));
+            while (m.find()) if (!n.modos.contains(m.group(1))) n.modos.add(m.group(1));
+            if (n.modos.size() < 2) n.modos.clear(); // No hay nada que elegir.
+            n.modos.sort((a, b) -> "AUTO,OFF,ON".indexOf(a) - "AUTO,OFF,ON".indexOf(b));
+        } catch (ClaveMala e) {
+            throw e;
+        } catch (IOException e) {
+            if (modo != null) throw e;
+            // Dice que sabe, pero no contesta: es como si no supiera.
+        }
+        return n;
+    }
+
+    private void luces(String capacidades, Noche n) throws IOException {
+        List<String> l = new ArrayList<>();
+        Matcher m = Pattern.compile("<(?:[\\w-]+:)?AuxiliaryCommands[^>]*>([^<]+)<").matcher(capacidades);
+        while (m.find()) l.add(m.group(1).trim());
+        try {
+            m = Pattern.compile("\\bAuxiliaryCommands\\s*=\\s*[\"']([^\"']*)[\"']").matcher(pedir(RUTA, "<GetServiceCapabilities xmlns=\"" + DISPOSITIVO + "\"/>"));
+            if (m.find()) l.addAll(List.of(m.group(1).trim().split("\\s+")));
+        } catch (ClaveMala e) {
+            throw e;
+        } catch (IOException e) {
+            // Las antiguas no saben contestar a esto.
+        }
+        for (String x : l) if (x.matches("(?i).*(WhiteLight|IRLamp).*\\|(On|Off|Auto)") && !n.ordenes.contains(x)) n.ordenes.add(x);
     }
 
     /** Sin contraseña no se puede saber si es la misma cámara; con ella, el número de serie lo dice. */

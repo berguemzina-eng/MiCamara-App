@@ -21,6 +21,7 @@ import android.widget.TextView;
 /** El aviso con foto que sale en una esquina de la tele, encima de lo que se esté viendo. */
 final class AvisoPantalla {
     private static final Handler RELOJ = new Handler(Looper.getMainLooper());
+    private static final int[] ANCHOS = {260, 380, 580};
     private static final int FOTO = 12_000, VIVO = 20_000, MAXIMO = 120_000;
     private static View puesto;
     private static long desde;
@@ -50,7 +51,7 @@ final class AvisoPantalla {
     }
 
     /** f: para verlo en directo; null si solo hay foto. */
-    static void ensenar(Context contexto, String camara, byte[] jpeg, Que q, Fuente f) {
+    static void ensenar(Context contexto, String camara, byte[] jpeg, Que q, Fuente f, int esquina, int tamano) {
         Context c = contexto.getApplicationContext();
         Bitmap b = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.length);
         RELOJ.post(() -> {
@@ -63,11 +64,15 @@ final class AvisoPantalla {
             View v = View.inflate(c, R.layout.aviso_pantalla, null);
             ((TextView) v.findViewById(R.id.nombre)).setText(q.texto(camara));
             ImageView foto = v.findViewById(R.id.imagen);
+            int an = Math.round(ANCHOS[tamano] * c.getResources().getDisplayMetrics().density);
+            View marco = v.findViewById(R.id.marco);
+            marco.getLayoutParams().width = an;
+            marco.getLayoutParams().height = an * 9 / 16;
             foto.setImageBitmap(b);
             if (f != null) preparar(v.findViewById(R.id.video), foto, f);
             WindowManager.LayoutParams p = new WindowManager.LayoutParams(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                     WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS | WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED, PixelFormat.TRANSLUCENT);
-            p.gravity = Gravity.TOP | Gravity.END;
+            p.gravity = (esquina < 2 ? Gravity.TOP : Gravity.BOTTOM) | (esquina % 2 == 0 ? Gravity.RIGHT : Gravity.LEFT);
             int m = Math.round(28 * c.getResources().getDisplayMetrics().density);
             p.x = m;
             p.y = m;
