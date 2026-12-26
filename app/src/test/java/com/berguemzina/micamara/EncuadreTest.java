@@ -69,4 +69,14 @@ public class EncuadreTest {
         int[] r = Encuadre.alrededor(new float[]{1200, 2200, 1290, 2300}, 2304, 1296);
         assertTrue(r[0] >= 0 && r[0] + r[2] <= 2304 && r[1] + r[2] <= 1296 && r[0] + r[2] >= 2300);
     }
+
+    @Test public void unCocheAparcadoNoSeMueve() {
+        float[] coche = {576, 720, 936, 1440}; // 10 x 5 cuadros
+        assertTrue(Encuadre.parte(cuadros(10, 8, 11, 12), coche, 2304, 1296) < .3f); // Pasa alguien por delante.
+        assertTrue(Encuadre.parte(cuadros(10, 8, 19, 12), coche, 2304, 1296) > .9f);
+        assertEquals(0, Encuadre.tipo(0));
+        assertEquals(1, Encuadre.tipo(2));
+        assertEquals(2, Encuadre.tipo(16));
+        assertEquals(-1, Encuadre.tipo(62));
+    }
 }

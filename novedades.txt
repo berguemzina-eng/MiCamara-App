@@ -1,1 +1,1 @@
-Nuevo: pide una foto o un vídeo por Telegram, línea que avisa si alguien la cruza, aviso fuerte si alguien se queda y vídeo en directo en el aviso de la tele.
+Nuevo: avisa de coches y de animales, líneas y zonas con nombre, sensibilidad, buscar en el historial (personas, día y hora) y cuentas de cuántas veces ha pasado algo.

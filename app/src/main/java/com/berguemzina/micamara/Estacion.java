@@ -202,7 +202,7 @@ final class Estacion {
                 if (o.optJSONObject("telegram") != null) almacen.telegram(Telegram.de(o.getJSONObject("telegram")));
                 Vigilante.ajustar(contexto);
             }
-            case "aviso" -> AvisoPantalla.ensenar(contexto, o.optString("nombre"), datos, o.optBoolean("persona"), o.optInt("quieto"), null);
+            case "aviso" -> AvisoPantalla.ensenar(contexto, o.optString("nombre"), datos, Que.de(o), null);
             default -> r = Casa.orden("nada");
         }
         c.enviar(r.toString(), null);
@@ -272,7 +272,7 @@ final class Estacion {
         try {
             String n = "";
             for (Camara c : almacen.camaras()) if (c.id.equals(s.camara)) n = c.nombre;
-            return Casa.orden(que).put("camara", s.camara).put("nombre", n).put("hora", s.hora).put("viejo", viejo);
+            return Que.de(s).poner(Casa.orden(que).put("camara", s.camara).put("nombre", n).put("hora", s.hora).put("viejo", viejo));
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }
@@ -292,10 +292,10 @@ final class Estacion {
         }
     }
 
-    void aviso(Historial.Suceso s, byte[] jpeg, boolean persona, int quieto) {
+    void aviso(Historial.Suceso s, byte[] jpeg, Que q) {
         JSONObject o = suceso("aviso", s, false);
         try {
-            o.put("persona", persona).put("quieto", quieto);
+            q.poner(o);
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }

@@ -1,7 +1,5 @@
 package com.berguemzina.micamara;
 
-import static com.berguemzina.micamara.Textos.t;
-
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -52,7 +50,7 @@ final class AvisoPantalla {
     }
 
     /** f: para verlo en directo; null si solo hay foto. */
-    static void ensenar(Context contexto, String camara, byte[] jpeg, boolean persona, int quieto, Fuente f) {
+    static void ensenar(Context contexto, String camara, byte[] jpeg, Que q, Fuente f) {
         Context c = contexto.getApplicationContext();
         Bitmap b = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.length);
         RELOJ.post(() -> {
@@ -63,7 +61,7 @@ final class AvisoPantalla {
             WindowManager w = c.getSystemService(WindowManager.class);
             quitar(w);
             View v = View.inflate(c, R.layout.aviso_pantalla, null);
-            ((TextView) v.findViewById(R.id.nombre)).setText(quieto > 0 ? "⚠️ " + t("Alguien lleva ") + quieto + t(" min en ") + camara : (persona ? t("Una persona en ") : t("Movimiento en ")) + camara);
+            ((TextView) v.findViewById(R.id.nombre)).setText(q.texto(camara));
             ImageView foto = v.findViewById(R.id.imagen);
             foto.setImageBitmap(b);
             if (f != null) preparar(v.findViewById(R.id.video), foto, f);

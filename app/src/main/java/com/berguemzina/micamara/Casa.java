@@ -134,13 +134,13 @@ final class Casa {
     }
 
     /** Enseña este aviso en la pantalla de los aparatos que lo tengan activado. */
-    static void avisarEnPantallas(Context contexto, String camara, byte[] jpeg, boolean persona, int quieto) {
+    static void avisarEnPantallas(Context contexto, String camara, byte[] jpeg, Que q) {
         Context c = contexto.getApplicationContext();
         for (Enlace e : new Almacen(c).enlaces()) {
             if (!e.avisar || !e.llamo) continue;
             new Thread(() -> {
                 try {
-                    pedir(c, e, orden("aviso").put("nombre", camara).put("persona", persona).put("quieto", quieto), jpeg);
+                    pedir(c, e, q.poner(orden("aviso").put("nombre", camara)), jpeg);
                 } catch (IOException | JSONException x) {
                     Log.i("MiCamara", e.nombre + " no ha enseñado el aviso: " + x);
                 }

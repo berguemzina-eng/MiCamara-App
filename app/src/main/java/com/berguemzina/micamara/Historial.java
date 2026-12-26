@@ -23,6 +23,8 @@ final class Historial {
         final File foto, video;
         /** Si existe, se movió algo pero no era una persona, y por eso no se avisó. */
         final File nadie;
+        /** Qué era y en qué sitio; ver Que. */
+        final File tipo;
 
         Suceso(long hora, String camara, File dir) {
             this.hora = hora;
@@ -30,6 +32,7 @@ final class Historial {
             foto = new File(dir, hora + "_" + camara + ".jpg");
             video = new File(dir, hora + "_" + camara + ".mp4");
             nadie = new File(dir, hora + "_" + camara + ".nadie");
+            tipo = new File(dir, hora + "_" + camara + ".tipo");
         }
     }
 
@@ -88,7 +91,7 @@ final class Historial {
     }
 
     static void borrar(Suceso s) {
-        if (!s.foto.delete() | (s.video.exists() && !s.video.delete()) | (s.nadie.exists() && !s.nadie.delete())) Log.i("MiCamara", "Ya no estaba");
+        if (!s.foto.delete() | (s.video.exists() && !s.video.delete()) | (s.nadie.exists() && !s.nadie.delete()) | (s.tipo.exists() && !s.tipo.delete())) Log.i("MiCamara", "Ya no estaba");
     }
 
     /** Se queda con lo último: un mes y un giga como mucho. */

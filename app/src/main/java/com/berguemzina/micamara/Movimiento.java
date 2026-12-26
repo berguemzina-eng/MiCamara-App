@@ -8,7 +8,10 @@ import java.util.Arrays;
  */
 final class Movimiento {
     static final int ANCHO = 32, ALTO = 18;
-    private static final int MINIMO = 5;
+    /** Para poca, media y mucha sensibilidad: cuántos cuadros, cuánto cambio y cuánto más de lo que suele cambiar. */
+    private static final int[] CUADROS = {9, 5, 3};
+    private static final float[] CAMBIO = {18, 12, 8}, VECES = {5, 4, 3};
+    private int sensible = 1;
 
     private float[] fondo;
     private boolean[] saltar;
@@ -24,6 +27,11 @@ final class Movimiento {
         }
         saltar = new boolean[ANCHO * ALTO];
         for (int y = 0; y < ALTO; y++) for (int x = 0; x < ANCHO; x++) saltar[y * ANCHO + x] = zona.charAt(y / 2 * 16 + x / 2) == '1';
+    }
+
+    /** 0 poca, 1 media, 2 mucha. */
+    void sensible(int s) {
+        sensible = Math.max(0, Math.min(2, s));
     }
 
     boolean mirar(float[] luz) {
@@ -42,7 +50,7 @@ final class Movimiento {
         boolean[] mueve = new boolean[n];
         int cuantas = 0, dentro = 0;
         for (int i = 0; i < n; i++) {
-            if (Math.abs(d[i] - comun) > Math.max(12, 4 * ruido[i])) {
+            if (Math.abs(d[i] - comun) > Math.max(CAMBIO[sensible], VECES[sensible] * ruido[i])) {
                 mueve[i] = true;
                 cuantas++;
                 if (saltar == null || !saltar[i]) dentro++;
@@ -61,7 +69,7 @@ final class Movimiento {
         }
         for (int i = 0; i < n; i++) mueve[i] &= saltar == null || !saltar[i];
         donde = mueve;
-        return ++vistas > 4 && dentro >= MINIMO;
+        return ++vistas > 4 && dentro >= CUADROS[sensible];
     }
 
     /** Los cuadros que se movían en la última imagen, sin contar los tapados. */

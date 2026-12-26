@@ -334,3 +334,56 @@ En directo en la tele	بث مباشر على التلفاز
 El aviso de la esquina enseña el vídeo, no solo una foto	التنبيه في الزاوية يعرض الفيديو وليس صورة فقط
   ·  No cruzó la línea	  ·  لم يتجاوز الخط
 Estés donde estés, escríbele al bot «foto» o «vídeo», o usa sus botones, y te manda lo que ve la cámara en ese momento.	أينما كنت، اكتب للبوت «صورة» أو «فيديو»، أو استعمل أزراره، فيرسل لك ما تراه الكاميرا في تلك اللحظة.
+Un coche	سيارة
+Un animal	حيوان
+Un coche en 	سيارة في 
+Un animal en 	حيوان في 
+Líneas y zonas	الخطوط والمناطق
+Líneas y zonas de 	خطوط ومناطق 
+Marca un sitio y solo avisará de quien pase por él. Puedes poner varios y darles nombre: el aviso dirá cuál ha sido.	حدّد مكانًا ولن ينبهك إلا بمن يمر منه. يمكنك وضع عدة أماكن وتسميتها: وسيذكر التنبيه أيها كان.
+Solo avisa de lo que pasa por uno de estos sitios. El resto queda en el historial.	ينبه فقط بما يمر من أحد هذه الأماكن. والباقي يُحفظ في السجل.
+Línea	خط
+Zona	منطقة
+Añadir una línea	إضافة خط
+Avisa cuando alguien pasa al otro lado	ينبه عندما يمر أحد إلى الجهة الأخرى
+Añadir una zona	إضافة منطقة
+Avisa cuando alguien entra en los cuadros que marques	ينبه عندما يدخل أحد إلى المربعات التي تحددها
+Zona que avisa	منطقة التنبيه
+Mueve las dos puntas. Avisa cuando alguien pisa el lado pintado de amarillo.	حرّك الطرفين. ينبه عندما يدخل أحد إلى الجهة المصبوغة بالأصفر.
+Pinta con el dedo dónde quieres que avise. Pasa otra vez para despintarlo.	لوّن بإصبعك المكان الذي تريد التنبيه فيه. مرّر مرة أخرى لإزالته.
+Pinta al menos un cuadro	لوّن مربعًا واحدًا على الأقل
+Nombre, por ejemplo Jardín	الاسم، مثلًا الحديقة
+Que avise solo si alguien pasa por un sitio	ينبهك فقط إذا مر أحد من مكان معين
+Solo avisa en 	ينبه فقط في 
+Sensibilidad	الحساسية
+Poca: solo lo grande y claro	قليلة: فقط الكبير والواضح
+Normal	عادية
+Mucha: también lo pequeño o lejano	عالية: حتى الصغير أو البعيد
+Avisar solo de	التنبيه فقط بـ
+Personas	الأشخاص
+Lo que no elijas queda en el historial, sin avisar	ما لا تختاره يُحفظ في السجل دون تنبيه
+Si no eliges nada, avisa de cualquier movimiento	إذا لم تختر شيئًا، ينبه بأي حركة
+Coches y motos	السيارات والدراجات النارية
+Los que se mueven, no los aparcados	المتحركة فقط، وليس المتوقفة
+Gatos y perros	القطط والكلاب
+Y otros animales grandes	وحيوانات كبيرة أخرى
+  ·  Sin avisar	  ·  بدون تنبيه
+Coches	السيارات
+Animales	الحيوانات
+Día	اليوم
+Hora	الساعة
+Hasta qué hora	حتى أي ساعة
+Desde qué hora	من أي ساعة
+No hay nada así. Toca lo que has elegido arriba para quitarlo.	لا يوجد شيء مطابق. المس ما اخترته في الأعلى لإزالته.
+¿Borrar lo que has encontrado?	حذف نتائج البحث؟
+Cuentas	الإحصائيات
+Hoy	اليوم
+7 días	7 أيام
+30 días	30 يومًا
+Qué ha pasado. Toca uno para ver sus horas	ماذا حدث. المس واحدًا لرؤية ساعاته
+Otros movimientos	حركات أخرى
+Aún no hay nada que contar en estos días.	لا يوجد بعد ما يُحسب في هذه الأيام.
+A qué horas	في أي ساعات
+Cuando más, de 	الأكثر من 
+Cada día	كل يوم
+Se cuenta una vez por minuto como mucho, así que varias personas seguidas pueden contar como una.	يُحسب مرة واحدة في الدقيقة على الأكثر، لذلك قد يُحسب عدة أشخاص متتابعين كشخص واحد.

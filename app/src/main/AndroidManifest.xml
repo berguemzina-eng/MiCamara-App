@@ -73,7 +73,15 @@
             android:exported="false" />
 
         <activity
-            android:name=".LineaActivity"
+            android:name=".SitiosActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SitioActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CuentasActivity"
             android:exported="false" />
 
         <activity

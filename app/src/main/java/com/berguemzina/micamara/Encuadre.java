@@ -37,6 +37,29 @@ final class Encuadre {
         return false;
     }
 
+    /** Qué es cada cosa que sabe el detector: 0 persona, 1 coche o moto, 2 animal, -1 nada que interese. */
+    static int tipo(int clase) {
+        return switch (clase) {
+            case 0 -> 0;
+            case 2, 3, 5, 7 -> 1; // Coche, moto, autobús y camión
+            case 16, 17, 18, 19, 20 -> 2; // Gato, perro, caballo, oveja y vaca
+            default -> -1;
+        };
+    }
+
+    /** Qué parte de lo que ocupa se está moviendo, de 0 a 1. Un coche aparcado por el que pasa alguien se mueve poco. */
+    static float parte(boolean[] donde, float[] caja, int an, int al) {
+        float cx = (float) an / Movimiento.ANCHO, cy = (float) al / Movimiento.ALTO;
+        int todos = 0, mueven = 0;
+        for (int i = 0; i < donde.length; i++) {
+            float x = (i % Movimiento.ANCHO + .5f) * cx, y = (i / Movimiento.ANCHO + .5f) * cy;
+            if (x < caja[1] || x > caja[3] || y < caja[0] || y > caja[2]) continue;
+            todos++;
+            if (donde[i]) mueven++;
+        }
+        return todos == 0 ? toca(donde, caja, an, al) ? 1 : 0 : (float) mueven / todos;
+    }
+
     /** Las dos puntas, o null si no hay línea o no se entiende. */
     static float[] linea(String s) {
         String[] x = s.split(",");

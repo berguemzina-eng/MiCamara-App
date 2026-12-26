@@ -12,7 +12,7 @@ import java.io.IOException;
 /** En el móvil, cuando vigila la tele: espera sus avisos casi sin gastar, porque no pasa vídeo hasta que hay algo. */
 final class Escucha {
     interface Casero {
-        void aviso(String camara, String nombre, long hora, byte[] jpeg, boolean viejo, boolean persona, int quieto);
+        void aviso(String camara, String nombre, long hora, byte[] jpeg, boolean viejo, Que q);
 
         void caida(String camara, String nombre, boolean si);
 
@@ -81,10 +81,20 @@ final class Escucha {
                 Historial.escribir(s.foto, m.datos);
                 Historial.escribir(Historial.ultima(servicio, camara), m.datos);
                 almacen.enlace(enlace, e -> e.visto = Math.max(e.visto, hora));
-                casero.aviso(camara, nombre, hora, m.datos, o.optBoolean("viejo"), o.optBoolean("persona"), o.optInt("quieto"));
+                Que q = Que.de(o);
+                q.apuntar(s);
+                Cuentas.apuntar(servicio, hora, q.tipo);
+                casero.aviso(camara, nombre, hora, m.datos, o.optBoolean("viejo"), q);
             }
             case "video" -> {
-                if (s.foto.exists()) Historial.escribir(s.video, m.datos);
+                if (s.foto.exists()) {
+                    Historial.escribir(s.video, m.datos);
+                    Que q = Que.de(o); // Mientras grababa puede haber visto qué era.
+                    if (q.tipo != Que.NADA) {
+                        q.apuntar(s);
+                        Cuentas.apuntar(servicio, hora, q.tipo);
+                    }
+                }
                 Log.i("MiCamara", "Vídeo recibido de " + enlace.nombre);
             }
             case "caida" -> casero.caida(camara, nombre, o.optBoolean("si"));

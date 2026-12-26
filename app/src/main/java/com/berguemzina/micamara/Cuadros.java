@@ -27,6 +27,11 @@ public final class Cuadros extends View {
         setContentDescription(t("Cuadrícula de la zona que se vigila"));
     }
 
+    /** Lo pintado no se tapa, se elige. */
+    void elegir() {
+        tapa.setColor(0x90F5B84A);
+    }
+
     void imagen(Bitmap b) {
         imagen = b;
         invalidate();

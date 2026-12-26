@@ -213,14 +213,16 @@ final class Almacen {
 
     /** Cómo se vigila. Vale para todas las cámaras. */
     static final class Vigilancia {
-        boolean pausada, clips = true, caida = true, horario, alarma, calidad = true, siempre, personas, directo = true;
+        boolean pausada, clips = true, caida = true, horario, alarma, calidad = true, siempre, personas, coches, animales, directo = true;
+        /** 0 poca, 1 media, 2 mucha. */
+        int sensible = 1;
         /** Minutos que puede quedarse alguien antes de avisar fuerte; 0 es nunca. */
         int quieto;
         int gigas = 5;
         int desde = 22 * 60, hasta = 7 * 60, alarmaDesde, alarmaHasta = 7 * 60;
 
         JSONObject json() throws JSONException {
-            return new JSONObject().put("pausada", pausada).put("clips", clips).put("caida", caida).put("horario", horario).put("calidad", calidad).put("siempre", siempre).put("personas", personas).put("directo", directo).put("quieto", quieto).put("gigas", gigas).put("desde", desde).put("hasta", hasta);
+            return new JSONObject().put("pausada", pausada).put("clips", clips).put("caida", caida).put("horario", horario).put("calidad", calidad).put("siempre", siempre).put("personas", personas).put("coches", coches).put("animales", animales).put("sensible", sensible).put("directo", directo).put("quieto", quieto).put("gigas", gigas).put("desde", desde).put("hasta", hasta);
         }
 
         /** Lo que decide el otro aparato. La alarma no: suena donde está la persona. */
@@ -232,11 +234,23 @@ final class Almacen {
             calidad = o.optBoolean("calidad", calidad);
             siempre = o.optBoolean("siempre", siempre);
             personas = o.optBoolean("personas", personas);
+            coches = o.optBoolean("coches", coches);
+            animales = o.optBoolean("animales", animales);
+            sensible = Math.max(0, Math.min(2, o.optInt("sensible", sensible)));
             directo = o.optBoolean("directo", directo);
             quieto = o.optInt("quieto", quieto);
             gigas = o.optInt("gigas", gigas);
             desde = o.optInt("desde", desde);
             hasta = o.optInt("hasta", hasta);
+        }
+
+        /** ¿Se ha pedido que avise de esto? 0 persona, 1 coche, 2 animal. */
+        boolean quiere(int tipo) {
+            return tipo == 0 ? personas : tipo == 1 ? coches : animales;
+        }
+
+        boolean elige() {
+            return personas || coches || animales;
         }
 
         /** ¿Toca vigilar a esta hora? */
@@ -255,6 +269,9 @@ final class Almacen {
         v.alarma = p.getBoolean("v_alarma", false);
         v.siempre = p.getBoolean("v_siempre", false);
         v.personas = p.getBoolean("v_personas", false);
+        v.coches = p.getBoolean("v_coches", false);
+        v.animales = p.getBoolean("v_animales", false);
+        v.sensible = p.getInt("v_sensible", 1);
         v.directo = p.getBoolean("v_directo", true);
         v.quieto = p.getInt("v_quieto", 0);
         v.gigas = p.getInt("v_gigas", v.gigas);
@@ -266,7 +283,7 @@ final class Almacen {
     }
 
     void vigilancia(Vigilancia v) {
-        p.edit().putBoolean("v_siempre", v.siempre).putBoolean("v_personas", v.personas).putBoolean("v_directo", v.directo).putInt("v_quieto", v.quieto).putInt("v_gigas", v.gigas).putBoolean("v_pausada", v.pausada).putBoolean("v_clips", v.clips).putBoolean("v_calidad", v.calidad).putBoolean("v_caida", v.caida).putBoolean("v_horario", v.horario)
+        p.edit().putBoolean("v_siempre", v.siempre).putBoolean("v_personas", v.personas).putBoolean("v_coches", v.coches).putBoolean("v_animales", v.animales).putInt("v_sensible", v.sensible).putBoolean("v_directo", v.directo).putInt("v_quieto", v.quieto).putInt("v_gigas", v.gigas).putBoolean("v_pausada", v.pausada).putBoolean("v_clips", v.clips).putBoolean("v_calidad", v.calidad).putBoolean("v_caida", v.caida).putBoolean("v_horario", v.horario)
                 .putBoolean("v_alarma", v.alarma).putInt("v_desde", v.desde).putInt("v_hasta", v.hasta).putInt("v_alarma_desde", v.alarmaDesde).putInt("v_alarma_hasta", v.alarmaHasta).apply();
     }
 

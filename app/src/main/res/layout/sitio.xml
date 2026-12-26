@@ -28,7 +28,7 @@
             android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="Línea que avisa"
+            android:id="@+id/titulo"
             android:textColor="@color/texto"
             android:textSize="22sp"
             android:textStyle="bold" />
@@ -43,7 +43,6 @@
         android:paddingTop="4dp"
         android:paddingEnd="20dp"
         android:paddingBottom="16dp"
-        android:text="Mueve las dos puntas. Solo avisa cuando una persona pisa el lado pintado de amarillo; el resto queda en el historial."
         android:textColor="@color/apagado"
         android:textSize="15sp" />
 
@@ -51,6 +50,29 @@
         android:id="@+id/raya"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
+
+    <com.berguemzina.micamara.Cuadros
+        android:id="@+id/cuadros"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone" />
+
+    <EditText
+        android:id="@+id/nombre"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/campo"
+        android:hint="Nombre, por ejemplo Jardín"
+        android:imeOptions="actionDone"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences"
+        android:maxLength="24"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:textSize="16sp" />
 
     <Button
         android:id="@+id/lado"
@@ -72,7 +94,7 @@
             android:id="@+id/limpiar"
             style="@style/BotonSuave"
             android:stateListAnimator="@null"
-            android:text="Quitar la línea"
+            android:text="Quitar"
             android:textAllCaps="false" />
 
         <Button

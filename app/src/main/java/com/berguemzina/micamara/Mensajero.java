@@ -27,11 +27,11 @@ final class Mensajero {
 
     private Mensajero() {}
 
-    static void aviso(Context c, Estacion e, String camara, Historial.Suceso s, byte[] jpeg, boolean persona, int quieto) {
+    static void aviso(Context c, Estacion e, String camara, Historial.Suceso s, byte[] jpeg, Que q) {
         CompletableFuture<Boolean> f = new CompletableFuture<>();
         if (mandados.size() > 50) mandados.clear();
         mandados.put(s.hora, f);
-        String texto = (quieto > 0 ? "⚠️ " + t("Alguien lleva ") + quieto + t(" min en ") : persona ? t("Una persona en ") : t("Movimiento en ")) + camara + ", " + DateFormat.getTimeFormat(c).format(new Date());
+        String texto = q.texto(camara) + ", " + DateFormat.getTimeFormat(c).format(new Date());
         new Thread(() -> f.complete(mandar(c, e, s.hora, x -> x.foto(jpeg, texto))), "telegram").start();
     }
 

@@ -51,7 +51,7 @@ public final class VigilanciaActivity extends PantallaAjustes {
             if (c.vigilar) {
                 int fuera = (int) c.zona.chars().filter(x -> x == '1').count();
                 if (!tele) fila(t("Zona de ") + c.nombre, fuera == 0 ? t("Mira toda la imagen") : t("Hay zonas que no mira"), () -> startActivity(new Intent(this, ZonaActivity.class).putExtra("camara", c.id)));
-                if (!tele) fila(t("Línea de ") + c.nombre, c.linea.isEmpty() ? t("Que avise solo si una persona pasa de un sitio") : t("Solo avisa si una persona la cruza"), () -> startActivity(new Intent(this, LineaActivity.class).putExtra("camara", c.id)));
+                if (!tele) fila(t("Líneas y zonas de ") + c.nombre, c.sitios.isEmpty() ? t("Que avise solo si alguien pasa por un sitio") : t("Solo avisa en ") + nombres(c), () -> startActivity(new Intent(this, SitiosActivity.class).putExtra("camara", c.id)));
             }
         }
         if (!alguna) return;
@@ -61,8 +61,12 @@ public final class VigilanciaActivity extends PantallaAjustes {
             x.desde = d;
             x.hasta = h;
         }));
+        titulo(t("Avisar solo de"));
+        interruptor(t("Personas"), v.elige() ? t("Lo que no elijas queda en el historial, sin avisar") : t("Si no eliges nada, avisa de cualquier movimiento"), v.personas, si -> cambiar(x -> x.personas = si));
+        interruptor(t("Coches y motos"), t("Los que se mueven, no los aparcados"), v.coches, si -> cambiar(x -> x.coches = si));
+        interruptor(t("Gatos y perros"), t("Y otros animales grandes"), v.animales, si -> cambiar(x -> x.animales = si));
         titulo(t("Qué hace"));
-        interruptor(t("Solo personas"), v.personas ? t("Lo demás queda en el historial, sin avisar") : t("Que no avise por un gato, un coche o una rama"), v.personas, si -> cambiar(x -> x.personas = si));
+        fila(t("Sensibilidad"), new String[]{t("Poca: solo lo grande y claro"), t("Normal"), t("Mucha: también lo pequeño o lejano")}[v.sensible], this::sensibilidad);
         fila(t("Alguien que se queda"), v.quieto == 0 ? t("Un aviso fuerte si una persona no se va") : t("Aviso fuerte a los ") + v.quieto + t(" min"), this::quieto);
         if (tele || otro != null) interruptor(t("En directo en la tele"), t("El aviso de la esquina enseña el vídeo, no solo una foto"), v.directo, si -> cambiar(x -> x.directo = si));
         interruptor(t("Guardar un vídeo"), t("Desde unos segundos antes del movimiento"), v.clips, si -> cambiar(x -> x.clips = si));
@@ -112,6 +116,19 @@ public final class VigilanciaActivity extends PantallaAjustes {
 
     private void hora(int minuto, Consumer<Integer> r) {
         new TimePickerDialog(this, (v, h, m) -> r.accept(h * 60 + m), minuto / 60, minuto % 60, DateFormat.is24HourFormat(this)).show();
+    }
+
+    private static String nombres(Camara c) {
+        StringBuilder s = new StringBuilder();
+        for (Sitio x : c.sitios) s.append(s.length() == 0 ? "" : ", ").append(!x.nombre.isEmpty() ? x.nombre : x.esLinea() ? t("Línea") : t("Zona"));
+        return s.toString();
+    }
+
+    private void sensibilidad() {
+        new AlertDialog.Builder(this).setTitle(t("Sensibilidad")).setSingleChoiceItems(new String[]{t("Poca: solo lo grande y claro"), t("Normal"), t("Mucha: también lo pequeño o lejano")}, almacen.vigilancia().sensible, (d, i) -> {
+            cambiar(x -> x.sensible = i);
+            d.dismiss();
+        }).setNegativeButton(t("Cancelar"), null).show();
     }
 
     private void quieto() {
