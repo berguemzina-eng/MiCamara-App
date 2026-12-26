@@ -82,7 +82,8 @@
 
         <activity
             android:name=".SitioActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".CuentasActivity"
@@ -90,7 +91,8 @@
 
         <activity
             android:name=".TelegramActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".VigilanciaActivity"
@@ -159,10 +161,10 @@
                 android:resource="@xml/widget" />
         </receiver>
 
-        <!-- Solo en la tele: en el móvil se saltaría la huella. -->
+        <!-- App lo activa solo en la tele: en el móvil se saltaría la huella. -->
         <service
             android:name=".Salvapantallas"
-            android:enabled="@bool/tele"
+            android:enabled="false"
             android:exported="true"
             android:label="Mi Cámara"
             android:permission="android.permission.BIND_DREAM_SERVICE">

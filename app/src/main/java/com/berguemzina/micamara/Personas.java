@@ -22,7 +22,7 @@ final class Personas {
     /** Bajo a propósito: es peor no avisar de una persona que avisar de más. */
     private static final float[] SEGURO = {.5f, .35f, .22f};
     /** Un coche o un animal tiene que moverse de verdad; con una persona basta que toque lo que se mueve. */
-    private static final float SE_MUEVE = .3f;
+    private static final float SE_MUEVE = .5f;
     private static final int CUANTAS = 25;
 
     private final Interpreter red;

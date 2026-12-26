@@ -78,7 +78,7 @@ tecla('BACK', pausa=2)
 comprobar('atrás no se queda atrapado', bool(buscar('Opciones de la cámara')))
 tecla('BACK', pausa=1)
 m = tg.esperar_de('sendPhoto', 150)
-comprobar('manda la foto', bool(m) and m['chat_id'] == b'4242' and m['photo'][:2] == b'\xff\xd8' and 'Movimiento en' in m['caption'].decode())
+comprobar('manda la foto', bool(m) and m['chat_id'] == b'4242' and m['photo'][:2] == b'\xff\xd8' and re.search('Movimiento en|Una persona en', m['caption'].decode()))
 m = tg.esperar_de('sendVideo', 90)
 if m:
     open('/tmp/v.mp4', 'wb').write(m['video'])

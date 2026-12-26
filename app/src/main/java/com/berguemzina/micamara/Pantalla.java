@@ -9,7 +9,7 @@ abstract class Pantalla extends Base {
         super.setContentView(diseno);
         Barras.bajoLasBarras(getWindow());
         findViewById(R.id.raiz).setOnApplyWindowInsetsListener((v, i) -> {
-            int[] m = Barras.margenes(i, false);
+            int[] m = Barras.margenes(i, true);
             v.setPadding(m[0], m[1], m[2], m[3]);
             return i;
         });

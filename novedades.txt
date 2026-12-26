@@ -1,1 +1,1 @@
-Nuevo: avisa de coches y de animales, líneas y zonas con nombre, sensibilidad, buscar en el historial (personas, día y hora) y cuentas de cuántas veces ha pasado algo.
+Nuevo: avisa de coches y animales, líneas y zonas con nombre, sensibilidad, buscar en el historial, cuentas, vídeo rápido y recortar, sitio y tamaño del aviso en la tele, salvapantallas con la cámara, y noche y luz.

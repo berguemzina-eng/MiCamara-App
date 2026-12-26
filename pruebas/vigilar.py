@@ -2,7 +2,7 @@
 from comun import *
 
 
-def avisos(que='Movimiento en'):
+def avisos(que='(?:Movimiento|Una persona) en'):
     return len(re.findall(f'MiCamara: {que}', sh('logcat -d -s MiCamara')))
 
 
@@ -99,7 +99,7 @@ esperar('Acaba a las 07:00', 5)
 tecla('BACK', pausa=1.5)
 antes = avisos()
 tecla('BACK', pausa=2)
-comprobar('avisa de la persona', esperar_aviso('Movimiento en', antes, 150))
+comprobar('avisa de la persona', esperar_aviso('(?:Movimiento|Una persona) en', antes, 150))
 sh('cmd statusbar expand-notifications')
 time.sleep(3)
 captura('aviso')
@@ -114,7 +114,7 @@ comprobar('avisa de que la cámara no contesta', esperar_aviso('Caída', 0, 300)
 puerta = encender('--fuente', '/tmp/guardia.mp4', '--uno')
 comprobar('avisa de que ha vuelto', esperar_aviso('Vuelve', 0, 120))
 antes = avisos()
-comprobar('sigue vigilando con la pantalla apagada', esperar_aviso('Movimiento en', antes, 150))
+comprobar('sigue vigilando con la pantalla apagada', esperar_aviso('(?:Movimiento|Una persona) en', antes, 150))
 despertar()
 sh('wm dismiss-keyguard')
 sh(f'am start -W -n {APP}/.PrincipalActivity')

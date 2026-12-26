@@ -53,8 +53,8 @@ time.sleep(1)
 tocar('^Nombre, por ejemplo')
 sh('input text Puerta')
 time.sleep(1)
-if not buscar('^Avisar en el otro lado$'):
-    tecla('BACK', pausa=1)
+captura('linea-teclado')
+tecla('BACK', pausa=1) # Cierra el teclado.
 captura('linea')
 tocar('^Avisar en el otro lado$')
 time.sleep(1)

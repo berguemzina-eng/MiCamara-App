@@ -72,7 +72,7 @@ public class EncuadreTest {
 
     @Test public void unCocheAparcadoNoSeMueve() {
         float[] coche = {576, 720, 936, 1440}; // 10 x 5 cuadros
-        assertTrue(Encuadre.parte(cuadros(10, 8, 11, 12), coche, 2304, 1296) < .3f); // Pasa alguien por delante.
+        assertTrue(Encuadre.parte(cuadros(10, 8, 11, 12), coche, 2304, 1296) < .4f); // Pasa alguien por delante.
         assertTrue(Encuadre.parte(cuadros(10, 8, 19, 12), coche, 2304, 1296) > .9f);
         assertEquals(0, Encuadre.tipo(0));
         assertEquals(1, Encuadre.tipo(2));

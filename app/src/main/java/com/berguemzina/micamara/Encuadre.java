@@ -47,17 +47,23 @@ final class Encuadre {
         };
     }
 
-    /** Qué parte de lo que ocupa se está moviendo, de 0 a 1. Un coche aparcado por el que pasa alguien se mueve poco. */
+    /**
+     * Qué parte de su anchura se está moviendo, de 0 a 1. Un coche oscuro que pasa solo cambia a ratos, pero de punta a punta;
+     * uno aparcado por el que cruza alguien, solo en el trozo que le tapan.
+     */
     static float parte(boolean[] donde, float[] caja, int an, int al) {
         float cx = (float) an / Movimiento.ANCHO, cy = (float) al / Movimiento.ALTO;
-        int todos = 0, mueven = 0;
-        for (int i = 0; i < donde.length; i++) {
-            float x = (i % Movimiento.ANCHO + .5f) * cx, y = (i / Movimiento.ANCHO + .5f) * cy;
-            if (x < caja[1] || x > caja[3] || y < caja[0] || y > caja[2]) continue;
-            todos++;
-            if (donde[i]) mueven++;
+        int todas = 0, mueven = 0;
+        for (int x = 0; x < Movimiento.ANCHO; x++) {
+            if ((x + .5f) * cx < caja[1] || (x + .5f) * cx > caja[3]) continue;
+            todas++;
+            for (int y = 0; y < Movimiento.ALTO; y++) {
+                if ((y + 1) * cy <= caja[0] || y * cy >= caja[2] || !donde[y * Movimiento.ANCHO + x]) continue;
+                mueven++;
+                break;
+            }
         }
-        return todos == 0 ? toca(donde, caja, an, al) ? 1 : 0 : (float) mueven / todos;
+        return todas == 0 ? toca(donde, caja, an, al) ? 1 : 0 : (float) mueven / todas;
     }
 
     /** Las dos puntas, o null si no hay línea o no se entiende. */
