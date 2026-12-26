@@ -146,7 +146,7 @@ public final class HistorialActivity extends Pantalla {
             Historial.Suceso s = sucesos.get(i);
             String c = cuando(s.hora);
             ((TextView) v.findViewById(R.id.nombre)).setText(c.substring(0, 1).toUpperCase(java.util.Locale.getDefault()) + c.substring(1));
-            ((TextView) v.findViewById(R.id.detalle)).setText(nombre(s) + (que == 1 ? "  ·  " + Math.max(1, Math.round((s.video.lastModified() - s.hora) / 60_000f)) + t(" min") : que == 2 ? t("  ·  El día entero") : (s.video.exists() ? t("  ·  Vídeo") : t("  ·  Foto")) + (s.nadie.exists() ? t("  ·  Sin personas") : "")));
+            ((TextView) v.findViewById(R.id.detalle)).setText(nombre(s) + (que == 1 ? "  ·  " + Math.max(1, Math.round((s.video.lastModified() - s.hora) / 60_000f)) + t(" min") : que == 2 ? t("  ·  El día entero") : (s.video.exists() ? t("  ·  Vídeo") : t("  ·  Foto")) + (s.nadie.exists() ? (s.nadie.length() == 0 ? t("  ·  Sin personas") : t("  ·  No cruzó la línea")) : "")));
             ImageView im = v.findViewById(R.id.imagen);
             im.setTag(s.hora);
             Bitmap b = fotos.get(s.hora);

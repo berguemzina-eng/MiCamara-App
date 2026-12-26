@@ -4,6 +4,7 @@ import urllib.parse
 from comun import *
 from aparato import llamar
 import falsogram as tg
+import subprocess
 from pyzbar.pyzbar import decode
 
 escena('/tmp/patio.mp4')
@@ -135,7 +136,54 @@ comprobar('con su vídeo', bool(m) and len(m['video']) > 100000)
 e.s.close()
 n = len(tg.recibido)
 comprobar('sin ningún móvil conectado, también', tg.esperar_de('sendPhoto', 120, n) is not None)
+
+# Pedirle cosas al bot desde fuera.
+def duracion_de(m):
+    open('/tmp/v.mp4', 'wb').write(m['video'])
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', '/tmp/v.mp4'], capture_output=True, text=True).stdout
+    return float(r or 0)
+
+
+def llega(que, segundos, desde, texto=''):
+    """Lo pedido, sin confundirlo con un aviso que salte justo entonces."""
+    fin = time.time() + segundos
+    while time.time() < fin:
+        for q, c in tg.recibido[desde:]:
+            pie = c.get('caption', c.get('text', b'')).decode()
+            if q == que and 'Movimiento' not in pie and 'persona' not in pie and texto in pie and (que != 'sendVideo' or ', ' in pie):
+                return c
+        time.sleep(.5)
+
+
+time.sleep(5)
+n = len(tg.recibido)
+tg.escribir('📷 Foto', 666, 'Curioso')
+comprobar('a un desconocido no le contesta', llega('sendPhoto', 15, n) is None and not any(c.get('chat_id') == b'666' for q, c in tg.recibido))
+tg.escribir('📷 Foto', 4242, 'Berguem')
+t0 = time.time()
+m = llega('sendPhoto', 40, n)
+comprobar('manda la foto que se le pide', bool(m) and m['photo'][:2] == b'\xff\xd8' and b'keyboard' in m['reply_markup'], f'{time.time() - t0:.0f} s, ' + (m['caption'].decode() if m else ''))
+n = len(tg.recibido)
+tg.escribir('فيديو', 4242, 'Berguem')
+t0 = time.time()
+m = llega('sendVideo', 80, n)
+d = duracion_de(m) if m else 0
+comprobar('y el vídeo de diez segundos', 8 < d < 17, f'{d:.1f} s de vídeo en {time.time() - t0:.0f} s')
+n = len(tg.recibido)
+tg.escribir('hola', 4242, 'Berguem')
+comprobar('explica qué se puede pedir', llega('sendMessage', 20, n, 'foto') is not None)
+# El aviso de la esquina, en directo.
+sh('logcat -c')
+fin = time.time() + 150
+while 'Aviso en directo' not in sh('logcat -d -s MiCamara') and time.time() < fin:
+    time.sleep(1)
+time.sleep(1)
+captura('aviso-en-directo')
+comprobar('el aviso de la tele enseña el vídeo', 'Aviso en directo' in sh('logcat -d -s MiCamara'), sh('logcat -d -s MiCamara')[-600:])
+time.sleep(4)
+captura('aviso-en-directo-despues')
 comprobar('el token no sale en el registro', tg.TOKEN not in sh('logcat -d'))
+comprobar('la app no se ha cerrado sola en la tele', 'FATAL EXCEPTION' not in sh('logcat -d -s AndroidRuntime'))
 sh(f'am start -W -n {APP}/.PrincipalActivity')
 en_vivo('la vigilancia de la tele deja sitio', 60)
 apagar(cam)

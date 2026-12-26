@@ -1,5 +1,8 @@
 package com.berguemzina.micamara;
 
+import static com.berguemzina.micamara.Textos.t;
+
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -86,13 +89,23 @@ final class Telegram {
         return pedir(que, campos, null, null, null, null, 0, espera);
     }
 
+    /** Los dos botones que salen debajo de donde se escribe. */
+    private static String botones() {
+        try {
+            return new JSONObject().put("keyboard", new JSONArray().put(new JSONArray().put(new JSONObject().put("text", "📷 " + t("Foto"))).put(new JSONObject().put("text", "🎥 " + t("Vídeo")))))
+                    .put("resize_keyboard", true).put("is_persistent", true).toString();
+        } catch (JSONException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     void escribir(String texto) throws IOException {
-        pedir("sendMessage", Map.of("chat_id", "" + chat, "text", texto), 20_000);
+        pedir("sendMessage", Map.of("chat_id", "" + chat, "text", texto, "reply_markup", botones()), 20_000);
     }
 
     void foto(byte[] jpeg, String texto) throws IOException {
         try (InputStream i = new ByteArrayInputStream(jpeg)) {
-            pedir("sendPhoto", Map.of("chat_id", "" + chat, "caption", texto), "photo", "foto.jpg", "image/jpeg", i, jpeg.length, 60_000);
+            pedir("sendPhoto", Map.of("chat_id", "" + chat, "caption", texto, "reply_markup", botones()), "photo", "foto.jpg", "image/jpeg", i, jpeg.length, 60_000);
         }
     }
 

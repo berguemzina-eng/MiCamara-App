@@ -11,7 +11,9 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.channels.FileChannel;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -32,16 +34,18 @@ final class Personas {
         red = new Interpreter(modelo, new Interpreter.Options().setNumThreads(2));
     }
 
-    boolean hay(Fotograma.Imagen i, boolean[] donde) {
+    /** Las personas que hay: arriba, izquierda, abajo y derecha, en puntos de la imagen. donde: solo cuentan las que se mueven ahí; null, todas. */
+    List<float[]> buscar(Fotograma.Imagen i, boolean[] donde, int[] cerca) {
         long t = System.nanoTime();
+        List<float[]> l = new ArrayList<>();
         // Primero de cerca, que es como se reconoce a alguien lejos; luego la imagen entera.
-        float s = mirar(i, donde, Encuadre.recorte(donde, i.ancho(), i.alto()));
-        if (s < SEGURO) s = Math.max(s, mirar(i, donde, new int[]{0, 0, Math.max(i.ancho(), i.alto())}));
+        float s = mirar(i, donde, cerca, l);
+        if (l.isEmpty()) s = Math.max(s, mirar(i, donde, new int[]{0, 0, Math.max(i.ancho(), i.alto())}, l));
         Log.i("MiCamara", String.format(Locale.ROOT, "Persona: %.2f, en %d ms", s, (System.nanoTime() - t) / 1_000_000));
-        return s >= SEGURO;
+        return l;
     }
 
-    private float mirar(Fotograma.Imagen i, boolean[] donde, int[] r) {
+    private float mirar(Fotograma.Imagen i, boolean[] donde, int[] r, List<float[]> gente) {
         entrada.rewind();
         i.pintar(r, entrada);
         entrada.rewind();
@@ -59,7 +63,9 @@ final class Personas {
             if (Math.round(clases[0][k]) != 0) continue; // La clase 0 es «persona».
             float[] c = cajas[0][k];
             float[] enImagen = {r[1] + c[0] * r[2], r[0] + c[1] * r[2], r[1] + c[2] * r[2], r[0] + c[3] * r[2]};
-            if (notas[0][k] > mejor && Encuadre.toca(donde, enImagen, i.ancho(), i.alto())) mejor = notas[0][k];
+            if (donde != null && !Encuadre.toca(donde, enImagen, i.ancho(), i.alto())) continue;
+            mejor = Math.max(mejor, notas[0][k]);
+            if (notas[0][k] >= SEGURO) gente.add(enImagen);
         }
         return mejor;
     }

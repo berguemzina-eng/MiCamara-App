@@ -37,6 +37,39 @@ final class Encuadre {
         return false;
     }
 
+    /** Las dos puntas, o null si no hay línea o no se entiende. */
+    static float[] linea(String s) {
+        String[] x = s.split(",");
+        if (x.length != 4) return null;
+        try {
+            float[] l = new float[4];
+            for (int i = 0; i < 4; i++) l[i] = Float.parseFloat(x[i]);
+            return l;
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    /** ¿Pisa esa persona el lado que avisa? Cuentan los pies: el centro de abajo de la caja. */
+    static boolean pisa(float[] l, float[] caja, int an, int al) {
+        float x = (caja[1] + caja[3]) / 2 / an, y = Math.min(1, caja[2] / al);
+        return (l[2] - l[0]) * (y - l[1]) - (l[3] - l[1]) * (x - l[0]) > 0;
+    }
+
+    /** Un cuadrado con sitio alrededor de donde estaba alguien, por si sigue ahí. */
+    static int[] alrededor(float[] caja, int an, int al) {
+        float cx = (caja[1] + caja[3]) / 2, cy = (caja[0] + caja[2]) / 2, mide = Math.max(caja[3] - caja[1], caja[2] - caja[0]);
+        int lado = Math.round(Math.min(Math.min(an, al), Math.max(mide * 1.6f, Math.min(an, al) * .4f)));
+        return new int[]{Math.round(Math.max(0, Math.min(an - lado, cx - lado / 2f))), Math.round(Math.max(0, Math.min(al - lado, cy - lado / 2f))), lado};
+    }
+
+    /** ¿Tiene los pies en un cuadro tapado? zona: 16 x 9. */
+    static boolean tapado(String zona, float[] caja, int an, int al) {
+        if (zona.length() != 144) return false;
+        int x = Math.max(0, Math.min(15, (int) ((caja[1] + caja[3]) / 2 / an * 16))), y = Math.max(0, Math.min(8, (int) (caja[2] / al * 9)));
+        return zona.charAt(y * 16 + x) == '1';
+    }
+
     /** Pone ese cuadrado, en rojo, verde y azul, a la medida del detector. Lo que cae fuera de la imagen queda gris. */
     static void pintar(byte[] nv21, int an, int al, int[] r, ByteBuffer a) {
         float paso = (float) r[2] / LADO;

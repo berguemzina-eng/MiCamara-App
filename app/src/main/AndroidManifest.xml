@@ -73,6 +73,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".LineaActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".TelegramActivity"
             android:exported="false" />
 

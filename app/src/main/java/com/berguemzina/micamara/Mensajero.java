@@ -21,17 +21,17 @@ final class Mensajero {
     private static final long MAXIMO = 49L << 20;
     private static final Map<Long, CompletableFuture<Boolean>> mandados = new ConcurrentHashMap<>();
 
-    private interface Envio {
+    interface Envio {
         void mandar(Telegram t) throws IOException;
     }
 
     private Mensajero() {}
 
-    static void aviso(Context c, Estacion e, String camara, Historial.Suceso s, byte[] jpeg, boolean persona) {
+    static void aviso(Context c, Estacion e, String camara, Historial.Suceso s, byte[] jpeg, boolean persona, int quieto) {
         CompletableFuture<Boolean> f = new CompletableFuture<>();
         if (mandados.size() > 50) mandados.clear();
         mandados.put(s.hora, f);
-        String texto = (persona ? t("Una persona en ") : t("Movimiento en ")) + camara + ", " + DateFormat.getTimeFormat(c).format(new Date());
+        String texto = (quieto > 0 ? "⚠️ " + t("Alguien lleva ") + quieto + t(" min en ") : persona ? t("Una persona en ") : t("Movimiento en ")) + camara + ", " + DateFormat.getTimeFormat(c).format(new Date());
         new Thread(() -> f.complete(mandar(c, e, s.hora, x -> x.foto(jpeg, texto))), "telegram").start();
     }
 
@@ -65,7 +65,7 @@ final class Mensajero {
         return intentar(t, que);
     }
 
-    private static boolean intentar(Telegram t, Envio que) {
+    static boolean intentar(Telegram t, Envio que) {
         for (int i = 0; i < 4; i++) {
             try {
                 if (i > 0) Thread.sleep(3000L << 2 * (i - 1)); // 3, 12 y 48 segundos

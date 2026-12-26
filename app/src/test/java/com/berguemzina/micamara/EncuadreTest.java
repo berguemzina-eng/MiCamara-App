@@ -47,4 +47,26 @@ public class EncuadreTest {
         assertTrue((b.get(0) & 255) > 245 && (b.get(1) & 255) < 10 && (b.get(2) & 255) < 10);
         assertEquals(127, b.get(b.capacity() - 1)); // Debajo de la imagen no hay nada.
     }
+
+    @Test public void laLineaTieneUnLadoQueAvisa() {
+        float[] l = Encuadre.linea("0.1,0.6,0.9,0.6"); // De izquierda a derecha: avisa abajo.
+        assertTrue(Encuadre.pisa(l, new float[]{300, 500, 900, 700}, 2304, 1296));
+        assertFalse(Encuadre.pisa(l, new float[]{100, 500, 700, 700}, 2304, 1296));
+        assertTrue(Encuadre.pisa(Encuadre.linea("0.9,0.6,0.1,0.6"), new float[]{100, 500, 700, 700}, 2304, 1296));
+        float[] v = Encuadre.linea("0.5,0.1,0.5,0.9"); // De arriba abajo: avisa la izquierda.
+        assertTrue(Encuadre.pisa(v, new float[]{300, 100, 900, 300}, 2304, 1296));
+        assertFalse(Encuadre.pisa(v, new float[]{300, 1900, 900, 2100}, 2304, 1296));
+        for (String s : new String[]{"", "1,2,3", "a,b,c,d"}) assertEquals(null, Encuadre.linea(s));
+    }
+
+    @Test public void quienEstaEnLoTapadoNoCuenta() {
+        StringBuilder z = new StringBuilder("0".repeat(144));
+        z.setCharAt(5 * 16 + 3, '1');
+        float[] ahi = {200, 432, 800, 575}; // Pies en la columna 3, fila 5.
+        assertTrue(Encuadre.tapado(z.toString(), ahi, 2304, 1296));
+        assertFalse(Encuadre.tapado(z.toString(), new float[]{200, 1432, 800, 1575}, 2304, 1296));
+        assertFalse(Encuadre.tapado("", ahi, 2304, 1296));
+        int[] r = Encuadre.alrededor(new float[]{1200, 2200, 1290, 2300}, 2304, 1296);
+        assertTrue(r[0] >= 0 && r[0] + r[2] <= 2304 && r[1] + r[2] <= 1296 && r[0] + r[2] >= 2300);
+    }
 }

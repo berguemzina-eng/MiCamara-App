@@ -51,6 +51,7 @@ public final class VigilanciaActivity extends PantallaAjustes {
             if (c.vigilar) {
                 int fuera = (int) c.zona.chars().filter(x -> x == '1').count();
                 if (!tele) fila(t("Zona de ") + c.nombre, fuera == 0 ? t("Mira toda la imagen") : t("Hay zonas que no mira"), () -> startActivity(new Intent(this, ZonaActivity.class).putExtra("camara", c.id)));
+                if (!tele) fila(t("Línea de ") + c.nombre, c.linea.isEmpty() ? t("Que avise solo si una persona pasa de un sitio") : t("Solo avisa si una persona la cruza"), () -> startActivity(new Intent(this, LineaActivity.class).putExtra("camara", c.id)));
             }
         }
         if (!alguna) return;
@@ -62,6 +63,8 @@ public final class VigilanciaActivity extends PantallaAjustes {
         }));
         titulo(t("Qué hace"));
         interruptor(t("Solo personas"), v.personas ? t("Lo demás queda en el historial, sin avisar") : t("Que no avise por un gato, un coche o una rama"), v.personas, si -> cambiar(x -> x.personas = si));
+        fila(t("Alguien que se queda"), v.quieto == 0 ? t("Un aviso fuerte si una persona no se va") : t("Aviso fuerte a los ") + v.quieto + t(" min"), this::quieto);
+        if (tele || otro != null) interruptor(t("En directo en la tele"), t("El aviso de la esquina enseña el vídeo, no solo una foto"), v.directo, si -> cambiar(x -> x.directo = si));
         interruptor(t("Guardar un vídeo"), t("Desde unos segundos antes del movimiento"), v.clips, si -> cambiar(x -> x.clips = si));
         interruptor(t("Con todo el detalle"), t("Se ve mejor quién es, y gasta algo más de batería"), v.calidad, si -> cambiar(x -> x.calidad = si));
         interruptor(t("Avisar si la cámara se apaga"), t("O si se queda sin wifi"), v.caida, si -> cambiar(x -> x.caida = si));
@@ -109,6 +112,20 @@ public final class VigilanciaActivity extends PantallaAjustes {
 
     private void hora(int minuto, Consumer<Integer> r) {
         new TimePickerDialog(this, (v, h, m) -> r.accept(h * 60 + m), minuto / 60, minuto % 60, DateFormat.is24HourFormat(this)).show();
+    }
+
+    private void quieto() {
+        int[] m = {0, 1, 2, 5, 10};
+        String[] s = new String[m.length];
+        int cual = 0;
+        for (int i = 0; i < m.length; i++) {
+            s[i] = m[i] == 0 ? t("No avisar") : m[i] + t(" min");
+            if (m[i] == almacen.vigilancia().quieto) cual = i;
+        }
+        new AlertDialog.Builder(this).setTitle(t("¿Cuánto puede quedarse alguien?")).setSingleChoiceItems(s, cual, (d, i) -> {
+            cambiar(x -> x.quieto = m[i]);
+            d.dismiss();
+        }).setNegativeButton(t("Cancelar"), null).show();
     }
 
     private void espacio() {

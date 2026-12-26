@@ -49,7 +49,7 @@ class Bot(BaseHTTPRequestHandler):
 
 
 def escribir(texto, chat, nombre, tipo='private'):
-    novedades.append({'update_id': 100 + len(novedades), 'message': {'text': texto, 'chat': {'id': chat, 'first_name': nombre, 'type': tipo}}})
+    novedades.append({'update_id': 100 + len(novedades), 'message': {'date': int(time.time()), 'text': texto, 'chat': {'id': chat, 'first_name': nombre, 'type': tipo}}})
 
 
 def esperar_de(que, segundos, desde=0):

@@ -1,1 +1,1 @@
-Arreglado: la tele ya encuentra las versiones nuevas desde la propia app.
+Nuevo: pide una foto o un vídeo por Telegram, línea que avisa si alguien la cruza, aviso fuerte si alguien se queda y vídeo en directo en el aviso de la tele.

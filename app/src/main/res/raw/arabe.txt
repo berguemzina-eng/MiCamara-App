@@ -309,3 +309,28 @@ Cuando no estoy en casa	عندما لا أكون في المنزل
 La foto y el vídeo, sin VPN	الصورة والفيديو، دون VPN
  vuelve a funcionar	 تعمل من جديد
 No se ha podido buscar. Mira que haya internet y prueba en un rato.	تعذّر البحث. تأكد من الإنترنت وحاول بعد قليل.
+Escríbeme «foto» o «vídeo», o toca un botón, y te enseño la cámara ahora mismo.	اكتب لي «صورة» أو «فيديو»، أو اضغط زرًا، وأريك الكاميرا الآن.
+La vigilancia está parada. Actívala en la app.	المراقبة متوقفة. فعّلها من التطبيق.
+Se está viendo ahora en la tele, y la cámara solo atiende a uno.	تُشاهَد الآن على التلفاز، والكاميرا لا تخدم إلا جهازًا واحدًا.
+La cámara no contesta ahora.	الكاميرا لا تستجيب الآن.
+Esta es la última imagen, de las 	هذه آخر صورة، على 
+Vídeo	فيديو
+Alguien lleva 	شخص موجود منذ 
+ min en 	 دقيقة في 
+Línea sobre la imagen de la cámara	خط فوق صورة الكاميرا
+Línea que avisa	خط التنبيه
+Mueve las dos puntas. Solo avisa cuando una persona pisa el lado pintado de amarillo; el resto queda en el historial.	حرّك الطرفين. ينبهك فقط عندما يدخل شخص إلى الجهة المصبوغة بالأصفر؛ والباقي يُحفظ في السجل.
+Quitar la línea	إزالة الخط
+Avisar en el otro lado	التنبيه في الجهة الأخرى
+Línea de 	خط 
+Que avise solo si una persona pasa de un sitio	ينبهك فقط إذا تجاوز شخص مكانًا معينًا
+Solo avisa si una persona la cruza	ينبه فقط إذا تجاوزه شخص
+Alguien que se queda	شخص يبقى واقفًا
+Un aviso fuerte si una persona no se va	تنبيه قوي إذا لم يغادر الشخص
+Aviso fuerte a los 	تنبيه قوي بعد 
+No avisar	بدون تنبيه
+¿Cuánto puede quedarse alguien?	كم يمكن أن يبقى الشخص؟
+En directo en la tele	بث مباشر على التلفاز
+El aviso de la esquina enseña el vídeo, no solo una foto	التنبيه في الزاوية يعرض الفيديو وليس صورة فقط
+  ·  No cruzó la línea	  ·  لم يتجاوز الخط
+Estés donde estés, escríbele al bot «foto» o «vídeo», o usa sus botones, y te manda lo que ve la cámara en ese momento.	أينما كنت، اكتب للبوت «صورة» أو «فيديو»، أو استعمل أزراره، فيرسل لك ما تراه الكاميرا في تلك اللحظة.

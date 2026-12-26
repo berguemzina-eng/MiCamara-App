@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/noche"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:gravity="center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="12dp">
+
+        <ImageButton
+            android:id="@+id/atras"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/tocar"
+            android:contentDescription="Volver"
+            android:src="@drawable/atras" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Línea que avisa"
+            android:textColor="@color/texto"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/ayuda"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:lineSpacingMultiplier="1.2"
+        android:paddingStart="20dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="16dp"
+        android:text="Mueve las dos puntas. Solo avisa cuando una persona pisa el lado pintado de amarillo; el resto queda en el historial."
+        android:textColor="@color/apagado"
+        android:textSize="15sp" />
+
+    <com.berguemzina.micamara.Raya
+        android:id="@+id/raya"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/lado"
+        style="@style/BotonSuave"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="20dp"
+        android:stateListAnimator="@null"
+        android:text="Avisar en el otro lado"
+        android:textAllCaps="false" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/limpiar"
+            style="@style/BotonSuave"
+            android:stateListAnimator="@null"
+            android:text="Quitar la línea"
+            android:textAllCaps="false" />
+
+        <Button
+            android:id="@+id/guardar"
+            style="@style/Boton"
+            android:stateListAnimator="@null"
+            android:text="Guardar"
+            android:textAllCaps="false"
+            android:layout_marginStart="12dp" />
+    </LinearLayout>
+</LinearLayout>

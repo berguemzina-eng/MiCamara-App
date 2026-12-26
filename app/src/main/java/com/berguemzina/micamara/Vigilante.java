@@ -29,11 +29,13 @@ import com.berguemzina.micamara.red.ClaveMala;
 import com.berguemzina.micamara.rtsp.Pista;
 import com.berguemzina.micamara.rtsp.Rtsp;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
 /** Mira las cámaras elegidas mientras el teléfono está en casa y avisa, con foto, si se mueve algo. */
 public final class Vigilante extends Service implements Escucha.Casero {
@@ -49,6 +51,7 @@ public final class Vigilante extends Service implements Escucha.Casero {
     private int activos;
     private volatile Escucha escucha;
     private volatile Estacion estacion;
+    private Ordenes ordenes;
     private final Object siesta = new Object();
     private String texto = "";
 
@@ -122,6 +125,13 @@ public final class Vigilante extends Service implements Escucha.Casero {
             escucha = null;
         }
         if (escucha == null && otro != null && alguna) escucha = new Escucha(this, otro, this);
+        // Quien vigila es quien atiende al bot: solo puede haber uno.
+        boolean bot = otro == null && alguna(a) && a.telegram().listo();
+        if (ordenes != null && !(bot && ordenes.viva())) {
+            ordenes.parar();
+            ordenes = null;
+        }
+        if (bot && ordenes == null) ordenes = new Ordenes(this);
         boolean espero = Estacion.ofrecida != null;
         for (Enlace e : a.enlaces()) espero |= !e.llamo;
         if (espero && estacion == null) estacion = new Estacion(this);
@@ -133,7 +143,7 @@ public final class Vigilante extends Service implements Escucha.Casero {
             guardias.entrySet().removeIf(e -> {
                 Camara c = quiere.get(e.getKey());
                 // Si ha cambiado la contraseña o la dirección, se empieza de nuevo.
-                boolean igual = c != null && c.clave.equals(e.getValue().camara.clave) && c.video.equals(e.getValue().camara.video) && c.nombre.equals(e.getValue().camara.nombre) && c.zona.equals(e.getValue().camara.zona)
+                boolean igual = c != null && c.clave.equals(e.getValue().camara.clave) && c.video.equals(e.getValue().camara.video) && c.nombre.equals(e.getValue().camara.nombre) && c.zona.equals(e.getValue().camara.zona) && c.linea.equals(e.getValue().camara.linea)
                         && calidad == e.getValue().calidad && !e.getValue().acabado;
                 if (!igual) e.getValue().parar();
                 return !igual;
@@ -146,8 +156,20 @@ public final class Vigilante extends Service implements Escucha.Casero {
         return START_STICKY;
     }
 
+    private static boolean alguna(Almacen a) {
+        for (Camara c : a.camaras()) if (c.vigilar) return true;
+        return false;
+    }
+
+    List<Guardia> guardias() {
+        synchronized (guardias) {
+            return new ArrayList<>(guardias.values());
+        }
+    }
+
     @Override public void onDestroy() {
         super.onDestroy();
+        if (ordenes != null) ordenes.parar();
         EnUso.oyente(null);
         getSystemService(ConnectivityManager.class).unregisterNetworkCallback(alCambiarRed);
         synchronized (guardias) {
@@ -161,7 +183,7 @@ public final class Vigilante extends Service implements Escucha.Casero {
         avisarGuardias();
     }
 
-    @Override public void aviso(String camara, String nombre, long hora, byte[] jpeg, boolean viejo, boolean persona) {
+    @Override public void aviso(String camara, String nombre, long hora, byte[] jpeg, boolean viejo, boolean persona, int quieto) {
         despierto.acquire(20_000);
         Widget.pintar(this);
         if (viejo && System.currentTimeMillis() - hora > 10 * 60_000) return; // Ya está en el historial; no hace falta sonar por algo de hace rato.
@@ -169,7 +191,7 @@ public final class Vigilante extends Service implements Escucha.Casero {
         Camara c = new Camara();
         c.id = camara;
         c.nombre = nombre;
-        movimiento(c, jpeg, persona, v.alarma && Horario.dentro(Horario.ahora(), v.alarmaDesde, v.alarmaHasta));
+        movimiento(c, jpeg, persona, quieto, v.alarma && Horario.dentro(Horario.ahora(), v.alarmaDesde, v.alarmaHasta));
     }
 
     @Override public void caida(String camara, String nombre, boolean si) {
@@ -253,12 +275,15 @@ public final class Vigilante extends Service implements Escucha.Casero {
         return PendingIntent.getActivity(this, c.id.hashCode() + que, new Intent(this, PrincipalActivity.class).putExtra("camara", c.id).setAction(c.id + que), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
-    private void movimiento(Camara c, byte[] jpeg, boolean persona, boolean alarma) {
+    private void movimiento(Camara c, byte[] jpeg, boolean persona, int quieto, boolean alarma) {
+        String que = quieto > 0 ? "⚠️ " + t("Alguien lleva ") + quieto + t(" min en ") : persona ? t("Una persona en ") : t("Movimiento en ");
+        boolean fuerte = quieto > 0 && !Aparato.tele(this);
+        alarma |= fuerte;
         Bitmap b = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.length);
         if (b != null && b.getWidth() > 1280) b = Bitmap.createScaledBitmap(b, 1280, b.getHeight() * 1280 / b.getWidth(), true);
         // Con el teléfono bloqueado se avisa, pero la foto no se enseña si el dueño oculta lo privado.
         Notification sinFoto = new Notification.Builder(this, AVISOS).setSmallIcon(R.drawable.camara_aviso).setContentTitle(persona ? t("Una persona") : t("Movimiento")).setContentText(c.nombre).setColor(getColor(R.color.farol)).build();
-        Notification.Builder n = new Notification.Builder(this, AVISOS).setSmallIcon(R.drawable.camara_aviso).setContentTitle((persona ? t("Una persona en ") : t("Movimiento en ")) + c.nombre).setContentText(t("Toca para ver la cámara"))
+        Notification.Builder n = new Notification.Builder(this, AVISOS).setSmallIcon(R.drawable.camara_aviso).setContentTitle(que + c.nombre).setContentText(t("Toca para ver la cámara"))
                 .setLargeIcon(b).setStyle(new Notification.BigPictureStyle().bigPicture(b).bigLargeIcon((Bitmap) null)).setContentIntent(abrir(c, 0)).setAutoCancel(true)
                 .setCategory(alarma ? Notification.CATEGORY_ALARM : Notification.CATEGORY_EVENT).setVisibility(Notification.VISIBILITY_PRIVATE).setPublicVersion(sinFoto).setShowWhen(true).setColor(getColor(R.color.farol));
         PendingIntent historial = PendingIntent.getActivity(this, 2, new Intent(this, HistorialActivity.class), PendingIntent.FLAG_IMMUTABLE);
@@ -269,7 +294,7 @@ public final class Vigilante extends Service implements Escucha.Casero {
             n.setDeleteIntent(callar);
         }
         getSystemService(NotificationManager.class).notify(c.id, 2, n.build());
-        Log.i("MiCamara", (persona ? "Una persona en " : "Movimiento en ") + c.nombre);
+        Log.i("MiCamara", (quieto > 0 ? "Alguien se queda en " : persona ? "Una persona en " : "Movimiento en ") + c.nombre);
         if (alarma) Alarma.sonar(this);
     }
 
@@ -291,7 +316,7 @@ public final class Vigilante extends Service implements Escucha.Casero {
     }
 
     /** El que mira una cámara. */
-    private final class Guardia implements Rtsp.Oyente {
+    final class Guardia implements Rtsp.Oyente {
         private static final long INSISTIR = 10 * 60_000, CAIDA = 3 * 60_000;
 
         volatile Camara camara;
@@ -320,6 +345,16 @@ public final class Vigilante extends Service implements Escucha.Casero {
         private long empiezaClip, acabaClip;
         private Grabador continua;
         private long empiezaTrozo = -1, ultimoResumen = -1;
+        /** Desde cuándo hay alguien, dónde se le vio la última vez y si ya se ha avisado de que no se va. */
+        private long vistoDesde = -1, ultimaPersona = -1, ultimaMirada = -1;
+        private float[] caja;
+        private boolean quietoAvisado;
+        /** Lo que piden por Telegram. */
+        private volatile CompletableFuture<byte[]> quiereFoto;
+        private volatile CompletableFuture<File> quiereVideo;
+        private volatile long invitado = -1;
+        private Grabador pedida;
+        private long acabaPedida;
 
         Guardia(Camara c, boolean calidad) {
             camara = c;
@@ -339,6 +374,34 @@ public final class Vigilante extends Service implements Escucha.Casero {
                 llamado = true;
                 timbre.notifyAll();
             }
+        }
+
+        CompletableFuture<byte[]> pedirFoto() {
+            CompletableFuture<byte[]> f = new CompletableFuture<>();
+            quiereFoto = f;
+            atender(EnUso.ahora(camara.id) ? f : null);
+            return f;
+        }
+
+        CompletableFuture<File> pedirVideo() {
+            CompletableFuture<File> f = new CompletableFuture<>();
+            quiereVideo = f;
+            atender(EnUso.ahora(camara.id) ? f : null);
+            return f;
+        }
+
+        /** Aunque no sea hora de vigilar, se conecta un momento para atender. imposible: lo que ya se sabe que no va a poder ser. */
+        private void atender(CompletableFuture<?> imposible) {
+            if (imposible != null) {
+                imposible.complete(null);
+                return;
+            }
+            invitado = SystemClock.elapsedRealtime() + 60_000;
+            if (!mirando) despertar();
+        }
+
+        private boolean toca(Almacen.Vigilancia v) {
+            return v.toca(Horario.ahora()) || SystemClock.elapsedRealtime() < invitado;
         }
 
         private void esperar(long ms) {
@@ -380,7 +443,7 @@ public final class Vigilante extends Service implements Escucha.Casero {
                 }
                 Almacen.Vigilancia v = almacen.vigilancia();
                 int m = Horario.ahora();
-                if (!v.toca(m)) {
+                if (!toca(v)) {
                     ultimaVez = SystemClock.elapsedRealtime();
                     redBuena = -1;
                     dormirHasta(Horario.falta(m, v.desde) * 60_000L);
@@ -418,7 +481,7 @@ public final class Vigilante extends Service implements Escucha.Casero {
                     soltar();
                 }
                 if (parado) break;
-                if (EnUso.ahora(camara.id) || !almacen.vigilancia().toca(Horario.ahora())) continue;
+                if (EnUso.ahora(camara.id) || !toca(almacen.vigilancia())) continue;
                 long ahora = SystemClock.elapsedRealtime();
                 // Solo es una avería si hace un rato contestaba en este mismo wifi.
                 if (!avisoCaida && red.numero() == redBuena && ahora - ultimaVez > CAIDA && almacen.vigilancia().caida) {
@@ -462,6 +525,8 @@ public final class Vigilante extends Service implements Escucha.Casero {
             grabador = null;
             if (continua != null) continua.acabar();
             continua = null;
+            if (pedida != null) pedida.acabar();
+            pedida = null;
             carrete.vaciar();
             if (fotograma != null) fotograma.cerrar();
             fotograma = null;
@@ -488,6 +553,8 @@ public final class Vigilante extends Service implements Escucha.Casero {
             grabador = null;
             if (continua != null) continua.acabar();
             continua = null;
+            if (pedida != null) pedida.acabar();
+            pedida = null;
             carrete.vaciar();
             if (fotograma != null) fotograma.cerrar();
             fotograma = null;
@@ -503,14 +570,35 @@ public final class Vigilante extends Service implements Escucha.Casero {
                     grabador = null;
                 }
             }
+            AvisoPantalla.imagen(camara.id, d, clave, us);
             if (clave) mirar(d);
             if (continua != null) continua.video(d, clave, us);
+            pedido(d, clave, us);
             // Con una imagen entera cada poco basta, y gasta mucho menos que verlas todas.
+        }
+
+        /** Diez segundos de vídeo para quien los ha pedido. */
+        private void pedido(byte[] d, boolean clave, long us) {
+            if (pedida != null) {
+                pedida.video(d, clave, us);
+                if (SystemClock.elapsedRealtime() > acabaPedida) {
+                    pedida.acabar();
+                    pedida = null;
+                }
+                return;
+            }
+            CompletableFuture<File> f = quiereVideo;
+            if (f == null || !clave) return;
+            quiereVideo = null;
+            File a = new File(Proveedor.carpetaTemporal(Vigilante.this), "pedido-" + System.currentTimeMillis() + ".mp4");
+            pedida = new Grabador(Vigilante.this, a, formato, sonido, (uri, fallo) -> f.complete(uri == null ? null : a));
+            carrete.volcar(pedida, false);
+            acabaPedida = SystemClock.elapsedRealtime() + 10_000;
         }
 
         private void mirar(byte[] d) {
             Almacen.Vigilancia v = almacen.vigilancia();
-            if (!v.toca(Horario.ahora())) {
+            if (!toca(v)) {
                 Rtsp r = rtsp;
                 if (r != null) r.close();
                 return;
@@ -519,6 +607,12 @@ public final class Vigilante extends Service implements Escucha.Casero {
                 if (fotograma == null) fotograma = new Fotograma(mime, csd0, csd1, ancho, alto);
                 Fotograma.Imagen i = fotograma.sacar(d);
                 if (i == null) return;
+                CompletableFuture<byte[]> f = quiereFoto;
+                if (f != null) {
+                    quiereFoto = null;
+                    f.complete(i.jpeg());
+                }
+                if (!v.toca(Horario.ahora())) return; // Solo se ha conectado para enseñarla.
                 long ahora = SystemClock.elapsedRealtime();
                 boolean mueve = ojo.mirar(i.luz);
                 trozos(i, ahora, v);
@@ -531,14 +625,19 @@ public final class Vigilante extends Service implements Escucha.Casero {
                     Historial.escribir(Historial.ultima(Vigilante.this, camara.id), i.jpeg());
                     Widget.pintar(Vigilante.this);
                 }
+                List<float[]> gente = gente(i, mueve, ahora, v);
                 if (!mueve) return;
+                AvisoPantalla.alargar(Vigilante.this, camara.id);
                 if (grabador != null) acabaClip = Math.min(empiezaClip + 60_000, ahora + 10_000);
                 if (ultimoAviso >= 0 && ahora - ultimoAviso < ENTRE_AVISOS) return;
                 boolean persona = false, avisa = true;
-                if (v.personas) {
-                    Boolean p = hayPersona(i);
-                    persona = p != null && p;
-                    avisa = p == null || p; // Si el detector no funciona aquí, mejor avisar de todo.
+                float[] linea = Encuadre.linea(camara.linea);
+                boolean cruza = false;
+                if (v.personas || linea != null) {
+                    if (gente == null) gente = buscar(i, ojo.donde(), Encuadre.recorte(ojo.donde(), i.ancho(), i.alto()));
+                    persona = gente != null && !gente.isEmpty();
+                    if (persona && linea != null) for (float[] g : gente) cruza |= Encuadre.pisa(linea, g, i.ancho(), i.alto());
+                    avisa = gente == null || (linea == null ? persona : cruza); // Si el detector no funciona aquí, mejor avisar de todo.
                 }
                 if (avisa) {
                     ultimoAviso = ahora;
@@ -546,7 +645,7 @@ public final class Vigilante extends Service implements Escucha.Casero {
                     if (ultimoCallado >= 0 && ahora - ultimoCallado < ENTRE_AVISOS) return;
                     ultimoCallado = ahora;
                 }
-                suceso(i.jpeg(), ahora, v, avisa, persona);
+                suceso(i.jpeg(), ahora, v, avisa, persona, 0);
             } catch (IOException | RuntimeException e) {
                 Log.w("MiCamara", "No se ha podido mirar la imagen", e);
                 if (fotograma != null) fotograma.cerrar();
@@ -572,11 +671,11 @@ public final class Vigilante extends Service implements Escucha.Casero {
         }
 
         /** null si este aparato no puede reconocer personas. */
-        private Boolean hayPersona(Fotograma.Imagen i) {
+        private List<float[]> buscar(Fotograma.Imagen i, boolean[] donde, int[] cerca) {
             if (sinDetector) return null;
             try {
                 if (personas == null) personas = new Personas(Vigilante.this);
-                return personas.hay(i, ojo.donde());
+                return personas.buscar(i, donde, cerca);
             } catch (IOException | RuntimeException | LinkageError e) {
                 Log.w("MiCamara", "Aquí no se pueden reconocer personas", e);
                 sinDetector = true;
@@ -584,7 +683,37 @@ public final class Vigilante extends Service implements Escucha.Casero {
             }
         }
 
-        private void suceso(byte[] jpeg, long ahora, Almacen.Vigilancia v, boolean avisa, boolean persona) {
+        /** Lleva la cuenta de cuánto tiempo lleva alguien ahí. Devuelve lo que ha visto, o null si no ha hecho falta mirar. */
+        private List<float[]> gente(Fotograma.Imagen i, boolean mueve, long ahora, Almacen.Vigilancia v) {
+            if (v.quieto == 0) {
+                vistoDesde = -1;
+                return null;
+            }
+            // Quien está quieto casi no se mueve: si había alguien, se sigue mirando aunque no haya movimiento.
+            if (!mueve && vistoDesde < 0 || ultimaMirada >= 0 && ahora - ultimaMirada < 5000) return null;
+            ultimaMirada = ahora;
+            List<float[]> todos = vistoDesde >= 0 ? buscar(i, null, Encuadre.alrededor(caja, i.ancho(), i.alto())) : buscar(i, ojo.donde(), Encuadre.recorte(ojo.donde(), i.ancho(), i.alto()));
+            if (todos == null) return null;
+            float[] linea = Encuadre.linea(camara.linea), alguien = null;
+            for (float[] g : todos) if (!Encuadre.tapado(camara.zona, g, i.ancho(), i.alto()) && (linea == null || Encuadre.pisa(linea, g, i.ancho(), i.alto()))) alguien = g;
+            if (alguien != null) {
+                caja = alguien;
+                ultimaPersona = ahora;
+                if (vistoDesde < 0) vistoDesde = ahora;
+                AvisoPantalla.alargar(Vigilante.this, camara.id);
+                if (!quietoAvisado && ahora - vistoDesde >= v.quieto * 60_000L) {
+                    quietoAvisado = true;
+                    ultimoAviso = ahora;
+                    suceso(i.jpeg(), ahora, v, true, true, v.quieto);
+                }
+            } else if (vistoDesde >= 0 && ahora - ultimaPersona > 25_000) {
+                vistoDesde = -1;
+                quietoAvisado = false;
+            }
+            return mueve ? todos : null;
+        }
+
+        private void suceso(byte[] jpeg, long ahora, Almacen.Vigilancia v, boolean avisa, boolean persona, int quieto) {
             try {
                 Historial.Suceso s;
                 if (avisa && callado != null && grabador != null) {
@@ -593,12 +722,12 @@ public final class Vigilante extends Service implements Escucha.Casero {
                     if (!s.nadie.delete()) Log.i("MiCamara", "Ya estaba avisado");
                 } else {
                     s = Historial.nuevo(Vigilante.this, camara.id, jpeg);
-                    if (!avisa) Historial.escribir(s.nadie, new byte[0]);
+                    if (!avisa) Historial.escribir(s.nadie, new byte[persona ? 1 : 0]);
                 }
                 callado = avisa ? null : s;
                 Estacion e = estacion;
-                if (e != null && avisa) e.aviso(s, jpeg, persona);
-                if (avisa) Mensajero.aviso(Vigilante.this, e, camara.nombre, s, jpeg, persona);
+                if (e != null && avisa) e.aviso(s, jpeg, persona, quieto);
+                if (avisa) Mensajero.aviso(Vigilante.this, e, camara.nombre, s, jpeg, persona, quieto);
                 if (v.clips && grabador == null) {
                     grabador = new Grabador(Vigilante.this, s.video, formato, sonido, (uri, fallo) -> {
                         Log.i("MiCamara", "Vídeo de movimiento: " + (uri != null));
@@ -615,19 +744,20 @@ public final class Vigilante extends Service implements Escucha.Casero {
                 Log.w("MiCamara", "No se ha podido guardar el movimiento", e);
             }
             if (!avisa) {
-                Log.i("MiCamara", "Se mueve algo, pero no es una persona");
+                Log.i("MiCamara", persona ? "Una persona, pero no cruza la línea" : "Se mueve algo, pero no es una persona");
                 return;
             }
             boolean tele = Aparato.tele(Vigilante.this);
-            if (tele) AvisoPantalla.ensenar(Vigilante.this, camara.nombre, jpeg);
-            Casa.avisarEnPantallas(Vigilante.this, camara.nombre, jpeg);
-            movimiento(camara, jpeg, persona, !tele && v.alarma && Horario.dentro(Horario.ahora(), v.alarmaDesde, v.alarmaHasta));
+            if (tele) AvisoPantalla.ensenar(Vigilante.this, camara.nombre, jpeg, persona, quieto, v.directo ? new AvisoPantalla.Fuente(camara.id, mime, csd0, csd1, ancho, alto) : null);
+            Casa.avisarEnPantallas(Vigilante.this, camara.nombre, jpeg, persona, quieto);
+            movimiento(camara, jpeg, persona, quieto, !tele && v.alarma && Horario.dentro(Horario.ahora(), v.alarmaDesde, v.alarmaHasta));
         }
 
         @Override public void sonido(byte[] d, long us) {
             carrete.sonido(d, us);
             if (grabador != null) grabador.sonido(d, us);
             if (continua != null) continua.sonido(d, us);
+            if (pedida != null) pedida.sonido(d, us);
         }
     }
 }

@@ -55,6 +55,7 @@ public final class TelegramActivity extends PantallaAjustes {
             Enlace otro = almacen.vigilante();
             if (otro == null) texto(t("Ahora vigila este móvil, y al salir de casa deja de ver la cámara. Para recibir avisos fuera, haz que vigile la tele en Tele y otros aparatos."));
             else texto(t("Los manda ") + otro.nombre + t(", que es quien vigila."));
+            if (otro != null) texto(t("Estés donde estés, escríbele al bot «foto» o «vídeo», o usa sus botones, y te manda lo que ve la cámara en ese momento."));
             fila(t("Mandar una prueba"), t("Un mensaje, para ver que llega"), this::probar);
             interruptor(t("También cuando estoy en casa"), x.siempre ? t("Llegan siempre por los dos sitios") : t("Ahora solo llegan si el móvil no está en casa"), x.siempre, si -> {
                 x.siempre = si;

@@ -16,12 +16,14 @@ final class Camara {
     boolean hablar;
     /** Cuadros que no se miran: 16 x 9 caracteres, con 1 en los que se saltan. Vacío si se mira todo. */
     String zona = "";
+    /** Dos puntas, de 0 a 1: x,y,x,y. Yendo de la primera a la segunda, avisa el lado de la derecha. Vacía si no hay línea. */
+    String linea = "";
     int puerto;
 
     JSONObject json() throws JSONException {
         return new JSONObject().put("id", id).put("nombre", nombre).put("host", host).put("puerto", puerto)
                 .put("usuario", usuario).put("clave", clave).put("serie", serie).put("video", video)
-                .put("videoBajo", videoBajo).put("vigilar", vigilar).put("zona", zona).put("hablar", hablar);
+                .put("videoBajo", videoBajo).put("vigilar", vigilar).put("zona", zona).put("hablar", hablar).put("linea", linea);
     }
 
     static Camara de(JSONObject o) {
@@ -38,6 +40,7 @@ final class Camara {
         c.vigilar = o.optBoolean("vigilar");
         c.zona = o.optString("zona");
         c.hablar = o.optBoolean("hablar");
+        c.linea = o.optString("linea");
         return c;
     }
 }

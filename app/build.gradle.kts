@@ -14,7 +14,7 @@ android {
         minSdk = 29
         targetSdk = 35
         versionCode = numero
-        versionName = "1.5.$numero"
+        versionName = "1.6.$numero"
 
         // Solo las pruebas lo cambian, para hablar con un Telegram de mentira.
         val telegram = System.getenv("TELEGRAM") ?: "https://api.telegram.org"

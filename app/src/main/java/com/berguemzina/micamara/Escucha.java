@@ -12,7 +12,7 @@ import java.io.IOException;
 /** En el móvil, cuando vigila la tele: espera sus avisos casi sin gastar, porque no pasa vídeo hasta que hay algo. */
 final class Escucha {
     interface Casero {
-        void aviso(String camara, String nombre, long hora, byte[] jpeg, boolean viejo, boolean persona);
+        void aviso(String camara, String nombre, long hora, byte[] jpeg, boolean viejo, boolean persona, int quieto);
 
         void caida(String camara, String nombre, boolean si);
 
@@ -81,7 +81,7 @@ final class Escucha {
                 Historial.escribir(s.foto, m.datos);
                 Historial.escribir(Historial.ultima(servicio, camara), m.datos);
                 almacen.enlace(enlace, e -> e.visto = Math.max(e.visto, hora));
-                casero.aviso(camara, nombre, hora, m.datos, o.optBoolean("viejo"), o.optBoolean("persona"));
+                casero.aviso(camara, nombre, hora, m.datos, o.optBoolean("viejo"), o.optBoolean("persona"), o.optInt("quieto"));
             }
             case "video" -> {
                 if (s.foto.exists()) Historial.escribir(s.video, m.datos);

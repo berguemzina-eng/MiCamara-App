@@ -56,6 +56,14 @@ g.rounded_rectangle([30, 78, 160, 270], 40, fill=(150, 40, 46, 255))
 g.rounded_rectangle([44, 250, 90, 456], 18, fill=(34, 44, 70, 255))
 g.rounded_rectangle([100, 250, 146, 456], 18, fill=(34, 44, 70, 255))
 persona.save('/tmp/persona.png')
+if len(sys.argv) > 2 and sys.argv[2] == 'quieta':
+    # La persona de verdad entra a los 25 segundos y se queda plantada hasta los 120.
+    import os
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-r', '15', '-i', '/tmp/escena.png', '-loop', '1', '-r', '15', '-i', os.path.dirname(os.path.abspath(__file__)) + '/persona-real.png',
+                    '-filter_complex', "[0][1]overlay=x='if(between(t,25,120),900+12*sin(t),-900)':y=700,noise=alls=5:allf=t",
+                    '-t', '145', '-c:v', 'libx265', '-preset', 'veryfast', '-b:v', '1500k', '-tag:v', 'hvc1',
+                    '-x265-params', 'keyint=30:min-keyint=30:scenecut=0:bframes=0:repeat-headers=1:log-level=error', '-pix_fmt', 'yuv420p', sys.argv[1]], check=True)
+    sys.exit()
 if len(sys.argv) > 2 and sys.argv[2] == 'reales':
     # Un gato de verdad a los 20 segundos y una persona de verdad (una astronauta, foto libre de la NASA) a los 46.
     import os
