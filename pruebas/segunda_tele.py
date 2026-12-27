@@ -59,24 +59,14 @@ despertar()
 cam = encender('--fuente', '/tmp/guardia.mp4', '--uno')
 print(adb('install', '-r', 'app.apk', tiempo=180))
 sh(f'appops set {APP} SYSTEM_ALERT_WINDOW allow')
-sh('pm disable-user com.google.android.inputmethod.latin') # Ese teclado tumba el emulador de Android 10; aquí se escribe sin él.
 sh('settings put secure screensaver_enabled 1')
 sh(f'settings put secure screensaver_components {APP}/.Salvapantallas')
 sh(f'settings put secure screensaver_default_component {APP}/.Salvapantallas')
-for _ in range(4): # La tele con Android 10, recién encendida, pone su inicio encima cuando quiere.
-    sh(f'am start -W -n {APP}/.PrincipalActivity')
-    esperar('Toca tu cámara para entrar', 90) # Mientras busca, la lista crece y el foco se mueve.
-    time.sleep(3)
-    for t in ['DPAD_DOWN'] * 10 + ['DPAD_UP'] * 10:
-        if re.search('10\\.0\\.2\\.2', con_foco()):
-            break
-        tecla(t, pausa=.4)
-    tecla('DPAD_CENTER', pausa=3)
-    if buscar('Contraseña de ONVIF'):
-        break
-    captura('no-entra')
-    print(sh('dumpsys activity activities | grep -E "ResumedActivity"'), sh('logcat -d -b crash')[-7000:], sh('logcat -d -b main,system | grep -iE "Fatal signal|FATAL EXCEPTION|WATCHDOG|Exit zygote" -A 25')[:5000])
-fallos.clear()
+sh(f'am start -W -n {APP}/.PrincipalActivity')
+esperar('Toca tu cámara para entrar', 90) # Mientras busca, la lista crece y el foco se mueve.
+time.sleep(3)
+hasta('10\\.0\\.2\\.2', 'DPAD_DOWN', 12)
+tecla('DPAD_CENTER', pausa=3)
 escribir_clave()
 tecla('ENTER')
 a_la_vigilancia()
