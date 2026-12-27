@@ -1,0 +1,24 @@
+no aparece "Contraseña de ONVIF"
+no aparece "^En vivo$"
+se ve la imagen: en la tele
+no aparece "^Salvapantallas$"
+no aparece "^Vigilancia$"
+no aparece "Avisar si se mueve algo"
+el mando llega a Avisar si se mueve algo
+el mando llega a ^Dónde sale
+no aparece "^Abajo a la izquierda$"
+guarda el sitio
+el mando llega a ^Tamaño
+no aparece "^Grande$"
+el mando llega a ^Ver cómo queda
+lo enseña
+con lo que recibe la vigilancia
+y sigue vigilando
+no aparece "^En vivo$"
+se ve la imagen: en la tele
+no aparece "^Vigilancia$"
+no aparece "Avisar si se mueve algo"
+el mando llega a Avisar si se mueve algo
+se conecta él
+no aparece "^En vivo$"
+se ve la imagen: al salir del salvapantallas
