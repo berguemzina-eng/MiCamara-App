@@ -1,7 +1,7 @@
 {
- "codigo": 106,
- "nombre": "1.6.106",
- "archivo": "MiCamara-1.6.106.apk",
- "sha256": "a77f7f373c341e0ee40898cf3f6241c9bddae93beea4a90beb6ed3388034c99e",
- "novedades": "Nuevo: pide una foto o un vídeo por Telegram, línea que avisa si alguien la cruza, aviso fuerte si alguien se queda y vídeo en directo en el aviso de la tele."
+ "codigo": 107,
+ "nombre": "1.7.107",
+ "archivo": "MiCamara-1.7.107.apk",
+ "sha256": "13faa46aa660016a799e41c030fde8525e7cd39c355515aa2d215a1154916aa9",
+ "novedades": "Nuevo: avisa de coches y animales, líneas y zonas con nombre, sensibilidad, buscar en el historial, cuentas, vídeo rápido y recortar, sitio y tamaño del aviso en la tele, salvapantallas con la cámara, y noche y luz."
 }
