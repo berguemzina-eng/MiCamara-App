@@ -157,6 +157,7 @@ public final class ReproductorActivity extends Pantalla {
         if (motor == null || !video.isPlaying()) return;
         try {
             motor.setPlaybackParams(new PlaybackParams().setSpeed(VELOCIDADES[velocidad]).setAudioFallbackMode(PlaybackParams.AUDIO_FALLBACK_MODE_MUTE));
+            android.util.Log.i("MiCamara", "Velocidad: " + motor.getPlaybackParams().getSpeed());
         } catch (IllegalStateException | IllegalArgumentException e) {
             android.util.Log.i("MiCamara", "Sin cambiar la velocidad: " + e);
         }

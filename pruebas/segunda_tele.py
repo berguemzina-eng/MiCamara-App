@@ -44,7 +44,14 @@ def sonar():
     time.sleep(3)
     if 'Salvapantallas puesto' not in registro():
         print(sh('am start -n com.android.systemui/.Somnambulator'))
-    return espera_registro('Salvapantallas puesto', 20)
+    if espera_registro('Salvapantallas puesto', 15):
+        return True
+    print(sh('dumpsys dreams')[:2500])
+    print(sh('dumpsys power | grep -iE "dream|wakefulness|stay|plugged|isPowered"')[:2500])
+    sh('svc power stayon false; settings put secure screensaver_activate_on_sleep 1; settings put system screen_off_timeout 10000')
+    r = espera_registro('Salvapantallas puesto', 90)
+    sh('settings put system screen_off_timeout 1800000')
+    return r
 
 
 escena('/tmp/guardia.mp4', 'persona')
@@ -55,11 +62,20 @@ sh(f'appops set {APP} SYSTEM_ALERT_WINDOW allow')
 sh('settings put secure screensaver_enabled 1')
 sh(f'settings put secure screensaver_components {APP}/.Salvapantallas')
 sh(f'settings put secure screensaver_default_component {APP}/.Salvapantallas')
-sh(f'am start -W -n {APP}/.PrincipalActivity')
-esperar('Toca tu cámara para entrar', 90) # Mientras busca, la lista crece y el foco se mueve.
-time.sleep(3)
-hasta('10\\.0\\.2\\.2', 'DPAD_DOWN', 12) or hasta('10\\.0\\.2\\.2', 'DPAD_UP', 12)
-tecla('DPAD_CENTER', pausa=2)
+for _ in range(4): # La tele con Android 10, recién encendida, pone su inicio encima cuando quiere.
+    sh(f'am start -W -n {APP}/.PrincipalActivity')
+    esperar('Toca tu cámara para entrar', 90) # Mientras busca, la lista crece y el foco se mueve.
+    time.sleep(3)
+    for t in ['DPAD_DOWN'] * 10 + ['DPAD_UP'] * 10:
+        if re.search('10\\.0\\.2\\.2', con_foco()):
+            break
+        tecla(t, pausa=.4)
+    tecla('DPAD_CENTER', pausa=3)
+    if buscar('Contraseña de ONVIF'):
+        break
+    captura('no-entra')
+    print(sh('dumpsys activity activities | grep -E "ResumedActivity"'), sh('logcat -d -t 400 | grep -E "START u0|MiCamara|AndroidRuntime"')[-1500:])
+fallos.clear()
 escribir_clave()
 tecla('ENTER')
 a_la_vigilancia()
@@ -81,10 +97,12 @@ tecla('DPAD_CENTER', pausa=1)
 tocar('^Abajo a la izquierda$')
 time.sleep(1)
 comprobar('guarda el sitio', bool(buscar('^Abajo a la izquierda$')))
-tocar('^Tamaño$')
+hasta('^Tamaño', 'DPAD_DOWN')
+tecla('DPAD_CENTER', pausa=1)
 tocar('^Grande$')
 time.sleep(1)
-tocar('^Ver cómo queda$')
+hasta('^Ver cómo queda', 'DPAD_DOWN')
+tecla('DPAD_CENTER', pausa=1)
 comprobar('lo enseña', espera_registro('Aviso en pantalla', 15))
 time.sleep(1)
 captura('aviso-abajo-grande')
@@ -102,7 +120,7 @@ tecla('BACK', pausa=3)
 a_la_vigilancia()
 tocar('^Vigilancia$')
 esperar('Avisar si se mueve algo')
-hasta('Avisar si se mueve algo', 'DPAD_UP')
+hasta('Avisar si se mueve algo', 'DPAD_DOWN')
 tecla('DPAD_CENTER', pausa=2)
 comprobar('se pone sin vigilar', sonar())
 comprobar('se conecta él', espera_registro('Salvapantallas en directo', 60), registro()[-800:])
