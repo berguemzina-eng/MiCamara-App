@@ -59,6 +59,7 @@ despertar()
 cam = encender('--fuente', '/tmp/guardia.mp4', '--uno')
 print(adb('install', '-r', 'app.apk', tiempo=180))
 sh(f'appops set {APP} SYSTEM_ALERT_WINDOW allow')
+sh('pm disable-user com.google.android.inputmethod.latin') # Ese teclado tumba el emulador de Android 10; aquí se escribe sin él.
 sh('settings put secure screensaver_enabled 1')
 sh(f'settings put secure screensaver_components {APP}/.Salvapantallas')
 sh(f'settings put secure screensaver_default_component {APP}/.Salvapantallas')
