@@ -1,0 +1,724 @@
+--------- beginning of main
+12-27 00:42:29.954  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 280, frameIndex = 280
+12-27 00:42:29.967  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:29.967  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:29.967  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:29.967  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:42:29.968  4269  4839 D YuvToJpegEncoder: onFlyCompress
+12-27 00:42:30.117  4269  4839 I MiCamara: Persona: 0.61, en 142 ms, p
+12-27 00:42:31.840  4269  4842 D BufferPoolAccessor2.0: bufferpool2 0xeb7883e8 : 4(25165824 size) total buffers - 4(25165824 size) used buffers - 564/568 (recycle/alloc) - 1/142 (fetch/transfer)
+12-27 00:42:31.952  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 282, frameIndex = 282
+12-27 00:42:31.961  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:31.961  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:31.961  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:31.961  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+--------- beginning of system
+12-27 00:42:32.159   485   512 D OomAdjuster: Not killing cached processes
+12-27 00:42:32.159   485   512 W ProcessStats: Tracking association SourceState{8f0dd69 com.google.android.tv.remote.service/10083 Fgs #5879} whose proc state 3 is better than process ProcessState{f4a5a74 com.google.android.gms.persistent/10084 pkg=com.google.android.gms} proc state 4 (0 skipped)
+12-27 00:42:32.171  3541  3541 I Finsky  : [2] SCH: job service start with id 9157.
+12-27 00:42:32.175  3541  4992 I Finsky  : [190] SCH: Satisfied jobs for 9157 are: 10-93
+12-27 00:42:32.175  3541  4991 I Finsky  : [189] SCH: Job 10-93 starting
+12-27 00:42:32.176  3541  3541 I Finsky  : [2] WM::SCH: Logging work start for 10-93
+12-27 00:42:32.176  3541  3541 I Finsky  : [2] AIM: AppInfoManager-Perf > getLocalApps > called: REFRESH_LOCAL_CACHE
+12-27 00:42:32.176  3541  3619 I Finsky  : [65] AIM: AppInfoManager-Perf > getInstalledAppsFromPackageStateRepository > packageNames ready: Installed: 142 + Unowned: 0
+12-27 00:42:32.177  3366  4149 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+12-27 00:42:32.182  3541  3613 I Finsky  : [62] AIM: AppInfoManager-Perf > getLocalApps > packageNames ready: Installed: 142 + Install Queue: 12, Queue only: 0 sample: []
+12-27 00:42:32.182  3541  3613 I Finsky  : [62] AIM: AppInfoManager-Perf > getApps > called for 142 apps
+12-27 00:42:32.182  3541  3619 I Finsky  : [65] AIM: AppInfoManager-Perf > OnDeviceAppInfo > cacheHitCount=0, cacheMissCount=142. Missed  in cache (limit 10) : [com.google.android.youtube.tv, com.android.printspooler, com.google.android.adservices.api, com.android.emulator.multidisplay, com.google.android.tv.bugreportsender, android.auto_generated_rro_vendor__, com.android.pacprocessor, com.google.android.backdrop, com.google.android.packageinstaller, com.android.tv.overlay.settingsprovider]
+12-27 00:42:32.183  3541  3619 I Finsky  : [65] AIM: Got app ownership map. App counts: . Unique apps: 0
+12-27 00:42:32.185  3541  3619 E Finsky  : [65] [Counters] attempted to use a non-positive increment for: 4752
+12-27 00:42:32.189  3541  3541 W Finsky  : [2] STU: Failed to get storage stats for package 'com.android.virt' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-27 00:42:32.189  3541  3541 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.vndk.v34' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-27 00:42:32.191  3541  3541 W Finsky  : [2] STU: Failed to get storage stats for package 'com.android.i18n' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-27 00:42:32.194  3541  3619 E Finsky  : [65] [Counters] attempted to use a non-positive increment for: 4753
+12-27 00:42:32.196  3541  3541 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.runtime' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-27 00:42:32.197   485   545 D ActivityManager: sync unfroze 2526 com.google.android.gms.unstable for 6
+12-27 00:42:32.204  3541  3541 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.android.devicelock' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-27 00:42:32.205  3541  3612 I Finsky  : [61] AIM: AppInfoManager-Perf > ItemModel > CacheSize=142, cacheHitCount=128, cacheMissCount=14, total appsWithNoServerDataCount=128. Missed  in cache (limit 10) : [com.google.android.inputmethod.latin, com.google.android.tv.remote.service, com.google.android.youtube.tv, com.google.android.play.games, com.google.android.tvlauncher, com.google.android.tvrecommendations, com.google.android.webview, com.google.android.youtube.tvmusic, com.google.android.tts, com.google.android.backdrop]
+12-27 00:42:32.206  3541  3612 I Finsky  : [61] AIM: AppInfoManager-Perf > ItemModel > ItemStore Called 14 apps cacheOptions = REFRESH_LOCAL_CACHE
+12-27 00:42:32.206  3541  3612 I Finsky  : [61] AIM: ItemModel fetch - unauth(14), auth()
+12-27 00:42:32.207  3541  3541 W Finsky  : [2] STU: Failed to get storage stats for package 'com.android.apex.cts.shim' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-27 00:42:32.236  3541  3607 E Finsky  : [58] [Counters] attempted to use a non-positive increment for: 4751
+12-27 00:42:32.241  2526  4153 D TrafficStats: tagSocket(99) with statsTag=0x1809, statsUid=-1
+12-27 00:42:32.244  3541  3612 I Finsky  : [61] AIM: AppInfoManager-Perf > getApps > data collection finished
+12-27 00:42:32.245  3541  3612 I Finsky  : [61] AppInfoManager-Perf > Successful cache refresh from My Apps Caching hygiene job. Refresh happened: true
+12-27 00:42:32.245  3541  3612 I Finsky  : [61] AIM: AppInfoManager-Perf > maybeDestroyAppInfoManager is called. actives = 1
+12-27 00:42:32.246  3541  3612 I Finsky  : [61] SCH: jobFinished: 10-93. TimeElapsed: 70ms.
+12-27 00:42:32.246  3541  3612 I Finsky  : [61] WM::SCH: Logging work end for 10-93
+12-27 00:42:32.251  2526  4153 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-27 00:42:32.251  2526  4153 W libc    : Access denied finding property "service.adb.tls.port"
+12-27 00:42:32.254  3366  3401 W GmsUrlRequestImpl: Content-Type header is overwritten.
+12-27 00:42:32.247  2526  2526 W binder:2526_8: type=1400 audit(0.0:96): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=292 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-27 00:42:32.257  3541  3619 I Finsky  : [65] SCH: Scheduling phonesky job Id: 1-1337, CT: 1798331711978, Constraints: [{ L: 21326757, D: 64526757, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+12-27 00:42:32.258  3541  3619 I Finsky  : [65] SCH: Scheduling phonesky job Id: 10-4, CT: 1798331711726, Constraints: [{ L: 1200000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+12-27 00:42:32.258  3541  3619 I Finsky  : [65] SCH: Scheduling phonesky job Id: 10-11, CT: 1798331711726, Constraints: [{ L: 600000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+12-27 00:42:32.258  3541  3619 I Finsky  : [65] SCH: Scheduling phonesky job Id: 10-26, CT: 1798331711726, Constraints: [{ L: 600000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+12-27 00:42:32.258  3541  3619 I Finsky  : [65] SCH: Scheduling phonesky job Id: 10-123, CT: 1798331711729, Constraints: [{ L: 600000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+12-27 00:42:32.259  3366  3746 D TrafficStats: tagSocket(75) with statsTag=0x401, statsUid=10084
+12-27 00:42:32.261  3541  3612 I Finsky  : [61] SCH: Scheduling 1 system job(s)
+12-27 00:42:32.261  3541  3612 I Finsky  : [61] SCH: Scheduling system job Id: 9163, L: 159465, D: 64086474, C: false, I: false, N: 1
+12-27 00:42:32.247  2526  2526 W binder:2526_8: type=1400 audit(0.0:97): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=59 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-27 00:42:32.263  3541  4991 I Finsky  : [189] SCH: job service finished with id 9157.
+12-27 00:42:32.302  3366  3401 W GLSUser : [AppCertManager] Exception while requesting key: 
+12-27 00:42:32.302  3366  3401 W GLSUser : java.util.concurrent.ExecutionException: accy: Parse Proto Exception.
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at bjwy.s(:com.google.android.gms@233515114@23.35.15 (180706-565551795):21)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at bjwy.get(:com.google.android.gms@233515114@23.35.15 (180706-565551795):14)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at lqa.b(:com.google.android.gms@233515114@23.35.15 (180706-565551795):468)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at lpy.b(:com.google.android.gms@233515114@23.35.15 (180706-565551795):31)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at lpt.a(:com.google.android.gms@233515114@23.35.15 (180706-565551795):1)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at lpw.a(:com.google.android.gms@233515114@23.35.15 (180706-565551795):55)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at jdw.call(:com.google.android.gms@233515114@23.35.15 (180706-565551795):56)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at qqx.c(:com.google.android.gms@233515114@23.35.15 (180706-565551795):50)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at qqx.run(:com.google.android.gms@233515114@23.35.15 (180706-565551795):76)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at qvz.run(:com.google.android.gms@233515114@23.35.15 (180706-565551795):8)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at java.lang.Thread.run(Thread.java:1012)
+12-27 00:42:32.302  3366  3401 W GLSUser : Caused by: accy: Parse Proto Exception.
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at acdw.c(:com.google.android.gms@233515114@23.35.15 (180706-565551795):62)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at acgi.onSucceeded(:com.google.android.gms@233515114@23.35.15 (180706-565551795):23)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at m.jf.onSucceeded(:com.google.android.gms.dynamite_cronetdynamite@233515114@23.35.15 (180706-0):3)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at m.ie.run(:com.google.android.gms.dynamite_cronetdynamite@233515114@23.35.15 (180706-0):25)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	... 6 more
+12-27 00:42:32.302  3366  3401 W GLSUser : Caused by: brqn: Protocol message contained an invalid tag (zero).
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at brnw.k(:com.google.android.gms@233515114@23.35.15 (180706-565551795):14)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at brro.c(:com.google.android.gms@233515114@23.35.15 (180706-565551795):409)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at brro.h(:com.google.android.gms@233515114@23.35.15 (180706-565551795):8)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at brpw.y(:com.google.android.gms@233515114@23.35.15 (180706-565551795):22)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at brpq.f(:com.google.android.gms@233515114@23.35.15 (180706-565551795):3)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at brns.d(:com.google.android.gms@233515114@23.35.15 (180706-565551795):1)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at brns.c(:com.google.android.gms@233515114@23.35.15 (180706-565551795):3)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at brns.n(:com.google.android.gms@233515114@23.35.15 (180706-565551795):1)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at acdw.h(:com.google.android.gms@233515114@23.35.15 (180706-565551795):92)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	at acdw.c(:com.google.android.gms@233515114@23.35.15 (180706-565551795):11)
+12-27 00:42:32.302  3366  3401 W GLSUser : 	... 9 more
+12-27 00:42:32.303  3366  4884 I NetworkScheduler.Stats: (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+12-27 00:42:32.716  4269  4785 D BufferPoolAccessor2.0: bufferpool2 0xeb78bf68 : 0(0 size) total buffers - 0(0 size) used buffers - 442/447 (recycle/alloc) - 5/884 (fetch/transfer)
+12-27 00:42:32.716  4269  4785 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-27 00:42:33.116   447   772 D BufferPoolAccessor2.0: bufferpool2 0xec581568 : 0(0 size) total buffers - 0(0 size) used buffers - 79/80 (recycle/alloc) - 1/80 (fetch/transfer)
+12-27 00:42:33.117   447   772 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-27 00:42:33.950  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 284, frameIndex = 284
+12-27 00:42:33.962  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:33.963  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:33.963  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:33.963  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:42:33.963  4269  4839 D YuvToJpegEncoder: onFlyCompress
+12-27 00:42:34.116  4269  4839 I MiCamara: Persona: 0.52, en 145 ms, p
+12-27 00:42:35.903  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:35.903  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:35.903  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:35.903  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:42:37.254   485  3268 D OomAdjuster: Not killing cached processes
+12-27 00:42:37.840  4269  4842 D BufferPoolAccessor2.0: bufferpool2 0xeb7883e8 : 4(25165824 size) total buffers - 4(25165824 size) used buffers - 576/580 (recycle/alloc) - 1/145 (fetch/transfer)
+12-27 00:42:37.953  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 288, frameIndex = 288
+12-27 00:42:37.961  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:37.961  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:37.962  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:37.962  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:42:38.940   153  4976 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-27 00:42:39.953  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 290, frameIndex = 290
+12-27 00:42:39.964  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:39.964  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:39.964  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:39.964  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:42:41.953  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 292, frameIndex = 292
+12-27 00:42:41.965  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:41.966  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:41.966  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:41.966  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:42:43.840  4269  4842 D BufferPoolAccessor2.0: bufferpool2 0xeb7883e8 : 4(25165824 size) total buffers - 4(25165824 size) used buffers - 588/592 (recycle/alloc) - 1/148 (fetch/transfer)
+12-27 00:42:43.952  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 294, frameIndex = 294
+12-27 00:42:43.961  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:43.961  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:43.961  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:43.961  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:42:45.951  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 296, frameIndex = 296
+12-27 00:42:45.963  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:45.964  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:45.964  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:45.964  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:42:47.270   485   561 D ActivityManager: freezing 2526 com.google.android.gms.unstable
+12-27 00:42:47.953  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 298, frameIndex = 298
+12-27 00:42:47.966  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:47.967  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:47.967  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:47.967  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:42:49.840  4269  4842 D BufferPoolAccessor2.0: bufferpool2 0xeb7883e8 : 4(25165824 size) total buffers - 4(25165824 size) used buffers - 600/604 (recycle/alloc) - 1/151 (fetch/transfer)
+12-27 00:42:49.952  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 300, frameIndex = 300
+12-27 00:42:49.960  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:49.960  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:49.960  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:49.960  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:42:51.951  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 302, frameIndex = 302
+12-27 00:42:51.961  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:51.961  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:51.961  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:51.961  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:42:53.952  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 304, frameIndex = 304
+12-27 00:42:53.961  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:53.961  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:53.961  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:53.961  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:42:55.840  4269  4842 D BufferPoolAccessor2.0: bufferpool2 0xeb7883e8 : 4(25165824 size) total buffers - 4(25165824 size) used buffers - 612/616 (recycle/alloc) - 1/154 (fetch/transfer)
+12-27 00:42:55.952  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 306, frameIndex = 306
+12-27 00:42:55.961  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:55.962  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:55.962  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:55.962  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:42:57.953  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 308, frameIndex = 308
+12-27 00:42:57.963  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:57.963  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:57.963  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:57.963  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:42:59.951  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 310, frameIndex = 310
+12-27 00:42:59.961  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:42:59.961  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:42:59.961  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:42:59.961  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:43:00.014  1454  1589 D EGL_emulation: app_time_stats: avg=59994.31ms min=59994.31ms max=59994.31ms count=1
+12-27 00:43:01.840  4269  4842 D BufferPoolAccessor2.0: bufferpool2 0xeb7883e8 : 4(25165824 size) total buffers - 4(25165824 size) used buffers - 624/628 (recycle/alloc) - 1/157 (fetch/transfer)
+12-27 00:43:01.952  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 312, frameIndex = 312
+12-27 00:43:01.961  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:43:01.961  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:43:01.961  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:43:01.961  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:43:03.953  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 314, frameIndex = 314
+12-27 00:43:03.962  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:43:03.962  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:43:03.962  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:43:03.962  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:43:05.951  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 316, frameIndex = 316
+12-27 00:43:05.964  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:43:05.965  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:43:05.965  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:43:05.965  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:43:05.965  4269  4839 D YuvToJpegEncoder: onFlyCompress
+12-27 00:43:06.115  4269  4839 I MiCamara: Persona: 0.61, en 142 ms, p
+12-27 00:43:06.115  4269  4839 D YuvToJpegEncoder: onFlyCompress
+12-27 00:43:06.125  4269  5102 D MPEG4Writer: PreAllocation enabled
+12-27 00:43:06.125  4269  5102 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-27 00:43:06.125  4269  5103 D CCodec  : allocate(c2.android.aac.encoder)
+12-27 00:43:06.127  4269  5101 D TrafficStats: tagSocket(102) with statsTag=0xffffffff, statsUid=-1
+12-27 00:43:06.129  4269  5103 I CCodec  : setting up 'default' as default (vendor) store
+12-27 00:43:06.130  4269  5101 I MiCamara: Mandado por Telegram
+12-27 00:43:06.131  4269  5103 I CCodec  : Created component [c2.android.aac.encoder]
+12-27 00:43:06.131  4269  5103 D CCodecConfig: read media type: audio/mp4a-latm
+12-27 00:43:06.131  4269  5103 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-27 00:43:06.131  4269  5103 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-27 00:43:06.131  4269  5103 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-27 00:43:06.131  4269  5103 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-27 00:43:06.131  4269  5103 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-27 00:43:06.131  4269  5103 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-27 00:43:06.131  4269  5103 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-27 00:43:06.132  4269  5103 I CCodecConfig: query failed after returning 9 values (BAD_INDEX)
+12-27 00:43:06.132  4269  5103 D CCodecConfig: c2 config diff is Dict {
+12-27 00:43:06.132  4269  5103 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-27 00:43:06.132  4269  5103 D CCodecConfig:   c2::u32 coded.pl.level = 0
+12-27 00:43:06.132  4269  5103 D CCodecConfig:   c2::u32 coded.pl.profile = 8192
+12-27 00:43:06.132  4269  5103 D CCodecConfig:   c2::u32 coding.aac-sbr-mode.value = 3
+12-27 00:43:06.132  4269  5103 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 2048
+12-27 00:43:06.132  4269  5103 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-27 00:43:06.132  4269  5103 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-27 00:43:06.132  4269  5103 D CCodecConfig:   string output.media-type.value = "audio/mp4a-latm"
+12-27 00:43:06.132  4269  5103 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+12-27 00:43:06.132  4269  5103 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-27 00:43:06.132  4269  5103 D CCodecConfig: }
+12-27 00:43:06.133  4269  5102 D MediaCodec: shapeMediaFormat: deltas(0): AMessage(what = 0x00000000) = {
+12-27 00:43:06.133  4269  5102 D MediaCodec:   }
+12-27 00:43:06.133  4269  5103 D MediaCodec: flushMediametrics
+12-27 00:43:06.133  4269  5103 D CCodec  : [c2.android.aac.encoder] buffers are bound to CCodec for this session
+12-27 00:43:06.133  4269  5103 D CCodecConfig: no c2 equivalents for flags
+12-27 00:43:06.133  4269  5103 D CCodecConfig: no c2 equivalents for encoder
+12-27 00:43:06.133  4269  5103 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 32000
+12-27 00:43:06.133  4269  5103 D CCodecConfig:   c2::u32 raw.sample-rate.value = 8000
+12-27 00:43:06.133  4269  5103 W Codec2Client: query -- param skipped: index = 1107298332.
+12-27 00:43:06.133  4269  5103 D CCodec  : encoding statistics level = 0
+12-27 00:43:06.133  4269  5103 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-27 00:43:06.133  4269  5103 D CCodec  :   int32_t sample-rate = 8000
+12-27 00:43:06.133  4269  5103 D CCodec  :   int32_t channel-count = 1
+12-27 00:43:06.133  4269  5103 D CCodec  :   int32_t max-input-size = 65536
+12-27 00:43:06.133  4269  5103 D CCodec  :   string mime = "audio/raw"
+12-27 00:43:06.133  4269  5103 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-27 00:43:06.133  4269  5103 D CCodec  : }
+12-27 00:43:06.133  4269  5103 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-27 00:43:06.133  4269  5103 D CCodec  :   int32_t sample-rate = 8000
+12-27 00:43:06.133  4269  5103 D CCodec  :   int32_t bitrate = 32000
+12-27 00:43:06.133  4269  5103 D CCodec  :   int32_t channel-count = 1
+12-27 00:43:06.133  4269  5103 D CCodec  :   int32_t level = 0
+12-27 00:43:06.133  4269  5103 D CCodec  :   int32_t max-bitrate = 32000
+12-27 00:43:06.133  4269  5103 D CCodec  :   string mime = "audio/mp4a-latm"
+12-27 00:43:06.133  4269  5103 D CCodec  :   int32_t profile = 2
+12-27 00:43:06.133  4269  5103 D CCodec  : }
+12-27 00:43:06.133  4269  5103 I CCodecConfig: query failed after returning 9 values (BAD_INDEX)
+12-27 00:43:06.133  4269  5103 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:43:06.133  4269  5103 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:43:06.133  4269  5103 W Codec2Client: query -- param skipped: index = 3254792206.
+12-27 00:43:06.133  4269  5103 W Codec2Client: query -- param skipped: index = 3254792194.
+12-27 00:43:06.134   447   805 D BufferPoolAccessor2.0: bufferpool2 0xec581568 : 0(0 size) total buffers - 0(0 size) used buffers - 79/80 (recycle/alloc) - 1/80 (fetch/transfer)
+12-27 00:43:06.134   447   805 D BufferPoolAccessor2.0: Destruction - bufferpool2 0xec581568 cached: 0/0M, 0/0% in use; allocs: 80, 99% recycled; transfers: 80, 99% unfetched
+12-27 00:43:06.134  4269  5103 D CCodecBufferChannel: [c2.android.aac.encoder#855] Created input block pool with allocatorID 16 => poolID 28 - OK (0)
+12-27 00:43:06.134  4269  4786 D BufferPoolAccessor2.0: bufferpool2 0xeb78bf68 : 0(0 size) total buffers - 0(0 size) used buffers - 442/447 (recycle/alloc) - 5/884 (fetch/transfer)
+12-27 00:43:06.134  4269  4786 D BufferPoolAccessor2.0: Destruction - bufferpool2 0xeb78bf68 cached: 0/0M, 0/0% in use; allocs: 447, 99% recycled; transfers: 884, 99% unfetched
+12-27 00:43:06.134  4269  5103 I CCodecBufferChannel: [c2.android.aac.encoder#855] Created output block pool with allocatorID 16 => poolID 28 - OK
+12-27 00:43:06.134  4269  5103 D CCodecBufferChannel: [c2.android.aac.encoder#855] Configured output block pool ids 28 => OK
+12-27 00:43:06.135  4269  5102 D MPEG4Writer: fpathconf _PC_FILESIZEBITS:64
+12-27 00:43:06.135  4269  5102 D MPEG4Writer: File size limit set to 4503599627370495 bytes implicitly
+12-27 00:43:06.135  4269  5102 D MPEG4Writer: MP4WtrCtrlHlpLooper Started
+12-27 00:43:06.135  4269  5102 I MPEG4Writer: limits: 4503599627370495/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-27 00:43:06.135   447  5104 D SimpleC2Component: Using output block pool with poolID 28 => got 28 - 0
+12-27 00:43:06.138  4269  5107 I MPEG4Writer: setStartTimestampUs: 0
+12-27 00:43:06.139  4269  5107 I MPEG4Writer: Earliest track starting time: 0
+12-27 00:43:06.140  4269  5108 I MPEG4Writer: setStartTimestampUs: 17463
+12-27 00:43:06.149  4269  4269 I MiCamara: Aviso en pantalla
+12-27 00:43:06.167   485  3345 D CoreBackPreview: Window{e521d1d u0 com.berguemzina.micamara}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f677963, mPriority=0, mIsAnimationCallback=false}
+12-27 00:43:06.212   485   485 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-27 00:43:06.228  4269  4839 I MiCamara: Una persona en Puerta Entrada
+12-27 00:43:06.251   447  5104 I C2SoftAacEnc: Correcting overlapping timestamp: last frame ended at 2432338us but current frame is starting at 2432336us. Using the last frame's end timestamp 
+12-27 00:43:07.840  4269  4839 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-27 00:43:07.840  4269  4839 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-27 00:43:07.841  4269  5117 D CCodec  : allocate(c2.goldfish.hevc.decoder)
+12-27 00:43:07.841  4269  5117 I CCodec  : setting up 'default' as default (vendor) store
+12-27 00:43:07.842   338  4910 I GoldfishComponentStore: created component
+12-27 00:43:07.842  4269  5117 I CCodec  : Created component [c2.goldfish.hevc.decoder]
+12-27 00:43:07.842  4269  5117 D CCodecConfig: read media type: video/hevc
+12-27 00:43:07.843  4269  5117 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-27 00:43:07.844  4269  5117 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-27 00:43:07.844  4269  5117 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-27 00:43:07.844  4269  5117 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-27 00:43:07.844  4269  5117 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-27 00:43:07.844  4269  5117 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-27 00:43:07.844  4269  5117 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-27 00:43:07.845  4269  5117 D ReflectedParamUpdater: ignored struct field coded.color-format.locations
+12-27 00:43:07.845  4269  5117 D CCodecConfig: ignoring local param raw.size (0xd2001800) as it is already supported
+12-27 00:43:07.845  4269  5117 D CCodecConfig: ignoring local param default.color (0x5200180b) as it is already supported
+12-27 00:43:07.845  4269  5117 D ReflectedParamUpdater: ignored struct field raw.hdr-static-info.mastering
+12-27 00:43:07.845  4269  5117 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:43:07.845  4269  5117 D CCodecConfig: c2 config diff is Dict {
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 coded.pl.level = 24584
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 coded.pl.profile = 24576
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 coded.vui.color.matrix = 0
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 coded.vui.color.primaries = 0
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 coded.vui.color.range = 2
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 coded.vui.color.transfer = 0
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 default.color.matrix = 0
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 default.color.primaries = 0
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 default.color.range = 0
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 default.color.transfer = 0
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 6291456
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   string input.media-type.value = "video/hevc"
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 output.delay.value = 8
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   string output.media-type.value = "video/raw"
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 raw.color.matrix = 0
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 raw.color.primaries = 0
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 raw.color.range = 2
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 raw.color.transfer = 0
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 raw.max-size.height = 240
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 raw.max-size.width = 320
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 raw.pixel-format.value = 35
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::i32 raw.rotation.flip = 0
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::i32 raw.rotation.value = 0
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 raw.sar.height = 1
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 raw.sar.width = 1
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 raw.size.height = 240
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2::u32 raw.size.width = 320
+12-27 00:43:07.845  4269  5117 D CCodecConfig:   c2
+12-27 00:43:07.846  4269  5117 W ColorUtils: expected specified color aspects (2:0:0:0)
+12-27 00:43:07.846  4269  5116 D MediaCodec: flushMediametrics
+12-27 00:43:07.847  4269  5116 D SurfaceUtils: connecting to surface 0xeb7dac48, reason connectToSurface
+12-27 00:43:07.847  4269  5116 I MediaCodec: [c2.goldfish.hevc.decoder] setting surface generation to 4371462
+12-27 00:43:07.847  4269  5116 D SurfaceUtils: disconnecting from surface 0xeb7dac48, reason connectToSurface(reconnect)
+12-27 00:43:07.847  4269  5116 D SurfaceUtils: connecting to surface 0xeb7dac48, reason connectToSurface(reconnect)
+12-27 00:43:07.847  4269  5117 D CCodec  : [c2.goldfish.hevc.decoder] buffers are bound to CCodec for this session
+12-27 00:43:07.847  4269  5117 D CCodecConfig: no c2 equivalents for native-window
+12-27 00:43:07.847  4269  5117 D CCodecConfig: no c2 equivalents for flags
+12-27 00:43:07.847  4269  5117 D CCodecConfig: config failed => CORRUPTED
+12-27 00:43:07.847  4269  5117 D CCodecConfig: c2 config diff is   c2::u32 raw.size.height = 1296
+12-27 00:43:07.847  4269  5117 D CCodecConfig:   c2::u32 raw.size.width = 2304
+12-27 00:43:07.847  4269  5117 W Codec2Client: query -- param skipped: index = 1107298332.
+12-27 00:43:07.847  4269  5117 D CCodec  : client requested max input size 2985984, which is smaller than what component recommended (6291456); overriding with component recommendation.
+12-27 00:43:07.847  4269  5117 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-27 00:43:07.847  4269  5117 D CCodec  : encoding statistics level = 0
+12-27 00:43:07.847  4269  5117 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t height = 1296
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t level = 65536
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t max-input-size = 6291456
+12-27 00:43:07.847  4269  5117 D CCodec  :   string mime = "video/hevc"
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t profile = 1
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t width = 2304
+12-27 00:43:07.847  4269  5117 D CCodec  :   Rect crop(0, 0, 2303, 1295)
+12-27 00:43:07.847  4269  5117 D CCodec  : }
+12-27 00:43:07.847  4269  5117 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t android._color-format = 2135033992
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t android._video-scaling = 1
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t rotation-degrees = 0
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t color-standard = 1
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t color-range = 2
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t color-transfer = 3
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t sar-height = 1
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t sar-width = 1
+12-27 00:43:07.847  4269  5117 D CCodec  :   Rect crop(0, 0, 2303, 1295)
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t width = 2304
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t height = 1296
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t max-height = 240
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t max-width = 320
+12-27 00:43:07.847  4269  5117 D CCodec  :   string mime = "video/raw"
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t android._dataspace = 260
+12-27 00:43:07.847  4269  5117 D CCodec  :   int32_t color-format = 2130708361
+12-27 00:43:07.847  4269  5117 D CCodec  : }
+12-27 00:43:07.847  4269  5117 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:43:07.847  4269  5117 D CCodecConfig: c2 config diff is   c2::u32 raw.max-size.height = 1296
+12-27 00:43:07.847  4269  5117 D CCodecConfig:   c2::u32 raw.max-size.width = 2304
+12-27 00:43:07.848  4269  5117 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:43:07.848  4269  5117 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:43:07.848  4269  5117 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:43:07.848  4269  5117 W Codec2Client: query -- param skipped: index = 2684356609.
+12-27 00:43:07.848  4269  5117 D BufferPoolAccessor2.0: bufferpool2 0xeb7883e8 : 4(25165824 size) total buffers - 4(25165824 size) used buffers - 636/640 (recycle/alloc) - 1/159 (fetch/transfer)
+12-27 00:43:07.848  4269  5117 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#419] Created input block pool with allocatorID 16 => poolID 29 - OK (0)
+12-27 00:43:07.848  4269  5117 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#419] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-27 00:43:07.848  4269  5117 I CCodecBufferChannel: [c2.goldfish.hevc.decoder#419] Created output block pool with allocatorID 18 => poolID 22 - OK
+12-27 00:43:07.848  4269  5117 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#419] Configured output block pool ids 22 => OK
+12-27 00:43:07.848  4269  5117 D Codec2-OutputBufferQueue: remote graphic buffer migration 0/0
+12-27 00:43:07.849  4269  5117 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-27 00:43:07.849  4269  5117 D Codec2Client: setOutputSurface -- generation=4371462 consumer usage=0x900
+12-27 00:43:07.850   338  4910 D C2BqBuffer: local generation change 4371462 , bqId: 18335215386640 migrated buffers # 0
+12-27 00:43:07.850  4269  5117 D Codec2Client: Surface configure completed
+12-27 00:43:07.850   442  2438 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-27 00:43:07.850  4269  4786 D BufferPoolAccessor2.0: bufferpool2 0xeb78c6d8 : 0(0 size) total buffers - 0(0 size) used buffers - 331/336 (recycle/alloc) - 5/332 (fetch/transfer)
+12-27 00:43:07.850  4269  4786 D BufferPoolAccessor2.0: Destruction - bufferpool2 0xeb78c6d8 cached: 0/0M, 0/0% in use; allocs: 336, 99% recycled; transfers: 332, 98% unfetched
+12-27 00:43:07.851   338  5118 D SimpleC2Component: Using output block pool with poolID 22 => got 22 - 0
+12-27 00:43:07.920  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#419] Ignoring stale input buffer done callback: last flush index = 0, frameIndex = 0
+12-27 00:43:08.076  4269  5117 D CCodecConfig: c2 config diff is   c2::u32 raw.crop.height = 1296
+12-27 00:43:08.076  4269  5117 D CCodecConfig:   c2::u32 raw.crop.left = 0
+12-27 00:43:08.076  4269  5117 D CCodecConfig:   c2::u32 raw.crop.top = 0
+12-27 00:43:08.076  4269  5117 D CCodecConfig:   c2::u32 raw.crop.width = 2304
+12-27 00:43:08.077  4269  5119 I MiCamara: Aviso en directo
+12-27 00:43:08.078  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 318, frameIndex = 318
+12-27 00:43:08.086  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:43:08.086  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:43:08.086  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:43:08.086  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:43:09.139  4269  4285 D EGL_emulation: app_time_stats: avg=261.13ms min=13.41ms max=1887.84ms count=11
+12-27 00:43:09.626  5125  5125 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-27 00:43:09.627  5125  5125 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-27 00:43:09.697   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-27 00:43:09.697  5125  5126 I Gralloc4: mapper 4.x is not supported
+12-27 00:43:10.117  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 320, frameIndex = 320
+12-27 00:43:10.129  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:43:10.129  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:43:10.129  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:43:10.129  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:43:10.130  4269  4839 D YuvToJpegEncoder: onFlyCompress
+12-27 00:43:10.286  4269  4839 I MiCamara: Persona: 0.52, en 145 ms, p
+12-27 00:43:10.461  4269  4285 D EGL_emulation: app_time_stats: avg=94.40ms min=33.02ms max=361.50ms count=14
+12-27 00:43:11.143   447   772 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-27 00:43:11.344  4269  5103 D BufferPoolAccessor2.0: bufferpool2 0xeb78c298 : 4(262144 size) total buffers - 4(262144 size) used buffers - 580/585 (recycle/alloc) - 5/1161 (fetch/transfer)
+12-27 00:43:11.416   447  5104 D BufferPoolAccessor2.0: bufferpool2 0xec581568 : 1(6144 size) total buffers - 1(6144 size) used buffers - 105/106 (recycle/alloc) - 2/105 (fetch/transfer)
+12-27 00:43:11.483  4269  4285 D EGL_emulation: app_time_stats: avg=110.32ms min=4.49ms max=470.44ms count=9
+12-27 00:43:11.770  4269  4785 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-27 00:43:11.925  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 322, frameIndex = 322
+12-27 00:43:11.942  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:43:11.942  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:43:11.942  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:43:11.942  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:43:12.507  4269  4285 D EGL_emulation: app_time_stats: avg=68.21ms min=25.48ms max=107.22ms count=15
+12-27 00:43:13.019  4269  5116 D BufferPoolAccessor2.0: bufferpool2 0xeb78bf68 : 5(31457280 size) total buffers - 5(31457280 size) used buffers - 78/83 (recycle/alloc) - 5/79 (fetch/transfer)
+12-27 00:43:13.625  4269  4285 D EGL_emulation: app_time_stats: avg=65.58ms min=5.19ms max=182.83ms count=14
+12-27 00:43:13.774  4269  4785 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-27 00:43:13.860  4269  4842 D BufferPoolAccessor2.0: bufferpool2 0xeb7883e8 : 4(25165824 size) total buffers - 4(25165824 size) used buffers - 648/652 (recycle/alloc) - 1/163 (fetch/transfer)
+12-27 00:43:14.087  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:43:14.088  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:43:14.088  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:43:14.088  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:43:14.631  4269  4285 D EGL_emulation: app_time_stats: avg=67.53ms min=8.68ms max=279.00ms count=14
+12-27 00:43:15.465  5135  5135 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-27 00:43:15.465  5135  5135 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-27 00:43:15.521   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-27 00:43:15.521  5135  5136 I Gralloc4: mapper 4.x is not supported
+12-27 00:43:15.635  4269  4285 D EGL_emulation: app_time_stats: avg=64.26ms min=14.05ms max=126.08ms count=15
+12-27 00:43:16.109  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] Ignoring stale input buffer done callback: last flush index = 326, frameIndex = 326
+12-27 00:43:16.130  4269  4842 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:43:16.131  4269  4842 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:43:16.131  4269  4842 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:43:16.131  4269  4842 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:43:16.168   153  5100 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-27 00:43:16.637  4269  4285 D EGL_emulation: app_time_stats: avg=91.57ms min=6.09ms max=226.02ms count=10
+12-27 00:43:16.692   447  5104 D BufferPoolAccessor2.0: bufferpool2 0xec581568 : 1(6144 size) total buffers - 1(6144 size) used buffers - 146/147 (recycle/alloc) - 2/146 (fetch/transfer)
+12-27 00:43:16.753  4269  5103 D BufferPoolAccessor2.0: bufferpool2 0xeb78c298 : 5(327680 size) total buffers - 4(262144 size) used buffers - 811/817 (recycle/alloc) - 6/1625 (fetch/transfer)
+12-27 00:43:17.633   485  1233 W ActivityTaskManager: callingPackage for (uid=2000, pid=5145) has no WPC
+12-27 00:43:17.635   485  1233 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-27 00:43:17.642   485  1233 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10122; state: ENABLED
+12-27 00:43:17.644   774   813 V WindowManagerShell: Transition requested: android.os.BinderProxy@13ab9d4 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=6 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.berguemzina.micamara/.PrincipalActivity } baseActivity=ComponentInfo{com.berguemzina.micamara/com.berguemzina.micamara.PrincipalActivity} topActivity=ComponentInfo{com.berguemzina.micamara/com.berguemzina.micamara.PrincipalActivity} origActivity=null realActivity=ComponentInfo{com.berguemzina.micamara/com.berguemzina.micamara.PrincipalActivity} numActivities=1 lastActiveTime=224440 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@897e77d} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{8e3d672 com.berguemzina.micamara.PrincipalActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-27 00:43:17.644   485  1233 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.berguemzina.micamara/.PrincipalActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+12-27 00:43:17.650   485  3268 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=1920x1080 ROTATION_0}
+12-27 00:43:17.655   383   383 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-27 00:43:17.658  4269  4285 D EGL_emulation: app_time_stats: avg=63.37ms min=22.41ms max=114.43ms count=16
+12-27 00:43:17.666   485   504 D OomAdjuster: Not killing cached processes
+12-27 00:43:17.687  1454  1589 D EGL_emulation: app_time_stats: avg=17673.06ms min=17673.06ms max=17673.06ms count=1
+12-27 00:43:17.708   485   504 W ProcessStats: Tracking association SourceState{8f0dd69 com.google.android.tv.remote.service/10083 Fgs #5903} whose proc state 3 is better than process ProcessState{f4a5a74 com.google.android.gms.persistent/10084 pkg=com.google.android.gms} proc state 4 (23 skipped)
+12-27 00:43:17.712  4269  5102 I MiCamara: Sonido grabado: 19712 de 19783 ms
+12-27 00:43:17.712  4269  5102 D MPEG4Writer: reset()
+12-27 00:43:17.712  4269  5102 D MPEG4Writer: Video track stopping. Stop source
+12-27 00:43:17.712  4269  5102 D MPEG4Writer: Video track source stopping
+12-27 00:43:17.712  4269  5102 D MPEG4Writer: Video track source stopped
+12-27 00:43:17.712  4269  5107 V MediaWriter: Track event err/info msg:101, trackId:1, type:1000,val:-1011
+12-27 00:43:17.712  4269  5107 I MPEG4Writer: Received total/0-length (297/0) buffers and encoded 297 frames. - Video
+12-27 00:43:17.713  4269  5108 V MediaWriter: Track event err/info msg:101, trackId:2, type:1000,val:-1011
+12-27 00:43:17.713  4269  5108 I MPEG4Writer: Received total/0-length (154/0) buffers and encoded 154 frames. - Audio
+12-27 00:43:17.713  4269  5108 I MPEG4Writer: Audio track drift time: 0 us
+12-27 00:43:17.717  4269  5149 D TrafficStats: tagSocket(71) with statsTag=0xffffffff, statsUid=-1
+12-27 00:43:17.731  4269  4842 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] MediaCodec discarded an unknown buffer
+12-27 00:43:17.731  4269  4842 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] MediaCodec discarded an unknown buffer
+12-27 00:43:17.731  4269  4842 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] MediaCodec discarded an unknown buffer
+12-27 00:43:17.731  4269  4842 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#905] MediaCodec discarded an unknown buffer
+12-27 00:43:17.736   485   546 I WifiService: releaseWifiLock uid=10122
+12-27 00:43:17.755  4269  5102 D MPEG4Writer: Video track stopped. Status:0. Stop source
+12-27 00:43:17.755  4269  5102 D MPEG4Writer: Audio track stopping. Stop source
+12-27 00:43:17.755  4269  5102 D MPEG4Writer: Audio track source stopping
+12-27 00:43:17.755  4269  5102 D MPEG4Writer: Audio track source stopped
+12-27 00:43:17.758   774   813 D WindowManagerShell: TvPipController: onTaskStackChanged()
+12-27 00:43:17.761  4269  5102 D MPEG4Writer: Audio track stopped. Status:0. Stop source
+12-27 00:43:17.762  4269  5102 D MPEG4Writer: Duration from tracks range is [19729463, 19799889] us
+12-27 00:43:17.762  4269  5105 D MPEG4Writer: 0 chunks are written in the last batch
+12-27 00:43:17.766  4269  5102 D MPEG4Writer: WriterThread stopped. Status:0
+12-27 00:43:17.766  4269  5102 I MPEG4Writer: Adjust the moov start time from 0 us -> 0 us
+12-27 00:43:17.766  4269  5102 I MPEG4Writer: The mp4 file will not be streamable.
+12-27 00:43:17.766  4269  5102 I MPEG4Writer: MOOV atom was written to the file
+12-27 00:43:17.766  4269  5102 D MPEG4Writer: release()
+12-27 00:43:17.766  4269  5102 D MPEG4Writer: ftruncate mPreAllocateFileEndOffset:3933427 mOffset:3932493 mMdatEndOffset:3928823 diff:934
+12-27 00:43:17.771  4269  4842 D MediaCodec: flushMediametrics
+12-27 00:43:17.771  4269  4842 D MediaCodec: flushMediametrics
+12-27 00:43:17.771  4269  4842 W MediaCodec: no metrics handle found
+12-27 00:43:17.772   338  4910 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-27 00:43:17.778  4269  5150 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-27 00:43:17.818  4269  5102 D MPEG4Writer: final fsync() takes 52 ms, file size 3932493
+12-27 00:43:17.818  4269  5102 D MPEG4Writer: MP4WtrCtrlHlpLooper stopped
+12-27 00:43:17.818  4269  5102 D MPEG4Writer: Top 5 write durations(microseconds): #1:113 #2:120 #3:122 #4:220 #5:265
+12-27 00:43:17.818  4269  5102 D MPEG4Writer: reset()
+12-27 00:43:17.818  4269  5102 D MPEG4Writer: Video track stopping. Stop source
+12-27 00:43:17.818  4269  5102 E MPEG4Writer: Stop() called but track is not started or stopped
+12-27 00:43:17.818  4269  5102 D MPEG4Writer: Audio track stopping. Stop source
+12-27 00:43:17.818  4269  5102 E MPEG4Writer: Stop() called but track is not started or stopped
+12-27 00:43:17.818   485   519 W BatteryExternalStatsWorker: error reading modem stats:ERROR_PHONE_NOT_AVAILABLE
+12-27 00:43:17.819   485   545 W BatteryExternalStatsWorker: error reading Bluetooth stats: 11
+12-27 00:43:17.819  4269  5103 D CCodecBufferChannel: [c2.android.aac.encoder#855] MediaCodec discarded an unknown buffer
+12-27 00:43:17.819  4269  5103 D CCodecBufferChannel: [c2.android.aac.encoder#855] MediaCodec discarded an unknown buffer
+12-27 00:43:17.819  4269  5103 D CCodecBufferChannel: [c2.android.aac.encoder#855] MediaCodec discarded an unknown buffer
+12-27 00:43:17.824  4269  5103 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-27 00:43:17.831   447   844 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-27 00:43:17.831   447   844 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-27 00:43:17.833   485   519 W KernelCpuProcStringReader: File not found. It's normal if not implemented: /proc/uid_concurrent_policy_time
+12-27 00:43:17.834   774   813 V WindowManagerShell: onTransitionReady android.os.BinderProxy@13ab9d4: {id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@794e7be} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=6)/@0x2853ac3 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@3f6c01f} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0x739f40 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-27 00:43:17.834   774   813 V WindowManagerShell: Playing animation for (#6)android.os.BinderProxy@13ab9d4@0
+12-27 00:43:17.834   774   813 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@4365ef0
+12-27 00:43:17.834   774   813 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@9b3bc69
+12-27 00:43:17.834   774   813 V WindowManagerShell:  try handler com.android.wm.shell.pip.tv.TvPipTransition@72566ee
+12-27 00:43:17.834   774   813 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@a5d878f
+12-27 00:43:17.834   774   813 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@794e7be} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=6)/@0x2853ac3 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@3f6c01f} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0x739f40 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-27 00:43:17.834   774   813 V WindowManagerShell:  Delegate animation for #6 to null
+12-27 00:43:17.834   774   813 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@ba7a1c
+12-27 00:43:17.834   774   813 V WindowManagerShell: start default transition animation, info = {id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@794e7be} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=6)/@0x2853ac3 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@3f6c01f} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0x739f40 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-27 00:43:17.835   774   813 V WindowManagerShell: loadAnimation: anim=android.view.animation.AlphaAnimation@5936f6c animAttr=0x9 type=OPEN isEntrance=false
+12-27 00:43:17.835   774   813 V WindowManagerShell: loadAnimation: anim=android.view.animation.AlphaAnimation@5418935 animAttr=0x8 type=OPEN isEntrance=true
+12-27 00:43:17.835   774   813 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@ba7a1c
+12-27 00:43:17.836   485   501 V WindowManager: Sent Transition #6 createdAt=12-27 00:43:17.635 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=6 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.berguemzina.micamara/.PrincipalActivity } baseActivity=ComponentInfo{com.berguemzina.micamara/com.berguemzina.micamara.PrincipalActivity} topActivity=ComponentInfo{com.berguemzina.micamara/com.berguemzina.micamara.PrincipalActivity} origActivity=null realActivity=ComponentInfo{com.berguemzina.micamara/com.berguemzina.micamara.PrincipalActivity} numActivities=1 lastActiveTime=224440 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{2eabd4f Task{c46b0a8 #6 type=standard A=10122:com.berguemzina.micamara}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{dbadcdc com.berguemzina.micamara.PrincipalActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-27 00:43:17.836   485   501 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-27 00:43:17.836   485   501 V WindowManager:     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{2eabd4f Task{c46b0a8 #6 type=standard A=10122:com.berguemzina.micamara}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=6)/@0x1995314 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{RemoteToken{67b0747 Task{5a2cce9 #1 type=home}}} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0x66756d1 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-27 00:43:17.837  4269  5103 D MediaCodec: flushMediametrics
+12-27 00:43:17.850   774   813 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#6)android.os.BinderProxy@13ab9d4@0
+12-27 00:43:17.850   485   501 V WindowManager: Finish Transition #6: created at 12-27 00:43:17.635 collect-started=0.065ms request-sent=8.985ms started=11.986ms ready=18.355ms sent=185.274ms finished=215.261ms
+12-27 00:43:17.851   774   813 V WindowManagerShell: Track 0 became idle
+12-27 00:43:17.851   774   813 V WindowManagerShell: All active transition animations finished
+12-27 00:43:17.857  4269  5149 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-27 00:43:17.857  4269  5149 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+12-27 00:43:17.912  4269  5102 D MediaCodec: flushMediametrics
+12-27 00:43:17.912  4269  5102 W MediaCodec: no metrics handle found
+12-27 00:43:17.912  4269  5102 I MiCamara: Vídeo de movimiento: true
+12-27 00:43:17.925  4269  5157 D TrafficStats: tagSocket(81) with statsTag=0xffffffff, statsUid=-1
+12-27 00:43:17.936  4269  5155 D CCodec  : allocate(c2.goldfish.hevc.decoder)
+12-27 00:43:17.937  4269  5155 I CCodec  : setting up 'default' as default (vendor) store
+12-27 00:43:17.937   338  1556 I GoldfishComponentStore: created component
+12-27 00:43:17.937  4269  5155 I CCodec  : Created component [c2.goldfish.hevc.decoder]
+12-27 00:43:17.937  4269  5155 D CCodecConfig: read media type: video/hevc
+12-27 00:43:17.938  4269  5155 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-27 00:43:17.939  4269  5155 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-27 00:43:17.939  4269  5155 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-27 00:43:17.939  4269  5155 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-27 00:43:17.939  4269  5155 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-27 00:43:17.939  4269  5155 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-27 00:43:17.939  4269  5155 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-27 00:43:17.939  4269  5155 D ReflectedParamUpdater: ignored struct field coded.color-format.locations
+12-27 00:43:17.940  4269  5155 D CCodecConfig: ignoring local param raw.size (0xd2001800) as it is already supported
+12-27 00:43:17.940  4269  5155 D CCodecConfig: ignoring local param default.color (0x5200180b) as it is already supported
+12-27 00:43:17.940  4269  5155 D ReflectedParamUpdater: ignored struct field raw.hdr-static-info.mastering
+12-27 00:43:17.940  4269  5155 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:43:17.940  4269  5155 D CCodecConfig: c2 config diff is Dict {
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 coded.pl.level = 24584
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 coded.pl.profile = 24576
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 coded.vui.color.matrix = 0
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 coded.vui.color.primaries = 0
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 coded.vui.color.range = 2
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 coded.vui.color.transfer = 0
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 default.color.matrix = 0
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 default.color.primaries = 0
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 default.color.range = 0
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 default.color.transfer = 0
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 6291456
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   string input.media-type.value = "video/hevc"
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 output.delay.value = 8
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   string output.media-type.value = "video/raw"
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 raw.color.matrix = 0
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 raw.color.primaries = 0
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 raw.color.range = 2
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 raw.color.transfer = 0
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 raw.max-size.height = 240
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 raw.max-size.width = 320
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 raw.pixel-format.value = 35
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::i32 raw.rotation.flip = 0
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::i32 raw.rotation.value = 0
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 raw.sar.height = 1
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 raw.sar.width = 1
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 raw.size.height = 240
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2::u32 raw.size.width = 320
+12-27 00:43:17.940  4269  5155 D CCodecConfig:   c2
+12-27 00:43:17.940  4269  5155 W ColorUtils: expected specified color aspects (2:0:0:0)
+12-27 00:43:17.941  4269  5154 D MediaCodec: flushMediametrics
+12-27 00:43:17.941  4269  5154 D SurfaceUtils: connecting to surface 0xeb7d4788, reason connectToSurface
+12-27 00:43:17.941  4269  5154 I MediaCodec: [c2.goldfish.hevc.decoder] setting surface generation to 4371463
+12-27 00:43:17.941  4269  5154 D SurfaceUtils: disconnecting from surface 0xeb7d4788, reason connectToSurface(reconnect)
+12-27 00:43:17.941  4269  5154 D SurfaceUtils: connecting to surface 0xeb7d4788, reason connectToSurface(reconnect)
+12-27 00:43:17.941  4269  5155 D CCodec  : [c2.goldfish.hevc.decoder] buffers are bound to CCodec for this session
+12-27 00:43:17.942  4269  5155 D CCodecConfig: no c2 equivalents for native-window
+12-27 00:43:17.942  4269  5155 D CCodecConfig: no c2 equivalents for flags
+12-27 00:43:17.942  4269  5155 D CCodecConfig: config failed => CORRUPTED
+12-27 00:43:17.943  4269  5155 D CCodecConfig: c2 config diff is   c2::u32 raw.size.height = 1296
+12-27 00:43:17.943  4269  5155 D CCodecConfig:   c2::u32 raw.size.width = 2304
+12-27 00:43:17.948  4269  5155 W Codec2Client: query -- param skipped: index = 1107298332.
+12-27 00:43:17.948  4269  5155 D CCodec  : client requested max input size 2985984, which is smaller than what component recommended (6291456); overriding with component recommendation.
+12-27 00:43:17.948  4269  5155 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-27 00:43:17.948  4269  5155 D CCodec  : encoding statistics level = 0
+12-27 00:43:17.948  4269  5155 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t height = 1296
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t level = 65536
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t max-input-size = 6291456
+12-27 00:43:17.948  4269  5155 D CCodec  :   string mime = "video/hevc"
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t profile = 1
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t width = 2304
+12-27 00:43:17.948  4269  5155 D CCodec  :   Rect crop(0, 0, 2303, 1295)
+12-27 00:43:17.948  4269  5155 D CCodec  : }
+12-27 00:43:17.948  4269  5155 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t android._color-format = 2135033992
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t android._video-scaling = 1
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t rotation-degrees = 0
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t color-standard = 1
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t color-range = 2
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t color-transfer = 3
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t sar-height = 1
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t sar-width = 1
+12-27 00:43:17.948  4269  5155 D CCodec  :   Rect crop(0, 0, 2303, 1295)
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t width = 2304
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t height = 1296
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t max-height = 240
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t max-width = 320
+12-27 00:43:17.948  4269  5155 D CCodec  :   string mime = "video/raw"
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t android._dataspace = 260
+12-27 00:43:17.948  4269  5155 D CCodec  :   int32_t color-format = 2130708361
+12-27 00:43:17.948  4269  5155 D CCodec  : }
+12-27 00:43:17.952   485   545 I ImeTracker: com.berguemzina.micamara:879f0e41: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-27 00:43:17.952   485   545 I ImeTracker: com.berguemzina.micamara:879f0e41: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 00:43:17.983  1060  1060 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3264 
+12-27 00:43:17.984  1060  1060 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2111 repeatCheckTimes = 0, locked = false
+12-27 00:43:17.985  1060  1060 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1899 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.berguemzina.micamara fieldId=0 fieldName=null extras=null hintLocales=[]}, false)
+12-27 00:43:17.985  1060  1060 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4091 ShouldHideHeaderOnInitialState = false
+12-27 00:43:17.986  1060  1060 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2111 repeatCheckTimes = 1, locked = false
+12-27 00:43:18.021  4269  5155 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-27 00:43:18.022  4269  5155 D CCodecConfig: c2 config diff is   c2::u32 raw.max-size.height = 1296
+12-27 00:43:18.022  4269  5155 D CCodecConfig:   c2::u32 raw.max-size.width = 2304
+12-27 00:43:18.033  4269  5155 W Codec2Client: query -- param skipped: index = 1342179345.
+12-27 00:43:18.033  4269  5155 W Codec2Client: query -- param skipped: index = 2415921170.
+12-27 00:43:18.033  4269  5155 W Codec2Client: query -- param skipped: index = 1610614798.
+12-27 00:43:18.033  4269  5155 W Codec2Client: query -- param skipped: index = 2684356609.
+12-27 00:43:18.034  4269  5155 D BufferPoolAccessor2.0: bufferpool2 0xeb78bf68 : 5(31457280 size) total buffers - 4(25165824 size) used buffers - 147/152 (recycle/alloc) - 5/148 (fetch/transfer)
+12-27 00:43:18.034  4269  5155 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#418] Created input block pool with allocatorID 16 => poolID 30 - OK (0)
+12-27 00:43:18.034  4269  5155 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#418] Query output surface allocator returned 0 params => BAD_INDEX (6)
+12-27 00:43:18.034  4269  5155 I CCodecBufferChannel: [c2.goldfish.hevc.decoder#418] Created output block pool with allocatorID 18 => poolID 23 - OK
+12-27 00:43:18.034  4269  5155 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#418] Configured output block pool ids 23 => OK
+12-27 00:43:18.034  4269  5155 D Codec2-OutputBufferQueue: remote graphic buffer migration 0/0
+12-27 00:43:18.034  4269  5155 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-27 00:43:18.034  4269  5155 D Codec2Client: setOutputSurface -- generation=4371463 consumer usage=0x900
+12-27 00:43:18.041   338  1556 D C2BqBuffer: local generation change 4371463 , bqId: 18335215386628 migrated buffers # 0
+12-27 00:43:18.041  4269  5155 D Codec2Client: Surface configure completed
+12-27 00:43:18.046   442  2438 W ResourceManagerService: Ignoring request to add new resource entry with value <= 0
+12-27 00:43:18.051   338  5158 D SimpleC2Component: Using output block pool with poolID 23 => got 23 - 0
+12-27 00:43:18.125  4269  5157 I MiCamara: Mandado por Telegram
+12-27 00:43:18.207  4269  4786 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#418] Ignoring stale input buffer done callback: last flush index = 0, frameIndex = 0
+12-27 00:43:18.213  5153  5153 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:43:18.217  5153  5153 I AndroidRuntime: Using default boot image
+12-27 00:43:18.217  5153  5153 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:43:18.220  5153  5153 I app_process: Using CollectorTypeCC GC.
+12-27 00:43:18.274  5153  5153 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 00:43:18.282  5153  5153 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 00:43:18.282  4269  5155 D CCodecConfig: c2 config diff is   c2::u32 raw.crop.height = 1296
+12-27 00:43:18.282  4269  5155 D CCodecConfig:   c2::u32 raw.crop.left = 0
+12-27 00:43:18.282  4269  5155 D CCodecConfig:   c2::u32 raw.crop.top = 0
+12-27 00:43:18.282  4269  5155 D CCodecConfig:   c2::u32 raw.crop.width = 2304
+12-27 00:43:18.305  5153  5153 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-27 00:43:18.309  5153  5153 W app_process: Unexpected CPU variant for x86: x86.
+12-27 00:43:18.309  5153  5153 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-27 00:43:18.310  5153  5153 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-27 00:43:18.311  5153  5153 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-27 00:43:18.303  5153  5153 W main    : type=1400 audit(0.0:98): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:43:18.355  5153  5153 W main    : type=1400 audit(0.0:99): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:43:18.355  5153  5153 W main    : type=1400 audit(0.0:100): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=85 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-27 00:43:18.356  5153  5153 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-27 00:43:18.356  5153  5153 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-27 00:43:18.356  5153  5153 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-27 00:43:18.357  5153  5153 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:43:18.359  5153  5153 D UiAutomationConnection: Created on user UserHandle{0}
+12-27 00:43:18.360  5153  5153 I UiAutomation: Initialized for user 0 on display 0
+12-27 00:43:18.360  5153  5153 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-27 00:43:18.362   485  3306 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-27 00:43:18.362   485  3306 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-27 00:43:18.367   485   485 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-27 00:43:18.482   485   485 W Looper  : Slow dispatch took 116ms main h=android.os.Handler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda1@e1715a7 m=0
+12-27 00:43:18.587  4269  4873 D TrafficStats: tagSocket(79) with statsTag=0xffffffff, statsUid=-1
+12-27 00:43:18.946  4269  4285 D EGL_emulation: app_time_stats: avg=131.60ms min=14.10ms max=405.70ms count=8
+12-27 00:43:19.989  4269  4285 D EGL_emulation: app_time_stats: avg=104.30ms min=33.07ms max=290.39ms count=10
+12-27 00:43:20.052  5153  5153 W AccessibilityNodeInfoDumper: Fetch time: 58ms
+12-27 00:43:20.064   485  3306 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-27 00:43:20.070   485   485 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-27 00:43:20.077  5153  5153 D AndroidRuntime: Shutting down VM
+12-27 00:43:20.369  4269  4275 I emzina.micamara: Background concurrent copying GC freed 18281(2902KB) AllocSpace objects, 72(11MB) LOS objects, 49% free, 4124KB/8249KB, paused 46us,13us total 125.541ms
+12-27 00:43:20.700   485  1813 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-27 00:43:21.077  4269  4285 D EGL_emulation: app_time_stats: avg=66.31ms min=19.39ms max=140.53ms count=15
+12-27 00:43:22.104  4269  4285 D EGL_emulation: app_time_stats: avg=79.48ms min=20.55ms max=202.11ms count=12
+12-27 00:43:22.707  5179  5179 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-27 00:43:22.707  5179  5179 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-27 00:43:22.814   134   134 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-27 00:43:22.814  5179  5180 I Gralloc4: mapper 4.x is not supported
+12-27 00:43:22.815  4269  4785 D BufferPoolAccessor2.0: bufferpool2 0xeb7883e8 : 0(0 size) total buffers - 0(0 size) used buffers - 656/660 (recycle/alloc) - 1/164 (fetch/transfer)
+12-27 00:43:22.815  4269  4785 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 2
+12-27 00:43:23.183  4269  4285 D EGL_emulation: app_time_stats: avg=68.67ms min=18.18ms max=156.76ms count=15
+12-27 00:43:23.183  4269  4786 D BufferPoolAccessor2.0: bufferpool2 0xeb78d8e8 : 5(31457280 size) total buffers - 5(31457280 size) used buffers - 80/85 (recycle/alloc) - 5/81 (fetch/transfer)
+12-27 00:43:23.292   447   772 D BufferPoolAccessor2.0: bufferpool2 0xec581568 : 0(0 size) total buffers - 0(0 size) used buffers - 153/154 (recycle/alloc) - 2/154 (fetch/transfer)
+12-27 00:43:23.292   447   772 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-27 00:43:23.840  4269  4785 D BufferPoolAccessor2.0: bufferpool2 0xeb78c298 : 0(0 size) total buffers - 0(0 size) used buffers - 851/857 (recycle/alloc) - 6/1704 (fetch/transfer)
+12-27 00:43:23.847  4269  4785 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-27 00:43:24.206  4269  4285 D EGL_emulation: app_time_stats: avg=90.53ms min=21.75ms max=188.68ms count=11
+12-27 00:43:25.306  4269  4285 D EGL_emulation: app_time_stats: avg=68.81ms min=20.23ms max=120.11ms count=15
+12-27 00:43:26.369  4269  4285 D EGL_emulation: app_time_stats: avg=85.52ms min=15.38ms max=235.95ms count=12
+12-27 00:43:27.084  4269  5149 I MiCamara: Conexión cortada: java.io.EOFException: La cámara ha cerrado la conexión
+12-27 00:43:27.085  4269  5154 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#418] MediaCodec discarded an unknown buffer
+12-27 00:43:27.085  4269  5154 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#418] MediaCodec discarded an unknown buffer
+12-27 00:43:27.085  4269  5154 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#418] MediaCodec discarded an unknown buffer
+12-27 00:43:27.085  4269  5154 D CCodecBufferChannel: [c2.goldfish.hevc.decoder#418] MediaCodec discarded an unknown buffer
+12-27 00:43:27.088   338  1556 D C2BqBuffer: configuring null producer: igbp_information(0)
+12-27 00:43:27.089  4269  5154 D SurfaceUtils: disconnecting from surface 0xeb7d4788, reason disconnectFromSurface
+12-27 00:43:27.113   338  1556 D C2BqBuffer: configuring null producer: igbp_information(0)
+12-27 00:43:27.114  4269  5183 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-27 00:43:27.114   338  1556 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-27 00:43:27.114  4269  5154 D MediaCodec: flushMediametrics
+12-27 00:43:27.119  4269  5154 D MediaCodec: flushMediametrics
+12-27 00:43:27.119  4269  5154 W MediaCodec: no metrics handle found
