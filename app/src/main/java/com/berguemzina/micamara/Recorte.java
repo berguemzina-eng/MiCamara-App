@@ -33,6 +33,9 @@ final class Recorte {
             if (video < 0) throw new IOException("Sin vídeo");
             m.start();
             e.seekTo(desde * 1000, MediaExtractor.SEEK_TO_PREVIOUS_SYNC);
+            // El sonido salta justo a lo pedido y la imagen, a la entera de antes: se vuelve a saltar ahí para que empiecen a la vez.
+            while (e.getSampleTrackIndex() >= 0 && e.getSampleTrackIndex() != video) e.advance();
+            if (e.getSampleTime() >= 0) e.seekTo(e.getSampleTime(), MediaExtractor.SEEK_TO_PREVIOUS_SYNC);
             ByteBuffer b = ByteBuffer.allocate(grande);
             MediaCodec.BufferInfo x = new MediaCodec.BufferInfo();
             long cero = -1;

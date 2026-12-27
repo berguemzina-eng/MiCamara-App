@@ -74,7 +74,7 @@ for _ in range(4): # La tele con Android 10, recién encendida, pone su inicio e
     if buscar('Contraseña de ONVIF'):
         break
     captura('no-entra')
-    print(sh('dumpsys activity activities | grep -E "ResumedActivity"'), sh('logcat -d -t 400 | grep -E "START u0|MiCamara|AndroidRuntime"')[-1500:])
+    print(sh('dumpsys activity activities | grep -E "ResumedActivity"'), sh('logcat -d -b crash')[-7000:], sh('logcat -d -b main,system | grep -iE "Fatal signal|FATAL EXCEPTION|WATCHDOG|Exit zygote" -A 25')[:5000])
 fallos.clear()
 escribir_clave()
 tecla('ENTER')

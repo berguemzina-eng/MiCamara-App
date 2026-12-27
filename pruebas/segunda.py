@@ -66,7 +66,7 @@ comprobar('recorta', 'Recortado:' in sh('logcat -d -s MiCamara'))
 f = sh('ls -t "/sdcard/Movies/Mi Camara/" | head -1').strip()
 adb('pull', f'/sdcard/Movies/Mi Camara/{f}', '/tmp/trozo.mp4')
 d = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,start_time:format=duration', '-of', 'csv=p=0', '/tmp/trozo.mp4'], capture_output=True, text=True).stdout.split()
-comprobar('el trozo dura lo suyo y tiene sonido', len(d) == 3 and 8 <= float(d[-1]) <= 14, str(d))
+comprobar('el trozo dura lo suyo y tiene sonido', len(d) == 3 and 8 <= float(d[-1]) <= 14 and all(float(x.split(',')[1]) < .3 for x in d[:2]), str(d))
 e = subprocess.run(['ffmpeg', '-v', 'error', '-i', '/tmp/trozo.mp4', '-fps_mode', 'passthrough', '-f', 'null', '-'], capture_output=True, text=True).stderr
 e = '\n'.join(l for l in e.splitlines() if 'monotonically' not in l) # Eso es del formato de salida, no del vídeo.
 comprobar('se ve entero sin errores', not e.strip(), e[:300])
