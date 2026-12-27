@@ -1,0 +1,373 @@
+--------- beginning of main
+12-27 00:41:32.243  4919  7662 I MiCamara: Sonido grabado: 10240 de 10123 ms
+12-27 00:41:32.243  4919  7668 I MPEG4Writer: Received total/0-length (153/0) buffers and encoded 153 frames. - Video
+12-27 00:41:32.244  4919  7669 I MPEG4Writer: Received total/0-length (80/0) buffers and encoded 80 frames. - Audio
+12-27 00:41:32.244  4919  7669 I MPEG4Writer: Audio track drift time: 0 us
+12-27 00:41:32.244  4919  7662 D MPEG4Writer: Video track stopping. Stop source
+12-27 00:41:32.244  4919  7662 D MPEG4Writer: Video track source stopping
+12-27 00:41:32.244  4919  7662 D MPEG4Writer: Video track source stopped
+12-27 00:41:32.244  4919  7662 D MPEG4Writer: Video track stopped. Stop source
+12-27 00:41:32.244  4919  7662 D MPEG4Writer: Audio track stopping. Stop source
+12-27 00:41:32.244  4919  7662 D MPEG4Writer: Audio track source stopping
+12-27 00:41:32.244  4919  7662 D MPEG4Writer: Audio track source stopped
+12-27 00:41:32.244  4919  7662 D MPEG4Writer: Audio track stopped. Stop source
+12-27 00:41:32.244  4919  7662 D MPEG4Writer: Duration from tracks range is [10200000, 10251731] us
+12-27 00:41:32.244  4919  7662 D MPEG4Writer: Stopping writer thread
+12-27 00:41:32.244  4919  7667 D MPEG4Writer: 0 chunks are written in the last batch
+12-27 00:41:32.244  4919  7662 D MPEG4Writer: Writer thread stopped
+12-27 00:41:32.244  4919  7662 I MPEG4Writer: Ajust the moov start time from 0 us -> 0 us
+12-27 00:41:32.244  4919  7662 D MPEG4Writer: Video track stopping. Stop source
+12-27 00:41:32.244  4919  7662 D MPEG4Writer: Audio track stopping. Stop source
+12-27 00:41:32.515  4919  6160 I MiCamara: Mandado por Telegram
+12-27 00:41:34.175  4919  5851 D skia    : onFlyCompress
+12-27 00:41:34.373  4919  5851 I MiCamara: Persona: 0.61, en 185 ms, p
+12-27 00:41:37.320  1919  3064 D WificondControl: Scan result ready event
+12-27 00:41:38.165  4919  5851 D skia    : onFlyCompress
+12-27 00:41:38.366  4919  5851 I MiCamara: Persona: 0.52, en 185 ms, p
+12-27 00:42:00.792  2453  4192 I chromium: [2453:4192:1227/004200.792335:INFO:common_clock_io.cc(219)] Received AddressChanged notification. New address: [Redacted PII]
+12-27 00:42:01.508  1919  1943 E memtrack: Couldn't load memtrack module
+12-27 00:42:01.508  1919  1943 W android.os.Debug: failed to get memory consumption info: -1
+12-27 00:42:02.330  1919  2144 D WificondControl: Scan result ready event
+12-27 00:42:10.189  4919  5851 D skia    : onFlyCompress
+12-27 00:42:10.383  4919  5851 I MiCamara: Persona: 0.61, en 179 ms, p
+12-27 00:42:10.383  4919  5851 D skia    : onFlyCompress
+12-27 00:42:10.430  4919  7829 I OMXClient: IOmx service obtained
+12-27 00:42:10.430  1819  1819 I OMXMaster: makeComponentInstance(OMX.google.aac.encoder) in android.hardwar process
+12-27 00:42:10.431  1819  7661 E OMXNodeInstance: getExtensionIndex(0xf42193e0:google.aac.encoder, OMX.google.android.index.storeMetaDataInBuffers) ERROR: UnsupportedIndex(0x8000101a)
+12-27 00:42:10.433  1819  7661 E OMXNodeInstance: getConfig(0xf42193e0:google.aac.encoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: Undefined(0x80001001)
+12-27 00:42:10.435  4919  7825 I MPEG4Writer: limits: 4294967295/0 bytes/us, bit rate: -1 bps and the estimated moov size 3192 bytes
+12-27 00:42:10.436  4919  7833 I MPEG4Writer: setStartTimestampUs: 0
+12-27 00:42:10.436  4919  7833 I MPEG4Writer: Earliest track starting time: 0
+12-27 00:42:10.439  4919  7824 I MiCamara: Mandado por Telegram
+12-27 00:42:10.440  4919  4919 I MiCamara: Aviso en pantalla
+12-27 00:42:10.449  4919  7834 I MPEG4Writer: setStartTimestampUs: 16606
+12-27 00:42:10.466  1716  1748 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 1642496
+12-27 00:42:10.477  4919  4929 I emzina.micamar: Background concurrent copying GC freed 1789(328KB) AllocSpace objects, 10(5532KB) LOS objects, 41% free, 8500KB/14MB, paused 5.630ms total 79.967ms
+12-27 00:42:10.488  1716  1748 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 1642496
+12-27 00:42:10.494  1716  1745 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 1642496
+12-27 00:42:10.499  4919  4939 D EGL_emulation: eglMakeCurrent: 0xe271a180: ver 3 0 (tinfo 0xe270f420)
+12-27 00:42:10.555  4919  5851 I MiCamara: Una persona en Puerta Entrada
+12-27 00:42:11.154  2453  2453 W CastIdRetrievalTask: Loading Cast Info...
+12-27 00:42:11.155  1683  7841 E ResolverController: No valid NAT64 prefix (100, <unspecified>/0)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: unable to connect to cast service
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: java.net.ConnectException: Failed to connect to localhost/127.0.0.1:8008
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:147)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:116)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:186)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:128)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:97)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:465)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at lan.call(Unknown Source:4)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at ddr.a(Unknown Source:2)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at qmc.call(Unknown Source:2)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at sww.run(PG:2)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at swc.run(Unknown Source:4)
+12-27 00:42:11.157  2453  2702 E LoadCastServiceInfoTask: 	at java.lang.Thread.run(Thread.java:919)
+12-27 00:42:11.157  2453  2702 W LoadCastServiceInfoTask: Failed to get cast id and certificate from cast service.
+12-27 00:42:12.121  4919  7846 I OMXClient: IOmx service obtained
+12-27 00:42:12.121  1819  1819 I OMXMaster: makeComponentInstance(OMX.google.hevc.decoder) in android.hardwar process
+12-27 00:42:12.124  4919  7845 D SurfaceUtils: connecting to surface 0xc5f76008, reason connectToSurface
+12-27 00:42:12.124  4919  7845 I MediaCodec: [OMX.google.hevc.decoder] setting surface generation to 5037062
+12-27 00:42:12.124  4919  7845 D SurfaceUtils: disconnecting from surface 0xc5f76008, reason connectToSurface(reconnect)
+12-27 00:42:12.124  4919  7845 D SurfaceUtils: connecting to surface 0xc5f76008, reason connectToSurface(reconnect)
+12-27 00:42:12.124  1819  1819 E OMXNodeInstance: getExtensionIndex(0xf4219560:google.hevc.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
+12-27 00:42:12.124  4919  7846 E ACodec  : [OMX.google.hevc.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-27 00:42:12.124  1819  1819 E OMXNodeInstance: getParameter(0xf4219560:google.hevc.decoder, ??(0x6f600011)) ERROR: UnsupportedIndex(0x8000101a)
+12-27 00:42:12.124  1819  1819 W OMXNodeInstance: [0xf4219560:google.hevc.decoder] component does not support metadata mode; using fallback
+12-27 00:42:12.126  1819  1819 D SoftVideoDecoderOMXComponent: Color Aspects preference: 1 
+12-27 00:42:12.126  1819  1819 E OMXNodeInstance: setConfig(0xf4219560:google.hevc.decoder, ConfigPriority(0x6f800002)) ERROR: UnsupportedIndex(0x8000101a)
+12-27 00:42:12.126  4919  7846 I ACodec  : codec does not support config priority (err -1010)
+12-27 00:42:12.127  1819  1819 E OMXNodeInstance: getConfig(0xf4219560:google.hevc.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-27 00:42:12.128  1819  1819 E OMXNodeInstance: getConfig(0xf4219560:google.hevc.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: unable to connect to cast service
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: java.net.ConnectException: Failed to connect to localhost/127.0.0.1:8008
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:147)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:116)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:186)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:128)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:97)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:465)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at lan.call(Unknown Source:4)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at ddr.a(Unknown Source:2)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at qmc.call(Unknown Source:2)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at sww.run(PG:2)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at swc.run(Unknown Source:4)
+12-27 00:42:12.172  2453  2702 E LoadCastServiceInfoTask: 	at java.lang.Thread.run(Thread.java:919)
+12-27 00:42:12.173  2453  2702 W LoadCastServiceInfoTask: Failed to get cast id and certificate from cast service.
+12-27 00:42:12.184  1819  7847 D SoftVideoDecoderOMXComponent: Color Aspects preference: 1 
+12-27 00:42:12.223  1819  1875 E OMXNodeInstance: getConfig(0xf4219560:google.hevc.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-27 00:42:12.223  4919  7845 D MediaCodec: [OMX.google.hevc.decoder] setting dataspace on output surface to #104
+12-27 00:42:12.226  1716  1748 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 4481024
+12-27 00:42:12.301  4919  7845 D SoftwareRenderer: setting dataspace on output surface to #104
+12-27 00:42:12.301  4919  7849 I MiCamara: Aviso en directo
+12-27 00:42:12.302  1716  1748 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 4481024
+12-27 00:42:12.471  1716  1748 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 4481024
+12-27 00:42:12.594  4919  4929 I emzina.micamar: Background young concurrent copying GC freed 9134(1099KB) AllocSpace objects, 2(4412KB) LOS objects, 38% free, 8934KB/14MB, paused 459us total 152.064ms
+12-27 00:42:13.679  1919  2625 D WificondControl: Scan result ready event
+12-27 00:42:14.238  1683  7889 E ResolverController: No valid NAT64 prefix (100, <unspecified>/0)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: unable to connect to cast service
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: java.net.ConnectException: Failed to connect to localhost/127.0.0.1:8008
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:147)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:116)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:186)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:128)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:97)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:465)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at lan.call(Unknown Source:4)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at ddr.a(Unknown Source:2)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at qmc.call(Unknown Source:2)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at sww.run(PG:2)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at swc.run(Unknown Source:4)
+12-27 00:42:14.277  2453  2702 E LoadCastServiceInfoTask: 	at java.lang.Thread.run(Thread.java:919)
+12-27 00:42:14.277  2453  2702 W LoadCastServiceInfoTask: Failed to get cast id and certificate from cast service.
+12-27 00:42:14.289  1716  1748 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8298496
+12-27 00:42:14.292  4919  5851 D skia    : onFlyCompress
+12-27 00:42:14.299  1592  1592 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-27 00:42:14.300  7886  7886 W Gralloc3: mapper 3.x is not supported
+12-27 00:42:14.311  7886  7886 D HostConnection: createUnique: call
+12-27 00:42:14.311  7886  7886 D HostConnection: HostConnection::get() New Host Connection established 0xea812d70, tid 7886
+12-27 00:42:14.313  7886  7886 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 00:42:14.313  7886  7886 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-27 00:42:14.313  7886  7886 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff3be000 size 0x2000
+12-27 00:42:14.334  7886  7886 D eglCodecCommon: allocate: Ask for block of size 0x7ea000
+12-27 00:42:14.334  7886  7886 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3febd5000 size 0x7eb000
+12-27 00:42:14.508  4919  5851 I MiCamara: Persona: 0.52, en 198 ms, p
+12-27 00:42:18.281  1683  7961 E ResolverController: No valid NAT64 prefix (100, <unspecified>/0)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: unable to connect to cast service
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: java.net.ConnectException: Failed to connect to localhost/127.0.0.1:8008
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:147)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:116)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:186)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:128)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:97)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:465)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at lan.call(Unknown Source:4)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at ddr.a(Unknown Source:2)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at qmc.call(Unknown Source:2)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at sww.run(PG:2)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at swc.run(Unknown Source:4)
+12-27 00:42:18.284  2453  2702 E LoadCastServiceInfoTask: 	at java.lang.Thread.run(Thread.java:919)
+12-27 00:42:18.284  2453  2702 W LoadCastServiceInfoTask: Failed to get cast id and certificate from cast service.
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: Cast id failed to be loaded.
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: java.util.concurrent.CancellationException: Task was cancelled.
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at wgh.b(PG:132)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at wgh.get(PG:92)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at wjq.a(PG:1)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at wid.a(PG:6)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at whz.run(PG:5)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at whf.execute(PG:3)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at wgh.b(PG:77)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at wgh.a(PG:76)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at wgh.cancel(PG:54)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at laj.a(PG:3)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at laj.a(PG:6)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at whz.run(PG:7)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at whf.execute(PG:3)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at wgh.b(PG:77)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at wgh.a(PG:76)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at wgh.d(PG:175)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at hra.a(Unknown Source:6)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at hpw.a(PG:14)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at qmi.a(PG:3)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at whz.run(PG:9)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at hun.a(PG:3)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at huq.run(PG:2)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at sww.run(PG:2)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at swc.run(Unknown Source:4)
+12-27 00:42:18.287  2453  2756 W CastIdRetrievalTask: 	at java.lang.Thread.run(Thread.java:919)
+12-27 00:42:19.462  1716  1748 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8298496
+12-27 00:42:19.465  1592  1592 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-27 00:42:19.465  7981  7981 W Gralloc3: mapper 3.x is not supported
+12-27 00:42:19.473  7981  7981 D HostConnection: createUnique: call
+12-27 00:42:19.473  7981  7981 D HostConnection: HostConnection::get() New Host Connection established 0xf6d12d70, tid 7981
+12-27 00:42:19.475  7981  7981 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 00:42:19.476  7981  7981 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-27 00:42:19.476  7981  7981 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff3be000 size 0x2000
+12-27 00:42:19.489  7981  7981 D eglCodecCommon: allocate: Ask for block of size 0x7ea000
+12-27 00:42:19.489  7981  7981 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3febd5000 size 0x7eb000
+--------- beginning of system
+12-27 00:42:20.545  1919  2625 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.berguemzina.micamara/.PrincipalActivity} from uid 2000
+12-27 00:42:20.556  1919  2144 W InputReader: Device has associated, but no associated display id.
+12-27 00:42:20.556  1919  2144 D ActivityTaskManager: add: task=TaskRecord{dfce422 #5 A=com.berguemzina.micamara U=0 StackId=1 sz=1}
+12-27 00:42:20.557  1919  2144 I chatty  : uid=1000(system) Binder:1919_4 identical 28 lines
+12-27 00:42:20.557  1919  2144 W InputReader: Device has associated, but no associated display id.
+12-27 00:42:20.686  4919  7825 I MiCamara: Sonido grabado: 16640 de 16555 ms
+12-27 00:42:20.686  4919  7825 D MPEG4Writer: Video track stopping. Stop source
+12-27 00:42:20.686  4919  7825 D MPEG4Writer: Video track source stopping
+12-27 00:42:20.686  4919  7825 D MPEG4Writer: Video track source stopped
+12-27 00:42:20.686  4919  7833 I MPEG4Writer: Received total/0-length (249/0) buffers and encoded 249 frames. - Video
+12-27 00:42:20.686  4919  7825 D MPEG4Writer: Video track stopped. Stop source
+12-27 00:42:20.686  4919  7825 D MPEG4Writer: Audio track stopping. Stop source
+12-27 00:42:20.686  4919  7825 D MPEG4Writer: Audio track source stopping
+12-27 00:42:20.686  4919  7825 D MPEG4Writer: Audio track source stopped
+12-27 00:42:20.688  4919  7834 I MPEG4Writer: Received total/0-length (130/0) buffers and encoded 130 frames. - Audio
+12-27 00:42:20.688  4919  7834 I MPEG4Writer: Audio track drift time: 0 us
+12-27 00:42:20.688  4919  7825 D MPEG4Writer: Audio track stopped. Stop source
+12-27 00:42:20.688  4919  7825 D MPEG4Writer: Duration from tracks range is [16600000, 16656606] us
+12-27 00:42:20.689  4919  7825 D MPEG4Writer: Stopping writer thread
+12-27 00:42:20.689  4919  7832 D MPEG4Writer: 0 chunks are written in the last batch
+12-27 00:42:20.689  4919  7825 D MPEG4Writer: Writer thread stopped
+12-27 00:42:20.689  4919  7825 I MPEG4Writer: Ajust the moov start time from 0 us -> 0 us
+12-27 00:42:20.690  4919  7825 D MPEG4Writer: Video track stopping. Stop source
+12-27 00:42:20.690  4919  7825 D MPEG4Writer: Audio track stopping. Stop source
+12-27 00:42:20.706  4919  7825 I MiCamara: Vídeo de movimiento: true
+12-27 00:42:20.720  1919  4338 I WifiService: releaseWifiLock uid=10051
+12-27 00:42:20.721  1919  2031 E SupplicantStaIfaceHal: ISupplicantStaIface.setPowerSave failed: {.code = FAILURE_UNKNOWN, .debugMessage = }
+12-27 00:42:20.776  1716  1748 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8298496
+12-27 00:42:20.808  1716  1745 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8298496
+12-27 00:42:20.810  4919  4939 D EGL_emulation: eglMakeCurrent: 0xe271a180: ver 3 0 (tinfo 0xe270f420)
+12-27 00:42:20.811  1716  1745 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8298496
+12-27 00:42:20.843  4919  4939 D EGL_emulation: eglMakeCurrent: 0xe271a180: ver 3 0 (tinfo 0xe270f420)
+12-27 00:42:20.848  1919  1939 W InputReader: Device has associated, but no associated display id.
+12-27 00:42:20.848  1919  1939 I chatty  : uid=1000(system) android.anim identical 8 lines
+12-27 00:42:20.848  1919  1939 W InputReader: Device has associated, but no associated display id.
+12-27 00:42:20.865  1755  1779 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: Surface(name=AppWindowToken{d37fc41 token=Token{116d728 ActivityRecord{de4414b u0 com.berguemzina.micamara/.PrincipalActivity t5}}})/@0x278830f - animation-leash#0
+12-27 00:42:20.865  1755  1779 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: AppWindowToken{c1d85a7 token=Token{57cae66 ActivityRecord{67616c1 u0 com.google.android.tvlauncher/.MainActivity t4}}}#0
+12-27 00:42:20.865  1755  1779 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: cb80813 com.google.android.tvlauncher/com.google.android.tvlauncher.MainActivity#0
+12-27 00:42:20.865  1755  1779 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: com.google.android.tvlauncher/com.google.android.tvlauncher.MainActivity#0
+12-27 00:42:20.865  1755  1779 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: Surface(name=AppWindowToken{c1d85a7 token=Token{57cae66 ActivityRecord{67616c1 u0 com.google.android.tvlauncher/.MainActivity t4}}})/@0x2273e76 - animation-leash#0
+12-27 00:42:20.865  1755  1779 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: Surface(name=AppWindowToken{d37fc41 token=Token{116d728 ActivityRecord{de4414b u0 com.berguemzina.micamara/.PrincipalActivity t5}}})/@0x278830f - animation-bounds#0
+12-27 00:42:20.865  1755  1779 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: Surface(name=AppWindowToken{c1d85a7 token=Token{57cae66 ActivityRecord{67616c1 u0 com.google.android.tvlauncher/.MainActivity t4}}})/@0x2273e76 - animation-bounds#0
+12-27 00:42:20.866  1755  1779 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: Surface(name=AppWindowToken{d37fc41 token=Token{116d728 ActivityRecord{de4414b u0 com.berguemzina.micamara/.PrincipalActivity t5}}})/@0x278830f - animation-leash#0
+12-27 00:42:20.866  1755  1779 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: Surface(name=AppWindowToken{c1d85a7 token=Token{57cae66 ActivityRecord{67616c1 u0 com.google.android.tvlauncher/.MainActivity t4}}})/@0x2273e76 - animation-leash#0
+12-27 00:42:20.866  1755  1779 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: Surface(name=AppWindowToken{d37fc41 token=Token{116d728 ActivityRecord{de4414b u0 com.berguemzina.micamara/.PrincipalActivity t5}}})/@0x278830f - animation-bounds#0
+12-27 00:42:20.866  1755  1779 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: Surface(name=AppWindowToken{c1d85a7 token=Token{57cae66 ActivityRecord{67616c1 u0 com.google.android.tvlauncher/.MainActivity t4}}})/@0x2273e76 - animation-bounds#0
+12-27 00:42:20.869  4919  4939 D EGL_emulation: eglMakeCurrent: 0xe271a180: ver 3 0 (tinfo 0xe270f420)
+12-27 00:42:20.871  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, layerRemoved, make not visible: Surface(name=AppWindowToken{c1d85a7 token=Token{57cae66 ActivityRecord{67616c1 u0 com.google.android.tvlauncher/.MainActivity t4}}})/@0x2273e76 - animation-bounds#0
+12-27 00:42:20.871  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, layerRemoved, make not visible: Surface(name=AppWindowToken{c1d85a7 token=Token{57cae66 ActivityRecord{67616c1 u0 com.google.android.tvlauncher/.MainActivity t4}}})/@0x2273e76 - animation-leash#0
+12-27 00:42:20.871  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, layerRemoved, make not visible: AppWindowToken{c1d85a7 token=Token{57cae66 ActivityRecord{67616c1 u0 com.google.android.tvlauncher/.MainActivity t4}}}#0
+12-27 00:42:20.871  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, layerRemoved, make not visible: cb80813 com.google.android.tvlauncher/com.google.android.tvlauncher.MainActivity#0
+12-27 00:42:20.871  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, layerRemoved, make not visible: com.google.android.tvlauncher/com.google.android.tvlauncher.MainActivity#0
+12-27 00:42:20.871  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, layerRemoved, make not visible: Surface(name=AppWindowToken{d37fc41 token=Token{116d728 ActivityRecord{de4414b u0 com.berguemzina.micamara/.PrincipalActivity t5}}})/@0x278830f - animation-bounds#0
+12-27 00:42:20.871  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, layerRemoved, make not visible: Surface(name=AppWindowToken{d37fc41 token=Token{116d728 ActivityRecord{de4414b u0 com.berguemzina.micamara/.PrincipalActivity t5}}})/@0x278830f - animation-leash#0
+12-27 00:42:20.871  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, release: AppWindowToken{c1d85a7 token=Token{57cae66 ActivityRecord{67616c1 u0 com.google.android.tvlauncher/.MainActivity t4}}}#0
+12-27 00:42:20.871  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, release: cb80813 com.google.android.tvlauncher/com.google.android.tvlauncher.MainActivity#0
+12-27 00:42:20.871  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, release: com.google.android.tvlauncher/com.google.android.tvlauncher.MainActivity#0
+12-27 00:42:20.871  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, release: Surface(name=AppWindowToken{d37fc41 token=Token{116d728 ActivityRecord{de4414b u0 com.berguemzina.micamara/.PrincipalActivity t5}}})/@0x278830f - animation-leash#0
+12-27 00:42:20.871  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, release: Surface(name=AppWindowToken{d37fc41 token=Token{116d728 ActivityRecord{de4414b u0 com.berguemzina.micamara/.PrincipalActivity t5}}})/@0x278830f - animation-bounds#0
+12-27 00:42:20.871  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, release: Surface(name=AppWindowToken{c1d85a7 token=Token{57cae66 ActivityRecord{67616c1 u0 com.google.android.tvlauncher/.MainActivity t4}}})/@0x2273e76 - animation-leash#0
+12-27 00:42:20.871  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, release: Surface(name=AppWindowToken{c1d85a7 token=Token{57cae66 ActivityRecord{67616c1 u0 com.google.android.tvlauncher/.MainActivity t4}}})/@0x2273e76 - animation-bounds#0
+12-27 00:42:20.896  2773  2860 D EGL_emulation: eglMakeCurrent: 0xebc407e0: ver 3 0 (tinfo 0xca78c8c0)
+12-27 00:42:21.229  8041  8041 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:42:21.233  8041  8041 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-27 00:42:21.233  8041  8041 I AndroidRuntime: Using default boot image
+12-27 00:42:21.235  8041  8041 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-27 00:42:21.235  8041  8041 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:42:21.235  8041  8041 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-27 00:42:21.220  8041  8041 W app_process: type=1400 audit(0.0:115): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=165 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 00:42:21.220  8041  8041 I chatty  : uid=2000(shell) app_process identical 1 line
+12-27 00:42:21.220  8041  8041 W app_process: type=1400 audit(0.0:117): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=165 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 00:42:21.367  8041  8041 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 00:42:21.385  8041  8041 W app_process: Unexpected CPU variant for X86 using defaults: x86
+12-27 00:42:21.391  1755  1777 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: com.google.android.tvlauncher/com.google.android.tvlauncher.MainActivity#0
+12-27 00:42:21.391  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, layerRemoved, make not visible: com.google.android.tvlauncher/com.google.android.tvlauncher.MainActivity#0
+12-27 00:42:21.391  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, release: com.google.android.tvlauncher/com.google.android.tvlauncher.MainActivity#0
+12-27 00:42:21.392  8041  8041 I app_process: The ClassLoaderContext is a special shared library.
+12-27 00:42:21.393  8041  8041 I app_process: The ClassLoaderContext is a special shared library.
+12-27 00:42:21.413  1755  1777 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: com.google.android.tvlauncher/com.google.android.tvlauncher.MainActivity#0
+12-27 00:42:21.417  8041  8041 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-27 00:42:21.426  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, release: com.google.android.tvlauncher/com.google.android.tvlauncher.MainActivity#0
+12-27 00:42:21.427  8041  8041 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:42:21.447  1919  1919 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-27 00:42:22.299  4919  8065 I OMXClient: IOmx service obtained
+12-27 00:42:22.300  1819  1875 I OMXMaster: makeComponentInstance(OMX.google.hevc.decoder) in android.hardwar process
+12-27 00:42:22.306  4919  8064 D SurfaceUtils: connecting to surface 0xcb5f9008, reason connectToSurface
+12-27 00:42:22.306  4919  8064 I MediaCodec: [OMX.google.hevc.decoder] setting surface generation to 5037063
+12-27 00:42:22.306  4919  8064 D SurfaceUtils: disconnecting from surface 0xcb5f9008, reason connectToSurface(reconnect)
+12-27 00:42:22.306  4919  8064 D SurfaceUtils: connecting to surface 0xcb5f9008, reason connectToSurface(reconnect)
+12-27 00:42:22.307  1819  1875 E OMXNodeInstance: getExtensionIndex(0xf4219200:google.hevc.decoder, OMX.google.android.index.enableAndroidNativeBuffers) ERROR: UnsupportedIndex(0x8000101a)
+12-27 00:42:22.307  4919  8065 E ACodec  : [OMX.google.hevc.decoder] setPortMode on output to DynamicANWBuffer failed w/ err -1010
+12-27 00:42:22.307  1819  1875 E OMXNodeInstance: getParameter(0xf4219200:google.hevc.decoder, ??(0x6f600011)) ERROR: UnsupportedIndex(0x8000101a)
+12-27 00:42:22.327  1819  7661 W OMXNodeInstance: [0xf4219200:google.hevc.decoder] component does not support metadata mode; using fallback
+12-27 00:42:22.328  1819  7661 D SoftVideoDecoderOMXComponent: Color Aspects preference: 1 
+12-27 00:42:22.329  1819  7661 E OMXNodeInstance: setConfig(0xf4219200:google.hevc.decoder, ConfigPriority(0x6f800002)) ERROR: UnsupportedIndex(0x8000101a)
+12-27 00:42:22.329  4919  8065 I ACodec  : codec does not support config priority (err -1010)
+12-27 00:42:22.329  1819  7661 E OMXNodeInstance: getConfig(0xf4219200:google.hevc.decoder, ConfigAndroidVendorExtension(0x6f100004)) ERROR: UnsupportedIndex(0x8000101a)
+12-27 00:42:22.329  1819  7661 E OMXNodeInstance: getConfig(0xf4219200:google.hevc.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-27 00:42:22.389  1819  8066 D SoftVideoDecoderOMXComponent: Color Aspects preference: 1 
+12-27 00:42:22.674  8041  8041 W AccessibilityNodeInfoDumper: Fetch time: 167ms
+12-27 00:42:22.676  1919  2167 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@b2feffb
+12-27 00:42:22.677  1919  1919 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-27 00:42:22.680  1755  1779 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: WindowToken{5a9d818 android.os.Binder@b2feffb}#0
+12-27 00:42:22.680  1755  1779 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: WindowToken{5a9d818 android.os.Binder@b2feffb}#0
+12-27 00:42:22.681  8041  8041 D AndroidRuntime: Shutting down VM
+12-27 00:42:22.693  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, layerRemoved, make not visible: WindowToken{5a9d818 android.os.Binder@b2feffb}#0
+12-27 00:42:22.693  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, release: WindowToken{5a9d818 android.os.Binder@b2feffb}#0
+12-27 00:42:22.785  4919  8022 I MiCamara: Mandado por Telegram
+12-27 00:42:22.987  4919  4929 I emzina.micamar: WaitForGcToComplete blocked HeapTrim on None for 16.080ms
+12-27 00:42:23.004  1819  1875 E OMXNodeInstance: getConfig(0xf4219200:google.hevc.decoder, ??(0x7f000003)) ERROR: UnsupportedSetting(0x80001019)
+12-27 00:42:23.006  4919  8064 D MediaCodec: [OMX.google.hevc.decoder] setting dataspace on output surface to #104
+12-27 00:42:23.007  1716  1748 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 4481024
+12-27 00:42:23.087  4919  8064 D SoftwareRenderer: setting dataspace on output surface to #104
+12-27 00:42:23.223  1716  1748 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 4481024
+12-27 00:42:23.598  1919  2449 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-27 00:42:23.378  1716  1748 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 4481024
+12-27 00:42:23.679  8082  8082 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 00:42:23.670  8082  8082 W app_process: type=1400 audit(0.0:118): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=165 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 00:42:23.670  8082  8082 W app_process: type=1400 audit(0.0:119): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=165 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 00:42:23.680  8082  8082 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+12-27 00:42:23.681  8082  8082 I AndroidRuntime: Using default boot image
+12-27 00:42:23.681  8082  8082 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+12-27 00:42:23.681  8082  8082 I AndroidRuntime: Leaving lock profiling enabled
+12-27 00:42:23.670  8082  8082 W app_process: type=1400 audit(0.0:120): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=165 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+12-27 00:42:23.681  8082  8082 E libc    : Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+12-27 00:42:23.682  8082  8082 W app_process: Could not reserve sentinel fault page
+12-27 00:42:23.716  8082  8082 D ICU     : Time zone APEX file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-27 00:42:23.718  8082  8082 W app_process: Unexpected CPU variant for X86 using defaults: x86
+12-27 00:42:23.720  8082  8082 I app_process: The ClassLoaderContext is a special shared library.
+12-27 00:42:23.720  8082  8082 I app_process: The ClassLoaderContext is a special shared library.
+12-27 00:42:23.729  8082  8082 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-27 00:42:23.732  8082  8082 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-27 00:42:23.751  1919  1919 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-27 00:42:24.772  8082  8082 W AccessibilityNodeInfoDumper: Fetch time: 4ms
+12-27 00:42:24.793  1919  2144 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@1066373
+12-27 00:42:24.794  1919  1919 V SettingsProvider: Notifying for 0: content://settings/secure/accessibility_enabled
+12-27 00:42:24.798  1755  1779 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: WindowToken{ff79230 android.os.Binder@1066373}#0
+12-27 00:42:24.801  1755  1779 D SurfaceFlinger: onHandleDestroyed, markLayerPendingRemovalLocked: WindowToken{ff79230 android.os.Binder@1066373}#0
+12-27 00:42:24.802  8082  8082 D AndroidRuntime: Shutting down VM
+12-27 00:42:24.804  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, layerRemoved, make not visible: WindowToken{ff79230 android.os.Binder@1066373}#0
+12-27 00:42:24.804  1755  1755 D SurfaceFlinger: mLayersPendingRemoval, release: WindowToken{ff79230 android.os.Binder@1066373}#0
+12-27 00:42:26.532  1716  1748 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 8298496
+12-27 00:42:26.561  1592  1592 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-27 00:42:26.561  8139  8139 W Gralloc3: mapper 3.x is not supported
+12-27 00:42:26.572  8139  8139 D HostConnection: createUnique: call
+12-27 00:42:26.573  8139  8139 D HostConnection: HostConnection::get() New Host Connection established 0xedac9d70, tid 8139
+12-27 00:42:26.585  8139  8139 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-27 00:42:26.607  8139  8139 D eglCodecCommon: allocate: Ask for block of size 0x1000
+12-27 00:42:26.607  8139  8139 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3ff3be000 size 0x2000
+12-27 00:42:26.645  8139  8139 D eglCodecCommon: allocate: Ask for block of size 0x7ea000
+12-27 00:42:26.645  8139  8139 D eglCodecCommon: allocate: ioctl allocate returned offset 0x3febd5000 size 0x7eb000
+12-27 00:42:28.819  1826  1826 E wifi_forwarder: RemoteConnection failed to initialize: RemoteConnection failed to open pipe
+12-27 00:42:28.830  1792  1792 E netmgr  : Failed to open QEMU pipe 'qemud:network': Invalid argument
+12-27 00:42:30.803  4919  8018 I MiCamara: Conexión cortada: java.io.EOFException: La cámara ha cerrado la conexión
+12-27 00:42:30.823  4919  8064 D SurfaceUtils: disconnecting from surface 0xcb5f9008, reason disconnectFromSurface
